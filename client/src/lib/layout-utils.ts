@@ -12,13 +12,23 @@ export function getLayoutedElements(
   const nodeWidth = 200;
   const nodeHeight = 80;
 
+  // Adjust spacing based on hierarchy levels present
+  const levels = new Set(nodes.map(node => node.data?.level || 0));
+  const levelCount = levels.size;
+  
+  // Dynamic spacing based on complexity
+  const baseRankSep = levelCount > 2 ? 100 : 120;
+  const baseNodeSep = levelCount > 3 ? 50 : 60;
+
   dagreGraph.setGraph({ 
     rankdir: direction,
-    nodesep: 60,
-    ranksep: 120,
-    marginx: 40,
-    marginy: 40,
-    align: 'UL', // Upper-left alignment for consistent positioning
+    nodesep: baseNodeSep,
+    ranksep: baseRankSep,
+    marginx: 60,
+    marginy: 60,
+    align: 'UL',
+    acyclicer: 'greedy',
+    ranker: 'tight-tree', // Better tree layout for hierarchies
   });
 
   nodes.forEach((node) => {

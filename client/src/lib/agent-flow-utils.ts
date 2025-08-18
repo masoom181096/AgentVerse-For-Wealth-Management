@@ -12,8 +12,15 @@ export function transformToReactFlow(nodes: AgentNode[]): { nodes: Node[], edges
   const reactFlowNodes: Node[] = [];
   const reactFlowEdges: Edge[] = [];
 
-  // Transform nodes
-  nodes.forEach((node, index) => {
+  // Sort nodes by level to ensure proper hierarchical rendering
+  const sortedNodes = [...nodes].sort((a, b) => {
+    if (a.level !== b.level) return a.level - b.level;
+    // Within same level, sort alphabetically for consistency
+    return a.label.localeCompare(b.label);
+  });
+
+  // Transform nodes with enhanced styling for filtered view
+  sortedNodes.forEach((node, index) => {
     const reactFlowNode: Node = {
       id: node.id,
       type: node.type === 'agent' ? 'agent' : 'group',
@@ -22,14 +29,19 @@ export function transformToReactFlow(nodes: AgentNode[]): { nodes: Node[], edges
         ...node.data,
         label: node.label,
         level: node.level,
+        // Add visual indicators for hierarchy levels
+        isFlow: node.level === 0,
+        isPhase: node.level === 1,
+        isWorkflow: node.level === 2,
+        isAgent: node.level === 3,
       },
     };
 
     reactFlowNodes.push(reactFlowNode);
   });
 
-  // Create edges based on hierarchy
-  nodes.forEach((node) => {
+  // Create edges with enhanced hierarchy visualization
+  sortedNodes.forEach((node) => {
     if (node.level > 0) {
       // Find parent node
       let parentId = '';
@@ -45,20 +57,23 @@ export function transformToReactFlow(nodes: AgentNode[]): { nodes: Node[], edges
         parentId = `workflow::${node.data.flow}::${node.data.phase}::${node.data.workflow}`;
       }
 
-      if (parentId && nodes.some(n => n.id === parentId)) {
+      if (parentId && sortedNodes.some(n => n.id === parentId)) {
+        // Use different edge styles for different hierarchy levels
+        const edgeStyle = {
+          stroke: node.level === 1 ? '#3b82f6' : node.level === 2 ? '#10b981' : node.level === 3 ? '#f59e0b' : '#64748b',
+          strokeWidth: node.level === 1 ? 3 : node.level === 2 ? 2.5 : 2,
+        };
+
         reactFlowEdges.push({
           id: `${parentId}-${node.id}`,
           source: parentId,
           target: node.id,
           type: 'smoothstep',
           animated: false,
-          style: {
-            stroke: '#64748b',
-            strokeWidth: 2,
-          },
+          style: edgeStyle,
           markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: '#64748b',
+            color: edgeStyle.stroke,
           },
         });
       }
@@ -69,7 +84,11 @@ export function transformToReactFlow(nodes: AgentNode[]): { nodes: Node[], edges
 }
 
 export function filterNodes(nodes: AgentNode[], filters: FlowFilters): AgentNode[] {
-  return nodes.filter((node) => {
+  // First, filter the agent nodes based on criteria
+  const filteredAgents = nodes.filter((node) => {
+    // Only apply filters to agent nodes (level 3)
+    if (node.level !== 3) return false;
+
     // Flow filter
     if (filters.flows.length > 0 && !filters.flows.includes(node.data.flow || '')) {
       return false;
@@ -105,6 +124,38 @@ export function filterNodes(nodes: AgentNode[], filters: FlowFilters): AgentNode
 
     return true;
   });
+
+  // Collect unique flows, phases, and workflows from filtered agents
+  const requiredFlows = new Set<string>();
+  const requiredPhases = new Set<string>();
+  const requiredWorkflows = new Set<string>();
+
+  filteredAgents.forEach(agent => {
+    if (agent.data.flow) requiredFlows.add(agent.data.flow);
+    if (agent.data.flow && agent.data.phase) {
+      requiredPhases.add(`${agent.data.flow}::${agent.data.phase}`);
+    }
+    if (agent.data.flow && agent.data.phase && agent.data.workflow) {
+      requiredWorkflows.add(`${agent.data.flow}::${agent.data.phase}::${agent.data.workflow}`);
+    }
+  });
+
+  // Always include the necessary hierarchy nodes to maintain structure
+  const hierarchyNodes = nodes.filter(node => {
+    if (node.level === 0) { // Flow nodes
+      return requiredFlows.has(node.data.flow || '');
+    }
+    if (node.level === 1) { // Phase nodes
+      return requiredPhases.has(`${node.data.flow}::${node.data.phase}`);
+    }
+    if (node.level === 2) { // Workflow nodes
+      return requiredWorkflows.has(`${node.data.flow}::${node.data.phase}::${node.data.workflow}`);
+    }
+    return false;
+  });
+
+  // Combine hierarchy nodes with filtered agents
+  return [...hierarchyNodes, ...filteredAgents];
 }
 
 export function getUniqueValues(nodes: AgentNode[], field: keyof AgentNode['data']): string[] {
