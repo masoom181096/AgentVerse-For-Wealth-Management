@@ -63,9 +63,10 @@ export function InspectorPanel({
   };
 
   return (
-    <div className="w-96 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 overflow-y-auto">
-      <div className="p-6">
-        <div className="flex items-center justify-between mb-6">
+    <div className="w-96 bg-white dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700 flex flex-col h-full">
+      {/* Fixed Header */}
+      <div className="flex-shrink-0 p-6 border-b border-gray-200 dark:border-gray-700">
+        <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900 dark:text-white">
             {selectedNode.type === 'agent' ? 'Agent Details' : 'Group Details'}
           </h2>
@@ -78,6 +79,11 @@ export function InspectorPanel({
             <X className="h-4 w-4" />
           </Button>
         </div>
+      </div>
+
+      {/* Scrollable Content */}
+      <div className="flex-1 overflow-y-auto">
+        <div className="p-6">
 
         {/* Node Header */}
         <div className="mb-6 p-4 bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl text-white">
@@ -216,6 +222,7 @@ export function InspectorPanel({
             <Download className="h-4 w-4" />
             <span>Export Node Data</span>
           </Button>
+        </div>
         </div>
       </div>
     </div>
