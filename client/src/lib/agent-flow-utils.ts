@@ -115,6 +115,49 @@ export function getUniqueValues(nodes: AgentNode[], field: keyof AgentNode['data
   return Array.from(new Set(values)).sort();
 }
 
+export function getFilteredOptions(nodes: AgentNode[], currentFilters: FlowFilters) {
+  // First apply existing filters to get the current subset
+  let filteredNodes = nodes;
+
+  // Apply flow filter
+  if (currentFilters.flows.length > 0) {
+    filteredNodes = filteredNodes.filter(node => 
+      currentFilters.flows.includes(node.data.flow || '')
+    );
+  }
+
+  // Apply phase filter
+  if (currentFilters.phases.length > 0) {
+    filteredNodes = filteredNodes.filter(node => 
+      currentFilters.phases.includes(node.data.phase || '')
+    );
+  }
+
+  // Apply workflow filter
+  if (currentFilters.workflows.length > 0) {
+    filteredNodes = filteredNodes.filter(node => 
+      currentFilters.workflows.includes(node.data.workflow || '')
+    );
+  }
+
+  // Get available options based on current filter state
+  return {
+    flows: getUniqueValues(nodes, 'flow'),
+    phases: getUniqueValues(
+      currentFilters.flows.length > 0 
+        ? nodes.filter(node => currentFilters.flows.includes(node.data.flow || ''))
+        : nodes, 
+      'phase'
+    ),
+    workflows: getUniqueValues(
+      filteredNodes.length < nodes.length 
+        ? filteredNodes 
+        : nodes, 
+      'workflow'
+    ),
+  };
+}
+
 export function getLevelColor(level: number): string {
   const colors = [
     'from-blue-500 to-blue-600',    // Level 0: Flow

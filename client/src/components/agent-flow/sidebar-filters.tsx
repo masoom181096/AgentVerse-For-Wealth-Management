@@ -60,15 +60,15 @@ export function SidebarFilters({
                   data-testid={`flow-filter-${flow}`}
                 >
                   {flow}
-                  <button
+                  <div
                     onClick={() => onFiltersChange({ 
                       flows: filters.flows.filter(f => f !== flow) 
                     })}
-                    className="ml-1 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200"
+                    className="ml-1 text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 cursor-pointer"
                     data-testid={`remove-flow-${flow}`}
                   >
                     <X className="h-3 w-3" />
-                  </button>
+                  </div>
                 </Badge>
               ))}
             </div>
@@ -79,6 +79,11 @@ export function SidebarFilters({
               placeholder="+ Add Flow Filter"
               className="border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
             />
+            {filterOptions.flows.length > 0 && (
+              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                {filterOptions.flows.length} option{filterOptions.flows.length !== 1 ? 's' : ''} available
+              </div>
+            )}
           </div>
         </div>
 
@@ -97,15 +102,15 @@ export function SidebarFilters({
                   data-testid={`phase-filter-${phase}`}
                 >
                   {phase}
-                  <button
+                  <div
                     onClick={() => onFiltersChange({ 
                       phases: filters.phases.filter(p => p !== phase) 
                     })}
-                    className="ml-1 text-green-600 dark:text-green-400 hover:text-green-800 dark:hover:text-green-200"
+                    className="ml-1 text-green-600 dark:text-green-400 hover:text-green-800 dark:hover:text-green-200 cursor-pointer"
                     data-testid={`remove-phase-${phase}`}
                   >
                     <X className="h-3 w-3" />
-                  </button>
+                  </div>
                 </Badge>
               ))}
             </div>
@@ -116,6 +121,12 @@ export function SidebarFilters({
               placeholder="+ Add Phase Filter"
               className="border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
             />
+            {filterOptions.phases.length > 0 && (
+              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                {filterOptions.phases.length} option{filterOptions.phases.length !== 1 ? 's' : ''} available
+                {filters.flows.length > 0 && <span className="text-blue-600 dark:text-blue-400"> (filtered)</span>}
+              </div>
+            )}
           </div>
         </div>
 
@@ -134,15 +145,15 @@ export function SidebarFilters({
                   data-testid={`workflow-filter-${workflow}`}
                 >
                   {workflow}
-                  <button
+                  <div
                     onClick={() => onFiltersChange({ 
                       workflows: filters.workflows.filter(w => w !== workflow) 
                     })}
-                    className="ml-1 text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-200"
+                    className="ml-1 text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-200 cursor-pointer"
                     data-testid={`remove-workflow-${workflow}`}
                   >
                     <X className="h-3 w-3" />
-                  </button>
+                  </div>
                 </Badge>
               ))}
             </div>
@@ -153,6 +164,12 @@ export function SidebarFilters({
               placeholder="+ Add Workflow Filter"
               className="border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
             />
+            {filterOptions.workflows.length > 0 && (
+              <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                {filterOptions.workflows.length} option{filterOptions.workflows.length !== 1 ? 's' : ''} available
+                {(filters.flows.length > 0 || filters.phases.length > 0) && <span className="text-blue-600 dark:text-blue-400"> (filtered)</span>}
+              </div>
+            )}
           </div>
         </div>
 

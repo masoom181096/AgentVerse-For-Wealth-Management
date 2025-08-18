@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { AgentNode, AgentGraph } from '@shared/schema';
-import { FlowFilters, filterNodes, getUniqueValues, transformToReactFlow } from '@/lib/agent-flow-utils';
+import { FlowFilters, filterNodes, getUniqueValues, getFilteredOptions, transformToReactFlow } from '@/lib/agent-flow-utils';
 import { getLayoutedElements } from '@/lib/layout-utils';
 import { useToast } from '@/hooks/use-toast';
 
@@ -64,12 +64,10 @@ export function useAgentFlow() {
     return getLayoutedElements(transformed.nodes, transformed.edges);
   }, [filteredNodes]);
 
-  // Get unique values for filter options
-  const filterOptions = useMemo(() => ({
-    flows: getUniqueValues(nodes, 'flow'),
-    phases: getUniqueValues(nodes, 'phase'),
-    workflows: getUniqueValues(nodes, 'workflow'),
-  }), [nodes]);
+  // Get cross-filtered options based on current filter state
+  const filterOptions = useMemo(() => {
+    return getFilteredOptions(nodes, filters);
+  }, [nodes, filters]);
 
   // Selected node data
   const selectedNode = useMemo(() => {
@@ -94,7 +92,33 @@ export function useAgentFlow() {
   }, []);
 
   const updateFilters = (newFilters: Partial<FlowFilters>) => {
-    setFilters(prev => ({ ...prev, ...newFilters }));
+    setFilters(prev => {
+      const updated = { ...prev, ...newFilters };
+      
+      // Cross-filter validation: clear dependent filters when parent changes
+      if (newFilters.flows !== undefined) {
+        // If flows changed, validate phases and workflows
+        const availableOptions = getFilteredOptions(nodes, { ...updated, phases: [], workflows: [] });
+        
+        updated.phases = updated.phases.filter(phase => 
+          availableOptions.phases.includes(phase)
+        );
+        updated.workflows = updated.workflows.filter(workflow => 
+          availableOptions.workflows.includes(workflow)
+        );
+      }
+      
+      if (newFilters.phases !== undefined) {
+        // If phases changed, validate workflows
+        const availableOptions = getFilteredOptions(nodes, { ...updated, workflows: [] });
+        
+        updated.workflows = updated.workflows.filter(workflow => 
+          availableOptions.workflows.includes(workflow)
+        );
+      }
+      
+      return updated;
+    });
   };
 
   const clearFilters = () => {
