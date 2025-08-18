@@ -38,10 +38,13 @@ function GraphCanvasInner({
 
   const onNodesChange = useCallback(
     (changes: NodeChange[]) => {
-      // Handle node selection changes
+      // Handle node selection changes - always select when clicked
       changes.forEach((change) => {
         if (change.type === 'select' && change.selected !== undefined) {
-          onNodeSelect(change.selected ? change.id : null);
+          // Only select, never deselect through node changes
+          if (change.selected) {
+            onNodeSelect(change.id);
+          }
         }
       });
     },
@@ -62,9 +65,10 @@ function GraphCanvasInner({
   const onNodeClick = useCallback(
     (event: React.MouseEvent, node: Node) => {
       event.stopPropagation();
-      onNodeSelect(node.id === selectedNodeId ? null : node.id);
+      // Always select the clicked node, allowing immediate switching between agents
+      onNodeSelect(node.id);
     },
-    [onNodeSelect, selectedNodeId]
+    [onNodeSelect]
   );
 
   const onPaneClick = useCallback(() => {
