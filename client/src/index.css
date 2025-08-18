@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(222.2, 84%, 4.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(222.2, 84%, 4.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(222.2, 84%, 4.9%);
+  --primary: hsl(203.89, 88.28%, 53.14%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(210, 40%, 96%);
+  --secondary-foreground: hsl(222.2, 84%, 4.9%);
+  --muted: hsl(210, 40%, 96%);
+  --muted-foreground: hsl(215.4, 16.3%, 46.9%);
+  --accent: hsl(210, 40%, 96%);
+  --accent-foreground: hsl(222.2, 84%, 4.9%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(214.3, 31.8%, 91.4%);
+  --input: hsl(214.3, 31.8%, 91.4%);
+  --ring: hsl(203.89, 88.28%, 53.14%);
+  --chart-1: hsl(203.89, 88.28%, 53.14%);
+  --chart-2: hsl(147.14, 78.50%, 41.96%);
+  --chart-3: hsl(42.03, 92.83%, 56.27%);
+  --chart-4: hsl(340.11, 82.35%, 52.55%);
+  --chart-5: hsl(26.26, 83.33%, 54.51%);
+  --sidebar: hsl(0, 0%, 100%);
+  --sidebar-foreground: hsl(222.2, 84%, 4.9%);
+  --sidebar-primary: hsl(203.89, 88.28%, 53.14%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(210, 40%, 96%);
+  --sidebar-accent-foreground: hsl(222.2, 84%, 4.9%);
+  --sidebar-border: hsl(214.3, 31.8%, 91.4%);
+  --sidebar-ring: hsl(203.89, 88.28%, 53.14%);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: 'Fira Code', monospace;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(222.2, 84%, 4.9%);
+  --foreground: hsl(210, 40%, 98%);
+  --card: hsl(222.2, 84%, 4.9%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --popover: hsl(222.2, 84%, 4.9%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --primary: hsl(203.77, 87.60%, 52.55%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(217.2, 32.6%, 17.5%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217.2, 32.6%, 17.5%);
+  --muted-foreground: hsl(215, 20.2%, 65.1%);
+  --accent: hsl(217.2, 32.6%, 17.5%);
+  --accent-foreground: hsl(210, 40%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217.2, 32.6%, 17.5%);
+  --input: hsl(217.2, 32.6%, 17.5%);
+  --ring: hsl(203.89, 88.28%, 53.14%);
+  --chart-1: hsl(203.89, 88.28%, 53.14%);
+  --chart-2: hsl(147.14, 78.50%, 41.96%);
+  --chart-3: hsl(42.03, 92.83%, 56.27%);
+  --chart-4: hsl(340.11, 82.35%, 52.55%);
+  --chart-5: hsl(26.26, 83.33%, 54.51%);
+  --sidebar: hsl(222.2, 84%, 4.9%);
+  --sidebar-foreground: hsl(210, 40%, 98%);
+  --sidebar-primary: hsl(203.89, 88.28%, 53.14%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(217.2, 32.6%, 17.5%);
+  --sidebar-accent-foreground: hsl(210, 40%, 98%);
+  --sidebar-border: hsl(217.2, 32.6%, 17.5%);
+  --sidebar-ring: hsl(203.89, 88.28%, 53.14%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: var(--font-sans);
+  }
+
+  /* React Flow customizations */
+  .react-flow__node {
+    @apply cursor-pointer;
+  }
+
+  .react-flow__node.selected {
+    @apply ring-2 ring-primary;
+  }
+
+  .react-flow__edge {
+    @apply cursor-pointer;
+  }
+
+  .react-flow__controls {
+    @apply bg-background border border-border shadow-lg;
+  }
+
+  .react-flow__minimap {
+    @apply bg-background border border-border shadow-lg;
+  }
+
+  /* Custom animations */
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInLeft {
+    from {
+      transform: translateX(-100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .inspector-slide {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  .sidebar-slide {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  /* Node level colors */
+  .node-level-0 {
+    background: linear-gradient(135deg, hsl(203.89, 88.28%, 53.14%) 0%, hsl(221.39, 83.19%, 53.33%) 100%);
+  }
+
+  .node-level-1 {
+    background: linear-gradient(135deg, hsl(147.14, 78.50%, 41.96%) 0%, hsl(142.10, 76.21%, 36.30%) 100%);
+  }
+
+  .node-level-2 {
+    background: linear-gradient(135deg, hsl(42.03, 92.83%, 56.27%) 0%, hsl(35.49, 91.17%, 48.04%) 100%);
+  }
+
+  .node-level-3 {
+    background: linear-gradient(135deg, hsl(251.36, 91.30%, 64.71%) 0%, hsl(262.61, 83.33%, 57.84%) 100%);
+  }
+
+  /* Filter chip hover effects */
+  .filter-chip {
+    transition: all 0.2s ease;
+  }
+
+  .filter-chip:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Graph container background */
+  .graph-container {
+    background: 
+      radial-gradient(circle at 25px 25px, rgba(99, 102, 241, 0.1) 2px, transparent 2px),
+      radial-gradient(circle at 75px 75px, rgba(99, 102, 241, 0.1) 2px, transparent 2px);
+    background-size: 100px 100px;
+  }
+
+  .dark .graph-container {
+    background: 
+      radial-gradient(circle at 25px 25px, rgba(99, 102, 241, 0.05) 2px, transparent 2px),
+      radial-gradient(circle at 75px 75px, rgba(99, 102, 241, 0.05) 2px, transparent 2px);
+    background-size: 100px 100px;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent-foreground;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    @apply bg-accent-foreground;
+  }
+}

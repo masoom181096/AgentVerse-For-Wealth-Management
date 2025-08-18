@@ -1,0 +1,151 @@
+import { useState, useEffect, useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { AgentNode, AgentGraph } from '@shared/schema';
+import { FlowFilters, filterNodes, getUniqueValues, transformToReactFlow } from '@/lib/agent-flow-utils';
+import { getLayoutedElements } from '@/lib/layout-utils';
+import { useToast } from '@/hooks/use-toast';
+
+export function useAgentFlow() {
+  const { toast } = useToast();
+  const [filters, setFilters] = useState<FlowFilters>({
+    flows: [],
+    phases: [],
+    workflows: [],
+    searchTerm: '',
+  });
+  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
+  const [sidebarOpen, setSidebarOpen] = useState(true);
+
+  // Fetch agent data
+  const { data: agentData, isLoading, error } = useQuery<AgentGraph>({
+    queryKey: ['/api/agents'],
+    retry: false,
+  });
+
+  // Use sample data as fallback
+  const [fallbackData, setFallbackData] = useState<AgentNode[]>([]);
+  
+  useEffect(() => {
+    if (error) {
+      // Load sample data as fallback
+      fetch('/attached_assets/sample-data.json')
+        .then(response => response.json())
+        .then((data) => {
+          if (data?.nodes) {
+            setFallbackData(data.nodes);
+            toast({
+              title: "Using Sample Data",
+              description: "Unable to load from API, showing sample agent data.",
+            });
+          }
+        })
+        .catch(() => {
+          toast({
+            title: "Error",
+            description: "Failed to load agent data.",
+            variant: "destructive",
+          });
+        });
+    }
+  }, [error, toast]);
+
+  const nodes = useMemo(() => {
+    return agentData?.nodes || fallbackData;
+  }, [agentData, fallbackData]);
+
+  // Filter nodes based on current filters
+  const filteredNodes = useMemo(() => {
+    return filterNodes(nodes, filters);
+  }, [nodes, filters]);
+
+  // Transform to React Flow format and apply layout
+  const { nodes: reactFlowNodes, edges: reactFlowEdges } = useMemo(() => {
+    const transformed = transformToReactFlow(filteredNodes);
+    return getLayoutedElements(transformed.nodes, transformed.edges);
+  }, [filteredNodes]);
+
+  // Get unique values for filter options
+  const filterOptions = useMemo(() => ({
+    flows: getUniqueValues(nodes, 'flow'),
+    phases: getUniqueValues(nodes, 'phase'),
+    workflows: getUniqueValues(nodes, 'workflow'),
+  }), [nodes]);
+
+  // Selected node data
+  const selectedNode = useMemo(() => {
+    return selectedNodeId ? nodes.find(node => node.id === selectedNodeId) : null;
+  }, [nodes, selectedNodeId]);
+
+  // Handle URL hash changes for deep linking
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith('#node=')) {
+        const nodeId = hash.substring(6);
+        setSelectedNodeId(nodeId);
+      } else {
+        setSelectedNodeId(null);
+      }
+    };
+
+    handleHashChange(); // Handle initial hash
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const updateFilters = (newFilters: Partial<FlowFilters>) => {
+    setFilters(prev => ({ ...prev, ...newFilters }));
+  };
+
+  const clearFilters = () => {
+    setFilters({
+      flows: [],
+      phases: [],
+      workflows: [],
+      searchTerm: '',
+    });
+  };
+
+  const selectNode = (nodeId: string | null) => {
+    setSelectedNodeId(nodeId);
+    if (nodeId) {
+      window.location.hash = `node=${nodeId}`;
+    } else {
+      window.location.hash = '';
+    }
+  };
+
+  const stats = useMemo(() => {
+    const agentCount = filteredNodes.filter(node => node.type === 'agent').length;
+    const groupCount = filteredNodes.filter(node => node.type === 'group').length;
+    
+    return {
+      totalNodes: filteredNodes.length,
+      agentCount,
+      groupCount,
+    };
+  }, [filteredNodes]);
+
+  return {
+    // Data
+    nodes: filteredNodes,
+    reactFlowNodes,
+    reactFlowEdges,
+    selectedNode,
+    stats,
+    filterOptions,
+    
+    // State
+    filters,
+    selectedNodeId,
+    sidebarOpen,
+    isLoading,
+    error,
+    
+    // Actions
+    updateFilters,
+    clearFilters,
+    selectNode,
+    setSidebarOpen,
+  };
+}

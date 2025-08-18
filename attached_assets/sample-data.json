@@ -1,0 +1,138 @@
+{
+  "nodes": [
+    {
+      "id": "flow::Life Event Based",
+      "label": "Life Event Based",
+      "type": "group",
+      "level": 0,
+      "data": {
+        "flow": "Life Event Based"
+      }
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood",
+      "label": "Parenthood",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding",
+      "label": "Education Funding",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Meeting Notes to Actions Agent",
+      "label": "Meeting Notes to Actions Agent",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "class": "Process",
+        "category": "Interpret & Summarize Agent",
+        "reasoning": "Manages the workflow of converting unstructured data into structured actions",
+        "description": "Captures and interprets meeting notes to generate actionable insights and trigger relevant agents.",
+        "role": "1. Capture and interpret meeting transcripts or notes.\n2. Summarize the meeting content into concise, actionable insights.\n3. Identify key events, such as new life events, goal changes, or new goals, and interpret their implications.\n4. Trigger other agents (e.g., Goal Management Agent, Life Event Agent) by providing the necessary details as inputs.",
+        "underlying_data": "Meeting Transcripts/Notes: Captured from Salesforce-integrated meeting tools (e.g., Zoom, Microsoft Teams).\nClient Profile Data: Access to the client's existing profile in Salesforce FSC, including life events, goals, and financial plan details.",
+        "impact": "Transforms unstructured notes into clear, actionable insights, enabling timely and efficient decision making for the advisor."
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Set Life Event in SF Agent",
+      "label": "Set Life Event in SF Agent",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "class": "System",
+        "category": "Action Agent",
+        "reasoning": "Interacts with Salesforce Financial Services Cloud (FSC) to create or update life events, ensuring accurate data entry and integration with other systems",
+        "description": "Creates or updates life events in Salesforce Financial Services Cloud (FSC)",
+        "role": "1. Take required inputs (e.g., event type, date, associated client) to set up a new Life Event in Salesforce or modify an existing Life Event.\n2. Ensure the Life Event is accurately linked to the client's profile and financial plan in Salesforce Financial Services Cloud (FSC).\n3. Trigger the Portfolio Monitoring Assistant Agent to update the client's portfolio status based on the Life Event.",
+        "underlying_data": "Client Profile Data: Access to the client's existing profile in Salesforce FSC, including current Life Events, goals, and financial plan.\nInput Data: Required inputs provided by other agents (e.g., Meeting Notes to Actions Agent) or manually by the advisor, such as: Event type (e.g., \"Birth of a Child\"), Event date, Associated details (e.g., dependent's name, relationship).",
+        "impact": "Automates the creation and updating of life events in Salesforce, ensuring accurate client records and enabling personalized, timely client engagement at scale."
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Life and Health Insurance",
+      "label": "Life and Health Insurance",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Life and Health Insurance"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Life and Health Insurance::Policy Review Agent",
+      "label": "Policy Review Agent",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Life and Health Insurance",
+        "class": "System",
+        "category": "Review & Analysis Agent",
+        "reasoning": "Interacts with systems and databases to access David's insurance policies",
+        "description": "Automates the review of David's existing insurance policies to identify gaps in coverage based on his updated family profile.",
+        "role": "1. Access David's insurance policies from the system or database.\n2. Analyze the policies to determine coverage areas (e.g., life insurance, health insurance, disability insurance).\n3. Compare coverage against David's updated family profile, factoring in Lily's needs (e.g., education, healthcare, future lifestyle).\n4. Generate a report for Sarah that highlights: Coverage gaps, recommendations for additional coverage or policy enhancements.\n5. Provide actionable insights to help Sarah prioritize next steps in the workflow.",
+        "underlying_data": "Insurance Policy Database: Access to David's current insurance policies, including policy details, coverage amounts, beneficiaries, and premium information.\nClient Profile Data: Updated family profile information, including Lily's details and any changes to David's financial goals or risk tolerance.\nIndustry Benchmarks: Comparative data on typical insurance coverage for families with similar profiles to identify potential gaps.",
+        "impact": "Streamlines the insurance review process by automatically identifying coverage gaps and providing data-driven recommendations, enabling Sarah to offer targeted advice and improve David's family's financial protection."
+      }
+    },
+    {
+      "id": "phase::Life Event Based::Retirement Planning",
+      "label": "Retirement Planning",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Retirement Planning"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Retirement Planning::401k Optimization",
+      "label": "401k Optimization",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Retirement Planning",
+        "workflow": "401k Optimization"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Retirement Planning::401k Optimization::Contribution Analysis Agent",
+      "label": "Contribution Analysis Agent",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Retirement Planning",
+        "workflow": "401k Optimization",
+        "class": "Process",
+        "category": "Analysis Agent",
+        "reasoning": "Analyzes current 401k contribution levels and provides optimization recommendations",
+        "description": "Evaluates current 401k contributions and suggests optimal allocation strategies for maximum retirement benefits.",
+        "role": "1. Analyze current 401k contribution patterns and employer matching.\n2. Calculate optimal contribution levels based on income and retirement goals.\n3. Recommend allocation strategies across available investment options.\n4. Project retirement savings growth under different contribution scenarios.",
+        "underlying_data": "401k Plan Details: Current contribution amounts, employer matching policies, available investment options, and historical performance data.\nClient Financial Data: Income levels, other retirement savings, age, and retirement timeline goals.",
+        "impact": "Maximizes retirement savings potential through optimized 401k contributions and investment allocations, ensuring clients take full advantage of available benefits."
+      }
+    }
+  ]
+}
