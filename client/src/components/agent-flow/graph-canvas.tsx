@@ -67,7 +67,6 @@ function GraphCanvasInner({
       event.preventDefault();
       event.stopPropagation();
       // Always select the clicked node immediately, allowing immediate switching between agents
-      console.log('Node clicked:', node.id);
       onNodeSelect(node.id);
     },
     [onNodeSelect]

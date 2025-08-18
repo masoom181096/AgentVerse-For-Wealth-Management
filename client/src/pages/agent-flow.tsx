@@ -98,23 +98,21 @@ export default function AgentFlowPage() {
           isLoading={false}
         />
 
-        <AnimatePresence>
-          {selectedNode && (
-            <motion.div
-              initial={{ x: 384, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              exit={{ x: 384, opacity: 0 }}
-              transition={{ duration: 0.3, ease: 'easeOut' }}
-              className="w-96 flex-shrink-0"
-            >
-              <InspectorPanel
-                selectedNode={selectedNode}
-                onClearSelection={() => selectNode(null)}
-                onFocusNode={handleFocusNode}
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {selectedNode && (
+          <motion.div
+            key={selectedNode.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.15, ease: 'easeOut' }}
+            className="w-96 flex-shrink-0"
+          >
+            <InspectorPanel
+              selectedNode={selectedNode}
+              onClearSelection={() => selectNode(null)}
+              onFocusNode={handleFocusNode}
+            />
+          </motion.div>
+        )}
       </div>
     </div>
   );
