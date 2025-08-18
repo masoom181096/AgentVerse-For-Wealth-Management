@@ -74,7 +74,7 @@ export function SidebarFilters({
               options={filterOptions.flows}
               selected={filters.flows}
               onSelectionChange={(flows) => onFiltersChange({ flows })}
-              placeholder="+ Add Flow Filter"
+              placeholder="+ Add Type Filter"
               className="border-2 border-dashed border-gray-300 dark:border-gray-600 hover:border-gray-400 dark:hover:border-gray-500"
             />
             {filterOptions.flows.length > 0 && (
