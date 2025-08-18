@@ -58,11 +58,12 @@ export function useAgentFlow() {
     return filterNodes(nodes, filters);
   }, [nodes, filters]);
 
-  // Transform to React Flow format and apply layout
+  // Transform to React Flow format and apply layout - recalculate on every filter change
   const { nodes: reactFlowNodes, edges: reactFlowEdges } = useMemo(() => {
     const transformed = transformToReactFlow(filteredNodes);
+    // Force fresh layout calculation by including filter state in dependency
     return getLayoutedElements(transformed.nodes, transformed.edges);
-  }, [filteredNodes]);
+  }, [filteredNodes, filters]);
 
   // Get cross-filtered options based on current filter state
   const filterOptions = useMemo(() => {

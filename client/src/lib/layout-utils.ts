@@ -14,40 +14,44 @@ export function getLayoutedElements(
   const nodeWidth = 200;
   const nodeHeight = 80;
 
+  // Create a completely fresh graph instance for each layout calculation
+  const freshGraph = new dagre.graphlib.Graph();
+  freshGraph.setDefaultEdgeLabel(() => ({}));
+
   // Adjust spacing based on hierarchy levels present
   const levels = new Set(nodes.map(node => node.data?.level || 0));
   const levelCount = levels.size;
   
-  // Dynamic spacing based on complexity
-  const baseRankSep = levelCount > 2 ? 100 : 120;
-  const baseNodeSep = levelCount > 3 ? 50 : 60;
+  // Dynamic spacing optimized for filtered views
+  const baseRankSep = levelCount === 1 ? 150 : levelCount === 2 ? 130 : levelCount === 3 ? 110 : 100;
+  const baseNodeSep = levelCount === 1 ? 80 : levelCount === 2 ? 70 : levelCount === 3 ? 60 : 50;
 
-  dagreGraph.setGraph({ 
+  freshGraph.setGraph({ 
     rankdir: direction,
     nodesep: baseNodeSep,
     ranksep: baseRankSep,
-    marginx: 60,
-    marginy: 60,
+    marginx: 80,
+    marginy: 80,
     align: 'UL',
     acyclicer: 'greedy',
-    ranker: 'network-simplex', // Better for hierarchical centering
+    ranker: 'network-simplex',
   });
 
   nodes.forEach((node) => {
-    dagreGraph.setNode(node.id, { 
+    freshGraph.setNode(node.id, { 
       width: nodeWidth, 
       height: nodeHeight,
     });
   });
 
   edges.forEach((edge) => {
-    dagreGraph.setEdge(edge.source, edge.target);
+    freshGraph.setEdge(edge.source, edge.target);
   });
 
-  dagre.layout(dagreGraph);
+  dagre.layout(freshGraph);
 
   const layoutedNodes = nodes.map((node) => {
-    const nodeWithPosition = dagreGraph.node(node.id);
+    const nodeWithPosition = freshGraph.node(node.id);
     
     return {
       ...node,

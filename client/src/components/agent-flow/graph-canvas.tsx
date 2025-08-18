@@ -23,6 +23,7 @@ interface GraphCanvasProps {
   selectedNodeId: string | null;
   onNodeSelect: (nodeId: string | null) => void;
   isLoading: boolean;
+  filterChangeKey?: any; // Key to trigger recentering when filters change
 }
 
 function GraphCanvasInner({
@@ -96,6 +97,30 @@ function GraphCanvasInner({
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [handleFitView, onNodeSelect]);
+
+  // Auto-recenter and refit view when nodes change (filtering)
+  useEffect(() => {
+    if (nodes.length > 0 && reactFlowInstance) {
+      // Use a timeout to ensure nodes are rendered before fitting
+      const timer = setTimeout(() => {
+        reactFlowInstance.fitView({ 
+          padding: 0.1, 
+          duration: 800,
+          minZoom: 0.1,
+          maxZoom: 1.2 
+        });
+        
+        // Set optimal zoom for readability after fitting
+        setTimeout(() => {
+          const currentZoom = reactFlowInstance.getZoom();
+          const targetZoom = Math.min(currentZoom, 0.8);
+          reactFlowInstance.zoomTo(targetZoom, { duration: 300 });
+        }, 100);
+      }, 150);
+      
+      return () => clearTimeout(timer);
+    }
+  }, [nodes, reactFlowInstance]);
 
   // Update node selection state
   const nodesWithSelection = nodes.map(node => ({
