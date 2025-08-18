@@ -14,10 +14,11 @@ export function getLayoutedElements(
 
   dagreGraph.setGraph({ 
     rankdir: direction,
-    nodesep: 50,
-    ranksep: 100,
-    marginx: 20,
-    marginy: 20,
+    nodesep: 60,
+    ranksep: 120,
+    marginx: 40,
+    marginy: 40,
+    align: 'UL', // Upper-left alignment for consistent positioning
   });
 
   nodes.forEach((node) => {
@@ -44,6 +45,33 @@ export function getLayoutedElements(
       },
     };
   });
+
+  // Calculate bounds to center the diagram
+  if (layoutedNodes.length > 0) {
+    const bounds = layoutedNodes.reduce(
+      (acc, node) => ({
+        minX: Math.min(acc.minX, node.position.x),
+        maxX: Math.max(acc.maxX, node.position.x + nodeWidth),
+        minY: Math.min(acc.minY, node.position.y),
+        maxY: Math.max(acc.maxY, node.position.y + nodeHeight),
+      }),
+      {
+        minX: Infinity,
+        maxX: -Infinity,
+        minY: Infinity,
+        maxY: -Infinity,
+      }
+    );
+
+    // Center the layout around (0,0)
+    const centerX = (bounds.minX + bounds.maxX) / 2;
+    const centerY = (bounds.minY + bounds.maxY) / 2;
+
+    layoutedNodes.forEach((node) => {
+      node.position.x -= centerX;
+      node.position.y -= centerY;
+    });
+  }
 
   return { nodes: layoutedNodes, edges };
 }

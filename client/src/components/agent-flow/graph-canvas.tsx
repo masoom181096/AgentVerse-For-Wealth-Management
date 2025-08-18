@@ -71,7 +71,7 @@ function GraphCanvasInner({
   }, [onNodeSelect]);
 
   const handleFitView = useCallback(() => {
-    reactFlowInstance.fitView({ padding: 0.2, duration: 500 });
+    reactFlowInstance.fitView({ padding: 0.1, duration: 500, minZoom: 0.1, maxZoom: 1.5 });
   }, [reactFlowInstance]);
 
   const handleZoomIn = useCallback(() => {
@@ -126,6 +126,15 @@ function GraphCanvasInner({
           onPaneClick={onPaneClick}
           nodeTypes={nodeTypes}
           fitView
+          fitViewOptions={{
+            padding: 0.1,
+            minZoom: 0.1,
+            maxZoom: 1.2,
+            duration: 800
+          }}
+          defaultViewport={{ x: 0, y: 0, zoom: 0.75 }}
+          minZoom={0.05}
+          maxZoom={2}
           attributionPosition="bottom-left"
           proOptions={{ hideAttribution: true }}
         >
