@@ -87,9 +87,7 @@ export function SidebarFilters({
 
         {/* Phase Filter */}
         <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-            Phase
-          </label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Phase/Life Event</label>
           <div className="space-y-2">
             <div className="flex flex-wrap gap-2">
               {filters.phases.map((phase) => (
