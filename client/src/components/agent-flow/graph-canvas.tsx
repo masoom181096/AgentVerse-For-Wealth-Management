@@ -64,8 +64,10 @@ function GraphCanvasInner({
 
   const onNodeClick = useCallback(
     (event: React.MouseEvent, node: Node) => {
+      event.preventDefault();
       event.stopPropagation();
-      // Always select the clicked node, allowing immediate switching between agents
+      // Always select the clicked node immediately, allowing immediate switching between agents
+      console.log('Node clicked:', node.id);
       onNodeSelect(node.id);
     },
     [onNodeSelect]
@@ -152,13 +154,10 @@ function GraphCanvasInner({
           onNodeClick={onNodeClick}
           onPaneClick={onPaneClick}
           nodeTypes={nodeTypes}
-          fitView
-          fitViewOptions={{
-            padding: 0.1,
-            minZoom: 0.1,
-            maxZoom: 1.2,
-            duration: 800
-          }}
+          nodesDraggable={false}
+          nodesConnectable={false}
+          elementsSelectable={true}
+          selectNodesOnDrag={false}
           defaultViewport={{ x: 0, y: 0, zoom: 0.75 }}
           minZoom={0.05}
           maxZoom={2}
