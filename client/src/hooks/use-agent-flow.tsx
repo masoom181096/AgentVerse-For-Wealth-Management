@@ -164,6 +164,7 @@ export function useAgentFlow() {
     selectedNode,
     stats,
     filterOptions,
+    graphKey,
     
     // State
     filters,

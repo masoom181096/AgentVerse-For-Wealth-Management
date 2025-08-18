@@ -17,6 +17,7 @@ export default function AgentFlowPage() {
     selectedNode,
     stats,
     filterOptions,
+    graphKey,
     
     // State
     filters,
@@ -89,6 +90,7 @@ export default function AgentFlowPage() {
         </AnimatePresence>
 
         <GraphCanvas
+          key={graphKey}
           nodes={reactFlowNodes}
           edges={reactFlowEdges}
           selectedNodeId={selectedNodeId}

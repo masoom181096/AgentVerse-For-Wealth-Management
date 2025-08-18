@@ -98,25 +98,23 @@ function GraphCanvasInner({
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [handleFitView, onNodeSelect]);
 
-  // Auto-recenter and refit view when nodes change (filtering)
+  // Auto-recenter and set readable zoom when nodes change (filtering)
   useEffect(() => {
     if (nodes.length > 0 && reactFlowInstance) {
       // Use a timeout to ensure nodes are rendered before fitting
       const timer = setTimeout(() => {
         reactFlowInstance.fitView({ 
-          padding: 0.1, 
-          duration: 800,
+          padding: 0.15, 
+          duration: 600,
           minZoom: 0.1,
-          maxZoom: 1.2 
+          maxZoom: 1.0 
         });
         
-        // Set optimal zoom for readability after fitting
+        // Set readable zoom level (65%) for optimal text readability
         setTimeout(() => {
-          const currentZoom = reactFlowInstance.getZoom();
-          const targetZoom = Math.min(currentZoom, 0.8);
-          reactFlowInstance.zoomTo(targetZoom, { duration: 300 });
-        }, 100);
-      }, 150);
+          reactFlowInstance.zoomTo(0.65, { duration: 400 });
+        }, 200);
+      }, 200);
       
       return () => clearTimeout(timer);
     }
