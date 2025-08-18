@@ -64,9 +64,7 @@ function GraphCanvasInner({
 
   const onNodeClick = useCallback(
     (event: React.MouseEvent, node: Node) => {
-      event.preventDefault();
-      event.stopPropagation();
-      // Always select the clicked node immediately, allowing immediate switching between agents
+      // Immediate selection - no event prevention to avoid any delays
       onNodeSelect(node.id);
     },
     [onNodeSelect]
@@ -110,16 +108,16 @@ function GraphCanvasInner({
       const timer = setTimeout(() => {
         reactFlowInstance.fitView({ 
           padding: 0.15, 
-          duration: 600,
+          duration: 400,
           minZoom: 0.1,
           maxZoom: 1.0 
         });
         
         // Set readable zoom level (65%) for optimal text readability
         setTimeout(() => {
-          reactFlowInstance.zoomTo(0.65, { duration: 400 });
-        }, 200);
-      }, 200);
+          reactFlowInstance.zoomTo(0.65, { duration: 200 });
+        }, 100);
+      }, 100);
       
       return () => clearTimeout(timer);
     }
@@ -155,8 +153,12 @@ function GraphCanvasInner({
           nodeTypes={nodeTypes}
           nodesDraggable={false}
           nodesConnectable={false}
-          elementsSelectable={true}
+          elementsSelectable={false}
           selectNodesOnDrag={false}
+          panOnDrag={true}
+          zoomOnScroll={true}
+          zoomOnPinch={true}
+          preventScrolling={false}
           defaultViewport={{ x: 0, y: 0, zoom: 0.75 }}
           minZoom={0.05}
           maxZoom={2}

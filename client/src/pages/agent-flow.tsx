@@ -99,19 +99,14 @@ export default function AgentFlowPage() {
         />
 
         {selectedNode && (
-          <motion.div
-            key={selectedNode.id}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="w-96 flex-shrink-0"
-          >
+          <div className="w-96 flex-shrink-0">
             <InspectorPanel
+              key={selectedNode.id}
               selectedNode={selectedNode}
               onClearSelection={() => selectNode(null)}
               onFocusNode={handleFocusNode}
             />
-          </motion.div>
+          </div>
         )}
       </div>
     </div>

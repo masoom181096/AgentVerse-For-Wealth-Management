@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { AgentNode, AgentGraph } from '@shared/schema';
 import { FlowFilters, filterNodes, getUniqueValues, getFilteredOptions, transformToReactFlow } from '@/lib/agent-flow-utils';
@@ -136,14 +136,15 @@ export function useAgentFlow() {
     });
   };
 
-  const selectNode = (nodeId: string | null) => {
+  const selectNode = useCallback((nodeId: string | null) => {
     setSelectedNodeId(nodeId);
+    // Update URL hash without triggering navigation events
     if (nodeId) {
-      window.location.hash = `node=${nodeId}`;
+      history.replaceState(null, '', `#node=${nodeId}`);
     } else {
-      window.location.hash = '';
+      history.replaceState(null, '', window.location.pathname);
     }
-  };
+  }, []);
 
   const stats = useMemo(() => {
     const agentCount = filteredNodes.filter(node => node.type === 'agent').length;
