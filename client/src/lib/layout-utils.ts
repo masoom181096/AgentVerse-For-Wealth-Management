@@ -4,6 +4,8 @@ import { Node, Edge } from 'reactflow';
 const dagreGraph = new dagre.graphlib.Graph();
 dagreGraph.setDefaultEdgeLabel(() => ({}));
 
+
+
 export function getLayoutedElements(
   nodes: Node[],
   edges: Edge[],
@@ -28,7 +30,7 @@ export function getLayoutedElements(
     marginy: 60,
     align: 'UL',
     acyclicer: 'greedy',
-    ranker: 'tight-tree', // Better tree layout for hierarchies
+    ranker: 'network-simplex', // Better for hierarchical centering
   });
 
   nodes.forEach((node) => {
@@ -56,8 +58,55 @@ export function getLayoutedElements(
     };
   });
 
-  // Calculate bounds to center the diagram
+  // Enhanced hierarchical centering algorithm
   if (layoutedNodes.length > 0) {
+    // Group nodes by level for hierarchical adjustments
+    const nodesByLevel = new Map<number, typeof layoutedNodes>();
+    layoutedNodes.forEach(node => {
+      const level = node.data?.level || 0;
+      if (!nodesByLevel.has(level)) {
+        nodesByLevel.set(level, []);
+      }
+      nodesByLevel.get(level)!.push(node);
+    });
+
+    // Apply hierarchical centering for parent-child relationships
+    for (let level = 0; level < 3; level++) {
+      const currentLevelNodes = nodesByLevel.get(level) || [];
+      const childLevelNodes = nodesByLevel.get(level + 1) || [];
+
+      currentLevelNodes.forEach(parentNode => {
+        // Find all children of this parent
+        const children = childLevelNodes.filter(child => {
+          const data = child.data;
+          if (!data) return false;
+          
+          let expectedParentId = '';
+          if (level === 0) {
+            // Parent is flow level
+            expectedParentId = `flow::${data.flow}`;
+          } else if (level === 1) {
+            // Parent is phase level
+            expectedParentId = `phase::${data.flow}::${data.phase}`;
+          } else if (level === 2) {
+            // Parent is workflow level
+            expectedParentId = `workflow::${data.flow}::${data.phase}::${data.workflow}`;
+          }
+          
+          return expectedParentId === parentNode.id;
+        });
+
+        if (children.length > 0) {
+          // Calculate the center X position of all children
+          const childrenCenterX = children.reduce((sum, child) => sum + child.position.x, 0) / children.length;
+          
+          // Center the parent above its children
+          parentNode.position.x = childrenCenterX;
+        }
+      });
+    }
+
+    // Final centering around origin
     const bounds = layoutedNodes.reduce(
       (acc, node) => ({
         minX: Math.min(acc.minX, node.position.x),
@@ -73,7 +122,6 @@ export function getLayoutedElements(
       }
     );
 
-    // Center the layout around (0,0)
     const centerX = (bounds.minX + bounds.maxX) / 2;
     const centerY = (bounds.minY + bounds.maxY) / 2;
 
