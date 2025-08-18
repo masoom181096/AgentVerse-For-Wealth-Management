@@ -47,9 +47,7 @@ export function SidebarFilters({
 
         {/* Flow Filter */}
         <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">
-            Flow
-          </label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Type</label>
           <div className="space-y-2">
             <div className="flex flex-wrap gap-2">
               {filters.flows.map((flow) => (
