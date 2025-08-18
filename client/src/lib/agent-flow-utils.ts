@@ -1,5 +1,5 @@
 import { AgentNode } from "@shared/schema";
-import { Node, Edge } from "reactflow";
+import { Node, Edge, MarkerType } from "reactflow";
 
 export interface FlowFilters {
   flows: string[];
@@ -57,7 +57,7 @@ export function transformToReactFlow(nodes: AgentNode[]): { nodes: Node[], edges
             strokeWidth: 2,
           },
           markerEnd: {
-            type: 'MarkerType.ArrowClosed' as any,
+            type: MarkerType.ArrowClosed,
             color: '#64748b',
           },
         });

@@ -1,15 +1,14 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import sampleData from "../attached_assets/sample-data.json";
+import agentsData from "../attached_assets/agents_graph_1755522437659.json";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Agent data endpoints
   app.get("/api/agents", async (req, res) => {
     try {
-      // In a real application, this would fetch from a database
-      // For now, return the sample data
-      res.json(sampleData);
+      // Return the attached agents graph data
+      res.json(agentsData);
     } catch (error) {
       console.error("Error fetching agents:", error);
       res.status(500).json({ error: "Failed to fetch agent data" });

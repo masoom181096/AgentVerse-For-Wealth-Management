@@ -27,15 +27,15 @@ export function useAgentFlow() {
   
   useEffect(() => {
     if (error) {
-      // Load sample data as fallback
-      fetch('/attached_assets/sample-data.json')
+      // Load agents graph data as fallback
+      fetch('/attached_assets/agents_graph_1755522437659.json')
         .then(response => response.json())
         .then((data) => {
           if (data?.nodes) {
             setFallbackData(data.nodes);
             toast({
-              title: "Using Sample Data",
-              description: "Unable to load from API, showing sample agent data.",
+              title: "Using Fallback Data",
+              description: "Unable to load from API, showing agents graph data.",
             });
           }
         })
