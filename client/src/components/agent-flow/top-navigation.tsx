@@ -103,8 +103,8 @@ export function TopNavigation({
               <ProjectorIcon className="text-white w-4 h-4" />
             </div>
             <div>
-              <h1 className="text-xl font-semibold text-gray-900 dark:text-white">AgentFlow</h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Hierarchical Flow Visualization</p>
+              <h1 className="text-xl font-semibold text-gray-900 dark:text-white">PathFinder</h1>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Reimagined Advisory Workflows</p>
             </div>
           </div>
 
@@ -186,7 +186,6 @@ export function TopNavigation({
           </div>
         </div>
       </div>
-
       {/* Hidden file inputs */}
       <input
         id="json-file-input"

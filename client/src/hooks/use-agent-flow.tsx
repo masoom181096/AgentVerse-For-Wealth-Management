@@ -58,6 +58,11 @@ export function useAgentFlow() {
     return filterNodes(nodes, filters);
   }, [nodes, filters]);
 
+  // Generate unique key for forcing complete graph recreation
+  const graphKey = useMemo(() => {
+    return `${filters.flows.join(',')}-${filters.phases.join(',')}-${filters.workflows.join(',')}-${filters.searchTerm}`;
+  }, [filters]);
+
   // Transform to React Flow format and apply layout - recalculate on every filter change
   const { nodes: reactFlowNodes, edges: reactFlowEdges } = useMemo(() => {
     const transformed = transformToReactFlow(filteredNodes);
