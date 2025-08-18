@@ -1,0 +1,646 @@
+flow,phase,workflow,agent_name,class,category,reasoning,description,role,underlying_data,impact
+Life Event Based,Parenthood,Education Funding,Meeting Notes to Actions Agent,Process,Interpret & Summarize Agent,Manages the workflow of converting unstructured data into structured actions,Captures and interprets meeting notes to generate actionable insights and trigger relevant agents.,"1. Capture and interpret meeting transcripts or notes.
+2. Summarize the meeting content into concise, actionable insights.
+3. Identify key events, such as new life events, goal changes, or new goals, and interpret their implications.
+4. Trigger other agents (e.g., Goal Management Agent, Life Event Agent) by providing the necessary details as inputs.","Meeting Transcripts/Notes: Captured from Salesforce-integrated meeting tools (e.g., Zoom, Microsoft Teams).
+Client Profile Data: Access to the client’s existing profile in Salesforce FSC, including life events, goals, and financial plan details.","Transforms unstructured notes into clear, actionable insights, enabling timely and efficient decision making for the advisor."
+Life Event Based,Parenthood,Education Funding,Set Life Event in SF Agent,System,Action Agent,"Interacts with Salesforce Financial Services Cloud (FSC) to create or update life events, ensuring accurate data entry and integration with other systems",Creates or updates life events in Salesforce Financial Services Cloud (FSC),"1. Take required inputs (e.g., event type, date, associated client) to set up a new Life Event in Salesforce or modify an existing Life Event.
+2. Ensure the Life Event is accurately linked to the client’s profile and financial plan in Salesforce Financial Services Cloud (FSC).
+3. Trigger the Portfolio Monitoring Assistant Agent to update the client’s portfolio status based on the Life Event.","Client Profile Data: Access to the client’s existing profile in Salesforce FSC, including current Life Events, goals, and financial plan.
+Input Data: Required inputs provided by other agents (e.g., Meeting Notes to Actions Agent) or manually by the advisor, such as: Event type (e.g., ""Birth of a Child""), Event date, Associated details (e.g., dependent's name, relationship).","Automates the creation and updating of life events in Salesforce, ensuring accurate client records and enabling personalized, timely client engagement at scale."
+Life Event Based,Parenthood,Education Funding,Set Goal in SF Agent,System,Action Agent,"Automates the process of creating or updating financial goals in Salesforce FSC, focusing on data management and integration",Creates or updates financial goals in Salesforce Financial Services Cloud (FSC).,"1. Take required inputs (e.g., goal type, target amount, time horizon, priority level) to set up a new Goal in Salesforce or modify an existing Goal.
+2. Ensure the Goal is accurately linked to the client’s profile and financial plan in Salesforce Financial Services Cloud (FSC).
+3. Trigger the Portfolio Monitoring Assistant Agent to update the client’s portfolio status based on the new or updated Goal.","Client Profile Data: Access to the client’s existing profile in Salesforce FSC, including current goals, life events, and financial plan.
+Input Data: Required inputs provided by other agents (e.g., Meeting Notes to Actions Agent), such as: Goal type (e.g., ""Education Savings""), Target amount, Time horizon (e.g., 10 years), Priority level (e.g., ""High Priority"").","Automates the management of financial goals in Salesforce, ensuring accurate client records and enabling personalized, timely client engagement at scale."
+Life Event Based,Parenthood,Education Funding,"Agents to Orchestrate, consolidate & generate proposal",Process,Content Generation Agent,Orchestrates the workflow for proposal creation,Consolidates outcomes from various agents to generate a comprehensive proposal report.,"1. Orchestrate and consolidate the outcomes of the Current Portfolio Assessment Agent and other relevant agents.
+2. Generate a comprehensive proposal report that includes portfolio analysis, actionable recommendations, and alignment with the client’s financial goals and strategy.
+3. Present the proposal in a professional format that can be shared with the client.","Current Portfolio Assessment Outcomes: Summary, projections, and commentary provided by the Current Portfolio Assessment Agent.
+Client Financial Goals: Goals set or updated by the Set Goal in SF Agent. 
+Portfolio Performance and Benchmarks: Detailed performance metrics and benchmarks fetched by the Fetch PMS Details Agent.
+Life Events: Relevant life events provided by the Set Life Event in SF Agent that may impact the client’s financial plan.
+Advisor Recommendations: Advisor’s manual inputs or preferences for the proposal, if applicable.",
+Life Event Based,Parenthood,Education Funding,Education Funding Notification Agent,System,Client Notification Agent,"Automates client notifications, selecting appropriate communication channels and ensuring timely delivery of updates","Notifies clients with updates, alerts, or reports through their preferred communication channels.","1. Notify clients with the required details, which may include text messages, PDF reports, or alerts.
+2. Determine the most appropriate communication channel (e.g., email, mobile SMS, client portal) based on the client’s preferences and the nature of the notification.
+3. Ensure timely and accurate delivery of notifications to enhance client engagement and satisfaction.","Client Communication Preferences: Retrieve client preferences for communication channels (e.g., email, SMS, or client portal) stored in Salesforce Financial Services Cloud (FSC).
+Notification Content: Text-based updates, alerts, or reports generated by other agents, such as: Portfolio updates from the Current Portfolio Assessment Agent, Proposal reports from the Agents to Orchestrate, Consolidate & Generate Proposal, Alerts from the Portfolio Monitoring Assistant Agent.
+Client Profile Data: Contact details (e.g., email address, phone number) and client portal access information stored in Salesforce FSC.",
+Life Event Based,Parenthood,Education Funding,Scenario Analysis on Funding Options Agent,Role,Analysis Agent,Focuses on decision-making and aligning strategies with client goals,Evaluates and compares various funding options tailored to the client’s financial goals.,"1. Analyze various funding options available to the client.
+2. Evaluate each option based on contributions, tax efficiencies, and associated risks.
+3. Provide a comparative analysis to help the client decide on the best combination of funding options tailored to their financial goals and preferences.","Client Financial Goals: Goals set by the client (e.g., retirement, education, home purchase) to determine the suitability of funding options.
+Funding Options: Details of available funding options, such as: 529, Personal savings, Loans or credit facilities, Investment accounts (e.g., 401(k), IRAs, mutual funds), Tax-advantaged accounts (e.g., Health Savings Accounts, education savings plans).
+Tax Regulations: Relevant tax rules and benefits associated with each funding option, including deductions, exemptions, and tax deferral opportunities.
+Risk Tolerance: Client-specific risk tolerance to evaluate the risk levels of funding options.
+Market Data: Current market conditions and interest rates to assess the viability of funding options like loans or investments.
+Contribution Limits: Contribution limits or caps for tax-advantaged accounts (e.g., annual limits for IRAs or 401(k)s).",
+Life Event Based,Parenthood,Education Funding,Education Cost Agent,Role,Calculation Agent,Focuses on decision-making by analyzing inputs and economic factors,Projects future education costs and provides insights into funding strategies.,"1. Gather required input parameters such as university details, time horizon, and other relevant factors.
+2. If necessary, connect to university websites or portals to determine current education costs (e.g., tuition, fees, living expenses).
+3. Use calculators to project future education costs based on inflation rates and other economic factors.
+4. Leverage Copilot by providing prompts to the Large Language Model (LLM) for enhanced insights and integration of responses into the analysis.","University Details:University name, location, and program of interest.
+Current tuition fees, additional costs (e.g., housing, books, transportation).
+Time Horizon: Number of years until the client or their dependent will begin education.
+Duration of the program (e.g., 4 years for undergraduate, 2 years for a master's).
+Inflation and Cost Growth Rates: Historical and projected inflation rates for education costs.
+Regional variations in cost growth.
+Client-Specific Inputs: Client’s preferred funding strategy (e.g., savings, loans, scholarships).
+Risk tolerance and financial goals related to education funding.
+External Data Sources: University websites or portals for real-time cost data.
+Publicly available databases or APIs for education cost trends.",
+Life Event Based,Parenthood,Education Funding,News Analysis Agent,Role,Analysis Agent,Supports decision-making by providing advisors with relevant updates,"Analyzes financial news to identify risks, trends, and actionable insights.","1. Connect to news portals (e.g., Google News Alerts, financial news APIs, or RSS feeds) to fetch relevant news and updates on specific funds or products.
+2. Analyze the fetched news to identify potential risks, performance trends, and key insights.
+3. Provide actionable analysis to advisors for better decision-making and client communication.","News Portals and APIs: Google News Alerts, 
+Financial news platforms (e.g., Bloomberg, Reuters, Yahoo Finance), Fund-specific news from fund houses or asset management companies.
+Fund/Product Details: 
+Fund name, type, and category.
+Performance metrics and risk indicators (from the Fund/Product Details Agent).
+Market Data: Broader market trends and events that may impact fund performance.
+Sentiment Analysis Data: Positive, negative, or neutral sentiment derived from the news articles.",
+Life Event Based,Parenthood,Education Funding,529 Plan Provider Details Agent,System,Information Provider Agent,"Agent connects to third-party portals to fetch and compare details of 529 plans, focuses on retrieving and organizing data for analysis",Retrieves and compares details of 529 college savings plans.,"1. Connect to third-party providers' portals to fetch details about 529 college savings plans.
+2. Retrieve and display critical information to help advisors and clients analyze and compare plans.
+3. Provide insights into the suitability of plans based on client needs, such as tax benefits, investment options, and fees.","529 Plan Provider Details: 
+Plan name and provider (e.g., state-sponsored or private).
+Plan type (e.g., direct-sold or advisor-sold).
+Tax benefits (state and federal).
+Contribution limits and eligibility criteria.
+Investment Options: Available portfolios (e.g., age-based, static, or customized).
+Underlying investments (e.g., mutual funds, ETFs).
+Historical performance and benchmarks.
+Fees and Expenses: 
+Administrative fees.
+Expense ratios for investment options.
+Contribution or withdrawal fees (if applicable).
+Plan Features:
+Flexibility in changing beneficiaries.
+Rollover options.
+Withdrawal rules and penalties for non-qualified expenses.
+Regulatory and Legal Updates: Changes in tax laws or regulations affecting 529 plans.",
+Life Event Based,Parenthood,Education Funding,Portfolio Monitoring Assistant Agent,System,Monitoring Agent,Interacts with Salesforce FSC to provide real-time alerts,Monitors client portfolios for changes or events that impact financial plans.,"1. Continuously monitor all client portfolios associated with the advisor in Salesforce Financial Services Cloud (FSC).
+2. Detect changes or events that impact client portfolios, such as new Life Events, new or modified Goals, market fluctuations, or portfolio underperformance.
+3. Alert the advisor in real-time on their mobile device or within Salesforce, highlighting the impacted portfolio and the specific area of impact.","Client Portfolio Data: Comprehensive portfolio details for each client, including asset allocation, performance metrics, and risk levels.
+Life Events and Goals: Updates from the Set Life Event in SF Agent and Set Goal in SF Agent to assess their impact on the portfolio.
+Market Data: External financial market data (e.g., stock prices, interest rates, and economic indicators) to identify market-driven portfolio risks.
+Advisor Preferences: Customizable thresholds and preferences set by the advisor for alerts (e.g., ""Notify me if portfolio performance drops below X%"").",
+Life Event Based,Parenthood,Education Funding,Current portfolio assessment Agent,Process,Analysis Agent,"Assesses portfolio alignment with financial goals, fetching data from Salesforce FSC and triggering other agents for a detailed analysis",Provides a detailed assessment of the client’s portfolio alignment with financial goals.,"1. Continuously monitor the client portfolio in Salesforce Financial Services Cloud (FSC).
+2. Provide a summary of the portfolio, including key metrics, performance projections, and commentary on its alignment with the client’s financial strategy and benchmarks.
+3. Fetch detailed performance data and benchmarks by triggering the Fetch PMS Details Agent.
+4. Trigger the Portfolio Summary Report Agent to generate a comprehensive report with the latest updates.","Client Portfolio Data: Portfolio details stored in Salesforce FSC, including asset allocation, holdings, risk levels, and historical performance.
+Performance Metrics and Benchmarks: Retrieve performance metrics and benchmark comparisons by triggering the Fetch PMS Details Agent. This may include:
+Portfolio returns vs. benchmark returns, Risk-adjusted performance (e.g., Sharpe ratio), Sector and geographic allocations.
+Projections: Generate performance projections based on historical data, market trends, and the client’s financial strategy.
+Strategy Alignment: Compare the portfolio’s current allocation and performance against the client’s predefined financial strategy and goals.",
+Life Event Based,Parenthood,Education Funding,Portfolio Summary Report Agent,System,Content Generation Agent,"Generates detailed portfolio summary reports, presenting insights and metrics in a professional format for client communication",Generates a detailed report summarizing portfolio performance and alignment with goals.,"1. Generate a detailed Portfolio Summary Report using the outcomes of the Current Portfolio Assessment Agent.
+2. Present the report in a professional and structured format, including key insights, performance metrics, and alignment with client goals.
+3. Provide the report in a shareable format (e.g., PDF) for advisors to review and share with clients.","Current Portfolio Assessment Outcomes: Portfolio summary, projections, and commentary generated by the Current Portfolio Assessment Agent.
+Client Financial Goals: Goals set or updated by the Set Goal in SF Agent, which are used to evaluate portfolio alignment.
+Performance Metrics and Benchmarks: Detailed performance data and benchmarks fetched by the Fetch PMS Details Agent.
+Life Events: Relevant life events provided by the Set Life Event in SF Agent that may impact the portfolio or financial goals.",
+Life Event Based,Parenthood,Education Funding,Portfolio Construction Setup Inputs Agent,Process,Orchestrator,"Prepares and sends details for implementing portfolio changes, ensuring updates are reflected in the PMS",Prepares and sends details for implementing portfolio changes in the Portfolio Management System (PMS).,"1. Construct the required details for implementing new changes to the client’s portfolio.
+2. Send these details to the Portfolio Management System (PMS) for setup.
+3. Receive confirmation from the PMS on the successful setup of the portfolio changes.
+4. Trigger the Update Client Portfolio Details in SF Agent to ensure Salesforce reflects the updated portfolio information.","Proposed Portfolio Changes: Details of recommended portfolio changes generated by the Portfolio Summary Report Agent or other relevant agents.
+Client Preferences and Constraints: Client-specific preferences, constraints, or restrictions on portfolio construction (e.g., risk tolerance, asset allocation limits).
+PMS Configuration Requirements: Specific data formats and inputs required by the PMS for setting up portfolio changes.
+PMS Confirmation: Feedback or confirmation from the PMS on whether the setup was successful or if further adjustments are needed.",
+Life Event Based,Parenthood,Education Funding,Update Client Portfolio Details in SF,System,Action Agent,"Updates portfolio details in Salesforce FSC based on changes in the PMS, ensuring data consistency and accuracy",Updates portfolio details in Salesforce Financial Services Cloud (FSC) based on PMS changes.,"1. Update the client’s portfolio details in Salesforce Financial Services Cloud (FSC) based on the confirmation received from the Portfolio Management System (PMS).
+2. Ensure Salesforce reflects the latest portfolio changes, including asset allocations, securities, and other relevant details.
+3. Maintain accurate and up-to-date portfolio records for advisors and clients.","PMS Confirmation Details: Confirmation received from the PMS after successful portfolio setup, including:
+Updated asset allocations, Security-level changes (e.g., buy/sell orders, quantities, and prices), Rebalancing details.
+Client Portfolio Data in Salesforce: Existing portfolio details stored in Salesforce FSC that need to be updated.
+Client Profile Data: Client-specific information, such as risk tolerance, preferences, and goals, to ensure the portfolio aligns with these parameters.",
+Life Event Based,Parenthood,Education Funding,Funding Options for Education Agent,Process,Analysis Agent,Manages the workflow for education funding strategies,Assesses funding needs for education and evaluates tailored funding strategies.,"1. Assess the additional amount required to fund education based on the current portfolio and projected educational costs.
+2. Provide funding options tailored to the client’s financial goals and preferences.
+3. Trigger relevant investment option agents (e.g., 529 Plan, New Fund Options) to explore funding strategies.
+4. Trigger the Scenario Analysis Agent to evaluate each funding option under different scenarios.
+5. Trigger the Transition Analysis Agent to assess the impact of transitioning funds or reallocating assets.
+6. Integrate the outcomes from the Transition Analysis Agent to finalize recommendations.","Current Portfolio Assessment: Details of the client’s current portfolio, including: Existing savings or investments earmarked for education, Asset allocation and liquidity, 
+Performance metrics and growth projections.
+Educational Cost Analysis: Data from the Education Cost Agent, including: Current and projected education costs, Time horizon for funding.
+Funding Options: Available funding strategies, such as:
+529 Plans or other tax-advantaged accounts, New investment funds or reallocation of existing assets, Loans or credit facilities.
+Client Preferences: Risk tolerance, tax considerations, and funding priorities.
+Scenario and Transition Analysis Data: Outcomes from the Scenario Analysis Agent and Transition Analysis Agent for each funding option.",
+Life Event Based,Parenthood,Education Funding,Portfolio Details Fetch/ Update PMS,System,Action Agent,"Synchronizes portfolio details between Salesforce and the PMS, ensuring data consistency across platforms",Synchronizes portfolio details between Salesforce and the Portfolio Management System (PMS).,"1. Fetch client portfolio details from the Portfolio Management System (PMS) and display them in Salesforce (SF).
+2. Allow updates to the portfolio details in Salesforce and synchronize these updates back to the PMS.
+3. Ensure data consistency and accuracy between Salesforce and the PMS.","Portfolio Details from PMS: 
+Asset allocation (e.g., equity, fixed income, cash).
+Security-level details (e.g., holdings, quantities, prices).
+Portfolio performance metrics (e.g., returns, risk, benchmarks).
+Transaction history and rebalancing actions.
+Salesforce Portfolio Records: Existing portfolio details stored in Salesforce that need to be updated or synchronized with the PMS.
+Client Profile Data: Client-specific information, such as risk tolerance, preferences, and goals, to ensure portfolio alignment.",
+Life Event Based,Parenthood,Education Funding,Fund/ Product Details,System,Information Provider Agent,"Fetches and displays fund or product details from the Fund Master and websites, providing actionable insights for investment decisions",Provides insights into funds or products to support investment decisions.,"1. Connect to the Fund Management System (FMS) to fetch relevant fund or product details.
+2. Retrieve and display critical information such as performance metrics, risk factors, and other key attributes.
+3. Provide advisors with actionable insights to help clients make informed investment decisions.","Fund/Product Information: 
+Fund name, type (e.g., equity, fixed income, hybrid), and category, Fund manager details and tenure, Key attributes such as expense ratio, minimum investment, and fund size.
+Performance Metrics: 
+Historical returns (e.g., 1-year, 3-year, 5-year, and since inception), Benchmark comparisons, Alpha, beta, Sharpe ratio, and other performance indicators.
+Risk Metrics: 
+Volatility, standard deviation, and maximum drawdown.
+Sector or geographic concentration risks.
+Credit risk (for debt funds).
+Fund Holdings: Top holdings and their weightage in the portfolio, Sectoral and geographic allocation.
+External Data Sources: 
+Market trends or news that may impact fund performance.",
+Life Event Based,Parenthood,Education Funding,Workflow Trigger Agent,Process,Action Agent,Identifies key events from meeting notes and triggers relevant workflow agents,Identifies key events from meeting notes and triggers relevant workflow agents.,"1. Capture and interpret meeting transcripts or notes.
+2. Identify key events, such as new life events, goal changes, or new goals, and interpret their implications.
+3. Trigger other workflow agents by providing the necessary details as inputs.","Meeting Transcripts/Notes: Captured from Salesforce-integrated meeting tools (e.g., Zoom, Microsoft Teams).
+Client Profile Data: Access to the client’s existing profile in Salesforce FSC, including life events, goals, and financial plan details.",
+Life Event Based,Parenthood,Life and Health Insurance,Policy Review Agent,System,Review & Analysis Agent,Interacts with systems and databases to access David's insurance policies,Automates the review of David's existing insurance policies to identify gaps in coverage based on his updated family profile.,"1. Access David’s insurance policies from the system or database.
+2. Analyze the policies to determine coverage areas (e.g., life insurance, health insurance, disability insurance).
+3. Compare coverage against David’s updated family profile, factoring in Lily’s needs (e.g., education, healthcare, future lifestyle).
+4. Generate a report for Sarah that highlights: Coverage gaps, recommendations for additional coverage or policy enhancements.
+5. Provide actionable insights to help Sarah prioritize next steps in the workflow.","Policy Data: Details of David’s current insurance policies (e.g., life, health, disability).
+Family Profile: Updated family details, including Lily’s needs (e.g., education, healthcare, lifestyle).
+Coverage Analysis: Comparison of current coverage with family needs to identify gaps.
+Report Insights: Coverage gaps, recommendations for additional policies, and prioritization steps.",
+Life Event Based,Parenthood,Life and Health Insurance,Coverage Scenario Analysis Agent,Role,Analysis Agent,Decision-making is involved,Calculates the additional insurance coverage needed for David’s updated responsibilities and visualizes the results for informed decision-making.,"1. Run simulations based on David’s financial goals, including:
+Lily’s education funding, Healthcare costs for Lily and the family, Maintaining a desired lifestyle for Lily in case of unforeseen events.
+2. Use predictive modeling to estimate the financial impact of different coverage levels.
+3. Generate easy-to-understand visualizations (e.g., charts, graphs) showing: How increased coverage would support specific goals, Cost comparisons for different coverage scenarios.
+4. Provide Sarah with a detailed report to discuss with David during their meeting.","Financial Goals: Data on Lily’s education funding, healthcare costs, and desired lifestyle.
+Simulations: Predictive models estimating the financial impact of various coverage levels.",
+Life Event Based,Parenthood,Life and Health Insurance,Disability Insurance Evaluation Agent,System,Review & Analysis Agent,Interacts with external systems to access policy details,Evaluates David’s current disability insurance coverage to identify gaps and provide enhanced options tailored to his updated financial responsibilities.,"1. Access David’s current disability insurance policy details.
+2. Analyze coverage adequacy based on David’s updated financial profile, including: Increased financial responsibilities after Lily’s birth, Potential impact of a disability on Lily’s future (e.g., education, healthcare)
+3. Fetch quotes for enhanced disability coverage from multiple providers.
+4. Compare policies based on coverage limits, premium costs, provider ratings.
+5. Generate a summary of options for Sarah to present to David.
+6. Assist Sarah in initiating the application process for the selected policy.","Policy Details: Current disability insurance coverage and terms.
+Financial Profile: Updated responsibilities, including Lily’s education and healthcare needs.
+Quotes and Comparisons: Enhanced coverage options, premium costs, and provider ratings.",
+Life Event Based,Parenthood,Life and Health Insurance,Insurance Monitoring and Adjustment Agent,Process,Monitoring Agent,Ensures the process of monitoring and adjustment is executed smoothly,"Continuously monitors David’s insurance policies and savings accounts, sending alerts and suggesting adjustments as needed.","1. Track the performance of David’s insurance policies and savings accounts in real time.
+2. Monitor key metrics, such as: Policy coverage adequacy, Growth of the Health Savings Fund, Any changes in David’s financial profile (e.g., income, expenses).
+3. Send alerts to Sarah if adjustments are needed, such as updating policies due to regulatory changes, increasing contributions to the Health Savings Fund, addressing gaps caused by life events (e.g., job changes, health issues).
+4. Generate periodic performance reports showing progress toward financial goals, recommendations for optimizing the plan.
+5. Ensure David’s financial strategy remains aligned with his evolving needs and priorities.","Policy and Savings Data: Real-time tracking of insurance policies and savings accounts.
+Key Metrics: Policy adequacy, health savings growth, financial profile changes (e.g., income, expenses).
+Alerts: Notifications for updates due to regulatory changes, life events, or gaps.
+Performance Reports: Regular updates on financial progress and optimization recommendations.",
+Life Event Based,Parenthood,Life and Health Insurance,Health Insurance Optimization Agent,Role,,Decision-making is involved,Optimizes health insurance plans based on family health history and anticipated medical expenses.,"1. Analyzes cost-benefit of health insurance plans.
+2. Identifies potential savings through HSAs or FSAs.
+3. Suggests plans tailored to family health needs.","1. Current Health Insurance Policy Details
+2. Family Health History
+3. Anticipated Medical Expenses
+4. Health Savings Accounts (HSAs) or Flexible Spending Accounts (FSAs)
+5. Available Health Insurance Plans
+6. Regulatory and Compliance Data - Local and federal regulations impacting health insurance plans",
+Life Event Based,Parenthood,Estate Planning,Meeting Notes to Actions,Process,Interpret & Summarize Agent,Process call transcription and associated activities,Captures and interprets meeting transcripts or notes to generate actionable insights.,"1. Transcription: Captures and interprets meeting transcripts or notes
+2. Identify Key Points & Events: Summarizes meeting content into concise insights and detects key events such as life events or goal changes.
+3. Capture Details: Extracts actionable items, such as tasks or follow-up actions for advisors
+4. Store and Create Events: Stores relevant details in Salesforce and creates tasks or triggers events","1. Call Transcript - child's details (e.g., name, date of birth) and family dynamics, along with financial status, existing savings, and insurance policies.
+2. Meeting transcripts/notes from Salesforce-integrated tools and client profile data from Salesforce FSC.
+3. Information on the client’s goals for the child’s education, lifestyle, and healthcare, as well as legal or tax considerations.",
+Life Event Based,Parenthood,Estate Planning,Beneficiary Management,Process,,Process call outcome activities,Manages and updates beneficiary information to ensure alignment with client goals and financial plans.,"Reviews beneficiary designations, proposes updates, generates alerts, and collaborates with other agents.","1. Client profile data from Salesforce FSC 
+2. Including financial accounts, and beneficiary details.
+3. Beneficiary details.",
+Life Event Based,Parenthood,Estate Planning,External PMS system connect,System,Orchestrator,Connect two systems and exchange data,AI agent embedded in or integrated with external financial planning/tax tools.,"1. Facilitates Data Dispatch to External Systems by sharing all relevant client data, including financial goals, risk tolerance, liquidity needs, and estate planning preferences, with external systems.
+2. Ingests and Interprets External Outputs by processing simulation results (e.g., optimal fund mixes, projected returns, risk metrics) and tax outputs (e.g., harvesting opportunities, gain realization timing, asset location suggestions).
+3. Aligns and Combines Outputs from funding strategies and tax planning into actionable insights, prioritizing recommendations based on client goals (e.g., retirement, liquidity), tax efficiency, and risk tolerance.","1. Salesforce CRM FSC data
+2. External platform (PMS, Tax planning) - portfolio, income & expenses data
+3. Market data APIs - Market indicators (i.e. inflation, interest rates)",
+Life Event Based,Parenthood,Estate Planning,Estate Doc - Read and Extract,Process,,Process uploaded documents data and related tasks,"Upload, parse documents such as wills, insurance policies, and trusts and extract key entities like beneficiaries, trustees, assets, liabilities, and policy terms/legal clauses","1. Extracts content and metadata for further processing
+2. Enables semantic understanding of document content","1. PDFs, DOCX, scanned images (OCR), metadata from Salesforce records - Legal and Contractual Data, Annotated Legal Clause Data, Product or Service Details etc..
+2. Pre-trained classification models, annotated legal clause datasets",
+Life Event Based,Parenthood,Estate Planning,Call Management & Plan,Role,,Act as a secretary to schedule and manage call with subsequent activities.,"An AI-powered assistant that schedules, reminds, and conducts calls, transcribes conversations, and takes notes in collaboration with financial advisors, clients, tax planners, attorneys, etc.","1. Collaboration Support: Acts as a bridge between multiple stakeholders, ensuring clear communication and alignment on financial goals and strategies.
+2. Data Integration: Utilizes underlying financial plans, client profiles, and other relevant documents to provide contextually relevant insights during discussions.
+3. Reminders and Notifications: Sends timely reminders to all participants about upcoming meetings, deadlines, or tasks related to financial planning.
+4. Real-Time Transcription: Provides live transcription of discussions during calls or meetings, capturing key points and decisions.
+5. Note-Taking and Summarization: Generates actionable notes and summaries from conversations, highlighting important tasks, follow-ups, and insights.","1. Financial Plan; Processes data from schedules, meeting logs, client profiles, and financial documents.
+2. Schedules, deadlines, and relevant documents.
+3. Notes and summaries, follow-ups points",
+Life Event Based,Parenthood,Tax Planning,Tax Benefits Identifier,System,,"Primarily focuses on interacting with a system (tax laws and eligibility criteria) to gather and present comprehensive data, acting as an information-gathering component of a larger system",This agent gathers a comprehensive list of tax benefits available based on current tax laws and eligibility criteria. It ensures that advisor has access to all relevant options for client's situation.,"1. Access the latest tax laws and regulations from government databases or trusted tax resources.
+2. Retrieve David’s financial and personal profile from the system.
+3. Match David’s profile against eligibility criteria for available tax benefits.
+4. Generate a comprehensive list of all tax benefits that David qualifies for.
+Provide the list to Sarah for further analysis.","* Current tax laws and regulations.
+* David's financial profile (income, expenses, assets, liabilities).
+* Family details (dependents, marital status, etc.).
+* Employment details (job type, retirement plans, etc.).",
+Life Event Based,Parenthood,Tax Planning,Tax Benefits Shortlisting Agent,Process,,"This agent is responsible for a specific step within the larger process of tax benefit optimization: evaluating and filtering the identified benefits based on defined criteria (client profile, eligibility, priorities), thus streamlining a workflow","This agent evaluates the identified tax benefits and filters them based on client's financial profile, eligibility, and priorities. It provides advisor with a refined list of the most applicable options.","1. Analyze the list of tax benefits provided by the Tax Benefits Identifier.
+2. Cross-reference each benefit with David’s financial priorities and eligibility.
+3. Filter out benefits that are not applicable or do not align with David’s goals.
+4. Create a refined list of the most relevant tax benefits.
+5. Share the refined list with Sarah for discussion with David.","* Comprehensive list of tax benefits (provided by the Tax Benefits Identifier).
+* Financial priorities (e.g., saving for daughter's education, retirement planning).
+* Detailed eligibility criteria for each tax benefit.",
+Life Event Based,Parenthood,Tax Planning,Scenario Generator Agent,Process,,"This agent performs a crucial step in the tax planning process by creating detailed scenarios and analyzing implications, directly contributing to the analytical phase of a workflow","This agent creates detailed scenarios for each shortlisted tax benefit, including tax implications and potential savings. It provides advisors with clear, data-driven insights to present to client.","1. Take the refined list of tax benefits and calculate potential tax savings for each option.
+2. Generate detailed scenarios showing the financial impact of each benefit.
+3. Include visualizations (e.g., charts, tables) to make the data easier to understand.
+4. Highlight the pros and cons of each scenario.
+5. Provide the scenarios to Sarah to discuss with David.","* Refined list of tax benefits (provided by the Tax Benefits Shortlisting Agent).
+* Financial data (income, deductions, tax bracket, etc.).
+* Tax calculation formulas and rules.",
+Life Event Based,Parenthood,Tax Planning,Strategy Recommendation Agent,Role,,"This agent embodies the advisory role, analyzing scenarios and providing actionable recommendations, much like a human advisor would formulate strategies for a client",This agent analyzes the scenarios and provides actionable recommendations for maximizing clients tax savings. It equips advisors with strategies tailored to his financial goals and situation.,"1. Review the scenarios generated for each tax benefit.
+2. Identify the most tax-efficient strategies based on David’s financial goals.
+3. Provide a prioritized list of recommendations for Sarah to present to David.
+4. Include actionable steps for implementing each recommendation.","* Detailed scenarios (provided by the Scenario Generator Agent).
+* David’s financial goals and priorities.
+* Insights from Sarah’s expertise or preferences.",
+Life Event Based,Parenthood,Tax Planning,Implementation Planner Agent,Process,,"This agent outlines the actionable steps for putting recommended strategies into practice, effectively planning and guiding the execution phase of the overall process",This agent outlines the next steps for implementing the recommended tax-saving strategies. It provides advisor with a clear roadmap for execution.,"1. Break down each recommended strategy into actionable steps.
+2. Identify any required documents, forms, or deadlines for implementation.
+3. Create a timeline for executing each step.
+4. Provide Sarah with a detailed roadmap to discuss with David.","* Recommended strategies (provided by the Strategy Recommendation Agent).
+* Implementation requirements for each strategy (e.g., paperwork, deadlines).
+* David’s availability and preferences for implementation.",
+Life Event Based,Parenthood,Emergency Funds,Liquidity Evaluation Agent,Role,,Involves decision making,Assesses the availability of instantly accessible cash and near-liquid assets in David’s financial portfolio.,"1. Evaluate the proportion of wealth held in instantly accessible cash (e.g., savings accounts).
+2. Analyze near-liquid assets like debt funds, short-term bonds, or money market instruments.
+3. Assess global accounts or standby credit lines for accessibility during emergencies.
+4. Compare liquidity levels against monthly expenses, lifestyle maintenance expectations, and tax strategies.
+5. Provide recommendations to optimize liquidity buffers for better alignment with financial goals.","Cash and Asset Data: Instantly accessible cash (e.g., savings accounts) and near-liquid assets (e.g., debt funds, short-term bonds).
+Global Accessibility: Details of global accounts or standby credit lines for emergencies.
+Expense Comparison: Liquidity levels compared against monthly expenses, lifestyle needs, and tax strategies.",
+Life Event Based,Parenthood,Emergency Funds,Expense Analysis Agent,System,,Interacts with external systems and data sources,"Analyzes David’s household budget, including fixed, variable, and child-related costs.","1. Review fixed expenses (e.g., rent, utilities) and variable expenses (e.g., groceries, entertainment).
+2. Incorporate new child-related costs like healthcare, childcare, and baby supplies.
+3. Account for irregular or seasonal expenses (e.g., holidays, annual subscriptions).
+4. Build a buffer for unexpected costs and factor in inflation to ensure long-term adequacy.
+5. Categorize expenses into essential (e.g., food, housing), discretionary (e.g., dining out, hobbies), and savings (e.g., investments, emergency funds).
+Provide a detailed breakdown to ensure financial stability and adequacy.","Household Budget Details: Fixed expenses (e.g., rent, utilities), variable expenses (e.g., groceries, entertainment), and new child-related costs (e.g., healthcare, childcare).
+Irregular Expenses: Seasonal or irregular costs (e.g., holidays, annual subscriptions).
+Inflation Data: Adjustments for inflation to ensure long-term adequacy.
+Expense Categorization: Breakdown into essential, discretionary, and savings categories for financial stability.",
+Life Event Based,Parenthood,Emergency Funds,Risk Assessment & Simulation Agent,Role,,Focuses on decision-making,Identifies vulnerabilities in David’s financial plan through risk assessments and scenario-based simulations.,"1. Conduct risk assessments specific to high-net-worth (HNW) concerns, such as medical emergencies, travel disruptions, and trust liquidity.
+2. Use scenario-based simulations to predict cashflow gaps under various conditions (e.g., economic downturns, unexpected expenses).
+3. Highlight vulnerabilities in the emergency funding setup and recommend strategies to mitigate risks.
+4. Ensure David is prepared for disruptions without compromising his lifestyle or long-term investments.","Risk Profile: Vulnerabilities related to medical emergencies, travel disruptions, and trust liquidity.
+Scenario Simulations: Predictions of cashflow gaps under various conditions (e.g., economic downturns, unexpected expenses).
+Emergency Funding Data: Identification of weaknesses in the funding setup and mitigation strategies.",
+Life Event Based,Parenthood,Emergency Funds,Contingency Funding Model Agent,Role,,Ensures decision-making around liquidity structures and risk hedging,Redefines emergency funding targets using a tiered liquidity structure.,"1. Implement a three-tier funding structure:
+Tier 1: Immediate-access cash for ultra-short-term needs (e.g., emergencies within 1-2 weeks).
+Tier 2: Near-liquid, stable-yield assets for mid-term buffers (e.g., emergencies lasting 1-6 months).
+Tier 3: Dedicated reserves in global accounts or standby facilities for high-threshold emergencies (e.g., major medical issues, legal matters).
+2. Optimize asset allocation to balance accessibility, risk hedging, and capital efficiency.
+3. Ensure the funding model aligns with David’s preferences and financial goals.
+Provide a clear strategy to handle emergencies without disrupting core investments.","Three-Tier Structure Data:
+Tier 1: Immediate-access cash for ultra-short-term needs.
+Tier 2: Near-liquid, stable-yield assets for mid-term buffers.
+Tier 3: Dedicated reserves for high-threshold emergencies.
+Asset Allocation: Optimization to balance accessibility, risk hedging, and capital efficiency.
+Alignment: Ensure funding model matches David’s preferences and goals.",
+Life Event Based,Parenthood,Emergency Funds,Funding Implementation & Automation Agent,Process,,Manages the workflow of executing the emergency funding strategy,Executes the emergency funding strategy and automates fund allocation and transfers.,"1. Reallocate idle funds into the appropriate liquidity tiers based on the contingency funding model.
+2. Set up automatic transfers to designated accounts, eliminating the need for manual management.
+3. Label funds clearly for specific purposes (e.g., health, travel, job-related needs).
+4. Place funds in trusts or special accounts if required for tax or legal purposes.
+5. Automate growth tracking to ensure emergency funds grow consistently without affecting regular lifestyle or long-term investments.","Fund Allocation: Reallocation of idle funds into liquidity tiers based on contingency funding model.
+Growth Data: Monitoring emergency fund growth without affecting lifestyle or investments.
+Tax/Legal Compliance: Placement of funds in trusts or special accounts if required.",
+Life Event Based,Parenthood,Emergency Funds,Documentation & Approval Agent,Process,,Orchestrates the workflow of compiling the funding strategy into a formal document,Compiles the emergency funding strategy into a formal document for review and approval.,"1. Document the rationale behind the funding model, including assumptions and calculations.
+2. Outline the target corpus, liquidity tiering structure, and implementation strategy.
+3. Ensure compliance with regulatory requirements and provide an audit trail for future reference.
+4. Present the document to David for review and digital approval, ensuring full transparency and consent.
+5. Safeguard the strategy for future discussions with family offices, trustees, or legal advisors.","Formal Documentation: Compilation of the funding strategy, including assumptions, calculations, and rationale.
+Compliance: Ensure regulatory adherence and provide an audit trail.
+Approval Process: Present the document to David for review and digital approval.",
+Life Event Based,Parenthood,Emergency Funds,Monitoring & Adjustment Agent,Process,,Ensures smooth execution of monitoring and adjustment processes,Tracks the adequacy of emergency funds and adjusts targets as needs evolve.,"1. Set up periodic check-ins (e.g., monthly, quarterly, semi-annual) to monitor fund adequacy.
+2. Track changes in expenses, lifestyle needs, or financial goals.
+3. Adjust funding targets based on inflation, new family needs, or unexpected financial developments.
+4. Provide performance reports after each review, highlighting fund status and recommendations for adjustments.
+5. Notify Sarah and David of critical changes or updates required to maintain financial stability.","Periodic Reviews: Monthly, quarterly, or semi-annual check-ins to track fund adequacy.
+Dynamic Adjustments: Updates based on inflation, new family needs, or financial developments.
+Performance Reports: Regular updates highlighting fund status and adjustment recommendations.
+Notifications: Alerts for critical changes to maintain financial stability.",
+Life Event Based,Parenthood,Setting up a custodial account,Account Type Advisor,Process,,"Process call transcription, information recording, and follow-up tasks.",Assists advisors in capturing requirements and determining the appropriate account type for minors.,"1. Understanding the client's requirement: Gathers information about the client's needs and objectives for opening the account.
+2. Guides advisors in selecting between Custodial Account (UGMA/UTMA equivalent) and Minor Investment Account providing localized insights","1. Transcript/Requirement capture form
+2. Account type definitions and rules.
+3. Decision tree for account selection.",
+Life Event Based,Parenthood,Setting up a custodial account,Onboarding Document Validator,Process,,"Assist the advisor, document details, and manage processing.",Helps advisors ensure that all required documents are gathered and verified for both the minor and the guardian.,"1. Lists required documents for minors and guardians.
+2. Validates uploaded documents for completeness and accuracy.
+3. Flags missing or incorrect documents.","1. Onboarding Document templates and checklists.
+2. Verification logic for document authenticity.",
+Life Event Based,Parenthood,Setting up a custodial account,External Onboarding system connect,System,,Enable seamless transfer of client onboarding data between two systems.,Facilitates the flow of necessary client data to the onboarding system and tracks the onboarding status to ensure a smooth account setup process.,"1. Pushes verified data to the onboarding system.
+2. Tracks and reports onboarding progress to advisors.","1. Client data integration - Social Security number, Minor's details (i.e. Name, SSN etc..), Source & Purpose of account.
+2. Onboarding system status data (Acc Num, Acc Status etc...).
+3. Workflow orchestration logic.
+4. Funding status, account balance.",
+Life Event Based,Parenthood,Charitable Giving,Charitable Opportunities Identifier,System,,It acts as an information gathering and initial filtering step in the overall charitable giving process.,This agent generates a list of tax-efficient charitable giving strategies along with their eligibility criteria. It ensures advisor has access to all relevant options for client's situation.,"1. Access the latest tax laws and regulations regarding charitable giving.
+2. Retrieve clients financial and personal profile from the system.
+3. Identify charitable giving strategies (e.g., donor-advised funds, direct donations, charitable trusts).
+4. Match clients profile against the eligibility criteria for each strategy.
+5. Provide advisor with a list of all applicable options for discussion with client.","1. Current tax laws and regulations related to charitable giving.
+2. Clients financial profile (income, assets, liabilities).
+3. Family details (dependents, long-term financial goals).
+4. Information about eligible charitable organizations",
+Life Event Based,Parenthood,Charitable Giving,Charitable Scenario Planner,Process,,"This agent evaluates identified opportunities and shortlists them, indicating a process of analysis and selection based on predefined criteria (David's profile, eligibility, priorities). It refines the output of the Identifier Agent","This agent evaluates the identified charitable giving opportunities and shortlists those most applicable to David’s financial profile, eligibility, and priorities","1.	Analyze the list of charitable giving strategies provided by the Charitable Opportunities Identifier.
+2.	Cross-reference each strategy with David’s financial goals and eligibility.
+3.	Filter out strategies that do not align with David’s priorities or financial situation.
+4.	Create a refined list of the most relevant charitable giving options.
+5.	Share the refined list with Sarah for further discussion with David.","1.	Comprehensive list of charitable giving strategies (from the Charitable Opportunities Identifier).
+2.	David’s financial priorities (e.g., funding Lily’s education, retirement savings).
+3.	Detailed eligibility criteria for each strategy",
+Life Event Based,Parenthood,Charitable Giving,Goal Alignment Agent,Role,,"This agent primarily fulfills a role focused on ensuring alignment between charitable giving and personal financial goals, acting as a strategic advisor or financial planner for David","This agent ensures that the selected charitable giving strategies align with David’s long-term financial goals, such as funding Lily’s education and securing retirement savings","1.	Review the shortlisted charitable giving strategies.
+2.	Compare the financial impact of each strategy against David’s long-term goals.
+3.	Identify strategies that align with David’s priorities without jeopardizing other financial objectives.
+4.	Provide Sarah with insights on how each strategy supports David’s goals.","1.	Refined list of charitable giving strategies (from the Charitable Scenario Planner).
+2.	David’s financial goals (e.g., education funding, retirement savings).
+3.	Projected financial impact of each strategy.",
+Life Event Based,Parenthood,Charitable Giving,Strategy Selection Agent,Process,,This agent is involved in a specific process of evaluating and comparing options within a defined workflow,"This agent compares the shortlisted charitable giving strategies, highlighting their tax benefits, flexibility, and alignment with David’s goals, to help Sarah and David select the best option.","1.	Compare the shortlisted strategies based on tax benefits, flexibility, and alignment with David’s goals.
+2.	Highlight the advantages and disadvantages of each option.
+3.	Create a comparison report for Sarah to present to David.
+4.	Assist Sarah in guiding David to select the best charitable giving strategy.","1.	Detailed analysis of shortlisted strategies (from the Goal Alignment Agent).
+2.	Tax benefits and flexibility of each strategy.
+3.	Alignment of each strategy with David’s financial goals.",
+Life Event Based,Parenthood,Charitable Giving,Implementation Planner Agent,Process,,"This agent outlines the actionable steps for putting recommended strategies into practice, effectively planning and guiding the execution phase of the overall process",This agent updates client's financial plan to reflect the selected charitable giving strategy and ensures that all necessary steps are outlined for implementation.,"1.	Update client's financial plan to include the selected charitable giving strategy.
+2.	Identify any required documents, forms, or deadlines for implementation.
+3.	Create a step-by-step implementation plan.
+4.	Provide advisor with a roadmap to discuss with David.","1. Selected charitable giving strategy (from the Strategy Selection Agent).
+2. Implementation requirements (e.g., paperwork, deadlines, coordination with charitable organizations).
+3. David’s financial plan.",
+Life Event Based,Parenthood,Update household budget,Initial Assessment Agent,System,,"Gathers and organizes financial data, interacting with systems and sources to collect information",Gathers and organizes all relevant financial information to provide a clear picture of the current financial situation and immediate changes due to Lily’s birth.,"1. Collect data on Current income (e.g., salaries, investments, other sources, Fixed expenses (e.g., mortgage, utilities, insurance premiums), Variable expenses (e.g., groceries, entertainment, dining out), New child-related expenses (e.g., childcare, baby supplies, medical expenses).
+2. Identify any immediate financial changes or one-time costs (e.g., hospital bills, setting up a nursery).
+3. Provide a comprehensive overview of the household’s financial position to serve as the foundation for the updated budget.","Income Data: Current income from salaries, investments, and other sources.
+Expense Data: Fixed expenses (e.g., mortgage, utilities), variable expenses (e.g., groceries, entertainment), and new child-related costs (e.g., childcare, baby supplies, medical expenses).",
+Life Event Based,Parenthood,Update household budget,Budget Gap Analysis Agent,System,,Focuses on interacting with data to determine the financial position,"Analyzes the household’s income and expenses to identify whether there is a surplus or deficit, factoring in new child-related expenses.","1. Calculate total household income from all sources.
+2. Calculate total expenses, including fixed expenses, variable expenses, new child-related expenses.
+3. Compare income and expenses to determine: If there is a surplus that can be allocated toward savings or new priorities, If there is a deficit that requires adjustments to spending or income.
+4. Highlight areas where spending exceeds income or where funds can be reallocated.","Income Details: Total household income from all sources.
+Expense Breakdown: Total expenses, including fixed, variable, and new child-related costs.
+Surplus/Deficit Analysis: Comparison of income vs. expenses to identify:
+Surplus for savings or new priorities.
+Deficit requiring adjustments to spending or income.
+Spending Insights: Highlight areas where spending exceeds income or where funds can be reallocated.",
+Life Event Based,Parenthood,Update household budget,Financial Goal Prioritization Agent,Role,,"Reassesses and prioritizes financial goals, aligning them with David's new responsibilities, decision making is involved",Reassesses and prioritizes financial goals based on David’s new responsibilities and life stage.,"1. Review existing financial goals (e.g., retirement savings, emergency fund).
+2. Incorporate new goals related to Lily, such as Education savings (e.g., 529 plan, custodial accounts), Childcare and healthcare costs
+3. Prioritize goals based on importance and urgency - Ensure retirement savings remain on track, Allocate funds for Lily’s immediate needs and future education, Build or adjust the emergency fund to cover unexpected child-related expenses.
+4. Provide a clear hierarchy of financial goals to guide the updated budget.","Existing Goals: Review of current financial goals (e.g., retirement savings, emergency fund).
+New Goals: Incorporation of goals related to Lily, such as:
+Education savings (e.g., 529 plan, custodial accounts).
+Childcare and healthcare costs.",
+Life Event Based,Parenthood,Update household budget,Spending Plan Adjustment Agent,Process,,"Orchestrating the workflow of reallocating funds, reducing discretionary spending, and ensuring long-term goals are maintained",Revises the household’s spending plan to accommodate new expenses while maintaining long-term financial goals.,"1. Identify areas where discretionary spending can be reduced (e.g., entertainment, dining out).
+2. Reallocate funds to: Essential expenses (e.g., fixed costs, groceries), New child-related expenses (e.g., childcare, baby supplies).
+3. Ensure that savings for long-term goals (e.g., retirement, Lily’s education) are automated and consistent.
+4. Recommend strategies to optimize spending, such as: Using budgeting apps or tools to track expenses, Setting limits on non-essential spending categories.
+5. Ensure the revised plan is realistic and sustainable.","Discretionary Spending Areas: Identification of areas to reduce spending (e.g., entertainment, dining out).
+Reallocation Data: Funds redirected to:
+Essential expenses (e.g., fixed costs, groceries).
+New child-related expenses (e.g., childcare, baby supplies).",
+Life Event Based,Parenthood,Update household budget,Tax Optimization Agent,Role,,Focuses on decision-making by identifying and incorporating tax benefits,Identifies and incorporates tax benefits or deductions available due to the new dependent (Lily).,"1. Research and claim applicable tax benefits, such as Child Tax Credit, Dependent Care Benefits, Other deductions or credits related to childcare or education.
+2. Adjust tax withholding to reflect the new dependent, ensuring David’s paycheck reflects the updated tax situation.
+4. Provide recommendations to maximize tax savings, such as contributing to tax-advantaged accounts (e.g., 529 plan, dependent care FSA).","Tax Benefits: Research and claim applicable benefits, such as:
+Child Tax Credit.
+Dependent Care Benefits.
+Other deductions or credits related to childcare or education.
+Tax Adjustments: Update tax withholding to reflect the new dependent.",
+Life Event Based,Parenthood,Update household budget,Budget Monitoring & Review Agent,Process,,"Manages the workflow of monitoring the budget, scheduling reviews, comparing actual expenses against the budget, and making adjustments",Ensures the updated budget is implemented effectively and monitored regularly to stay aligned with financial goals.,"1. Schedule regular reviews (e.g., monthly, quarterly) to track progress.
+2. Compare actual expenses against the budget to identify deviations.
+3. Adjust the budget as needed based on: Changes in income (e.g., salary increase, bonuses), Changes in expenses (e.g., new costs for Lily, reduced discretionary spending), Updates to financial goals or priorities.
+4. Provide periodic reports to David to ensure transparency and accountability.
+5. Recommend ongoing improvements to improve financial discipline and alignment with goals.","Expense Data: Compare actual expenses against the budget to identify deviations.
+Dynamic Adjustments: Update the budget based on:
+Changes in income (e.g., salary increase, bonuses).
+Changes in expenses (e.g., new costs for Lily, reduced discretionary spending).
+Updates to financial goals or priorities.",
+Life Event Based,Parenthood,Childcare planning,Meeting Notes to Actions,Process,,Process call transcription and associated activities.,Captures and interprets meeting transcripts or notes to generate actionable insights.,Analyzes family structure and preferences based on client input.,"Family demographics, dependents, special needs, education preferences, cultural/religious considerations.",
+Life Event Based,Parenthood,Childcare planning,External PMS system connect,System,,Facilitate flow of goal planning data between two systems,AI agent embedded in or integrated with external financial planning/tax tools.,"1. Facilitates Data Dispatch to External Systems by sharing all relevant client data, including financial goals, risk tolerance, liquidity needs, and estate planning preferences, with external systems.
+2. Ingests and Interprets External Outputs by processing simulation results (e.g., optimal fund mixes, projected returns, risk metrics) and tax outputs (e.g., harvesting opportunities, gain realization timing, asset location suggestions).
+3. Aligns and Combines Outputs from funding strategies and tax planning into actionable insights, prioritizing recommendations based on client goals (e.g., retirement, liquidity), tax efficiency, and risk tolerance.","1. Financial data: Income data, expense reports, childcare costs (daycare, schooling, extracurriculars, medical expenses).
+2. Education Cost data: Inflation-adjusted Collage costs.
+3. Legal data: Guardianship nominations, trust documents, will templates, legal compliance data.",
+Life Event Based,Parenthood,Impact assessment on existing retirement goal,Retirement Goal Review Agent,System,,Automates the retrieval of retirement goal details from financial planning tools and generates summaries,Automates the review of David's retirement goal by extracting data from financial planning tools and summarizing its alignment with priorities.,"1. Retrieve retirement goal details such as target amount, timeline, and priority level.
+2. Compare retirement goals against David's overall financial priorities.
+3. Identify misalignments and flag areas requiring adjustment.
+4. Provide a concise summary of the retirement goal's alignment with broader financial objectives.","Retirement Goal Details: Target amount, timeline, and priority level.
+Financial Priorities: Alignment of the retirement goal with overall financial goals.",
+Life Event Based,Parenthood,Impact assessment on existing retirement goal,Goal Quantification Agent,Role,,"Focuses on decision-making by estimating and quantifying new financial goals, adjusting for inflation, and categorizing them","Uses AI to estimate and quantify new financial goals, such as Lily’s education, healthcare, and emergency funding. Adjusts projections dynamically for inflation and timelines.","1. Collect details of new financial goals (e.g., education, healthcare, emergency funding).
+2. Estimate costs for each goal, factoring in inflation rates and timelines. 
+3. Categorize goals based on urgency and importance.
+4. Dynamically adjust projections based on real-time changes in income or expenses.","New Goal Data: Details of new goals (e.g., education, healthcare, emergency funding).
+Estimation Inputs: Costs for new goals, inflation rates, and timelines.",
+Life Event Based,Parenthood,Impact assessment on existing retirement goal,Cash Flow and Budget Analysis Agent,System,,Focuses on interacting with financial data to determine budget flexibility,"Analyzes David's income, expenses, and savings capacity to determine budget flexibility. Simulates cash flow changes under different scenarios.","1. Analyze current income, fixed expenses, and discretionary spending. 
+2. Identify areas where discretionary spending can be reallocated.
+3. Assess savings capacity and budget flexibility to accommodate new financial goals.
+4. Simulate cash flow changes under different scenarios (e.g., income fluctuations, expense increases).","Income and Expense Data: Current income, fixed and discretionary expenses.
+Savings Capacity: Savings rate and potential for reallocation.
+Budget Flexibility: Ability to accommodate new financial goals.",
+Life Event Based,Parenthood,Impact assessment on existing retirement goal,Savings Contribution Reevaluation Agent,Process,,Manages the workflow of evaluating sustainability and making recommendations for adjustments,Reassesses retirement savings contributions and suggests adjustments using automated tools. Integrates with scenario modeling for comprehensive insights.,"1. Evaluate the sustainability of current retirement savings contributions.
+2. Assess the impact of new financial commitments on retirement savings.
+3. Suggest adjustments to savings rates or timelines to balance long-term goals with immediate needs.
+4. Integrate with scenario modeling to simulate the effects of proposed changes.","Retirement Savings Data: Current contribution rates and timelines.
+Sustainability Analysis: Feasibility of maintaining current savings levels.
+Adjustment Suggestions: Recommendations for modifying savings rates or timelines.",
+Life Event Based,Parenthood,Impact assessment on existing retirement goal,Scenario Modeling Agent,Role,,Focuses on decision-making by providing actionable insights to balance competing priorities,Uses financial modeling tools to simulate scenarios and assess the impact of funding Lily’s goals on David’s retirement plan.,"1. Model various financial scenarios, such as delaying retirement, increasing savings rates, or reducing discretionary spending.
+2. Assess the impact of each scenario on David's retirement plan and other financial goals.
+3. Incorporate external economic factors (e.g., inflation, market downturns) into simulations.
+4. Provide actionable insights to balance competing financial priorities.","Scenario Inputs: Options like delaying retirement, increasing savings, or reducing spending.
+Financial Models: Simulations of various scenarios to assess their impact.",
+Life Event Based,Parenthood,Impact assessment on existing retirement goal,Risk Tolerance Assessment Agent,Role,,Focuses on aligning investment decisions with David’s financial goals,Evaluates David’s risk tolerance and suggests adjustments to investment strategies using AI tools.,"1. Assess David’s current risk tolerance level and investment preferences.
+2. Recommend adjustments to portfolio risk levels to ensure alignment with financial goals.
+3. Periodically reassess risk tolerance to account for life stage changes or shifts in market conditions.
+4. Suggest strategies to balance risk and return based on updated assessments.","Risk Profile Data: Current risk tolerance level and preferences.
+Portfolio Adjustments: Recommendations for aligning risk levels with financial goals.",
+Life Event Based,Parenthood,Impact assessment on existing retirement goal,Investment Evaluation Agent,System,,Interacts with financial data to optimize investments,Reviews David’s portfolio to identify underperforming assets and opportunities for optimization.,"1. Analyze David’s current portfolio to identify underperforming assets.
+2. Recommend reallocations or optimizations to improve portfolio performance.
+3. Track asset performance trends over time to ensure sustained optimization.
+4. Suggest reallocations to free up funds for new financial goals, such as Lily’s education or healthcare.","Portfolio Data: Current holdings, asset performance, and diversification.
+Underperforming Assets: Identification of low-performing investments.
+Reallocation Opportunities: Suggestions for optimizing the portfolio to fund new goals.",
+Advisor Journey Based,Prospecting & Introduction,Initial Impression & Outreach,Lead Research Agent,System,,Interacts directly with digital environments to perform specific operations,Automates the process of gathering information about prospects to create personalized outreach.,"1. Scrapes data from LinkedIn, professional networks, and public profiles to gather insights about a prospect’s career, interests, and financial goals.
+2. Identifies mutual connections or shared interests to personalize outreach.
+3. Provides a summary of the prospect’s background and key details in a structured format.","Prospect Data: Name, job title, company, career history, interests, financial goals.
+Connections/Activities: Mutual connections, recent job changes, promotions, or posts.",
+Advisor Journey Based,Prospecting & Introduction,Initial Impression & Outreach,Outreach Personalization Agent,Process,,Manages the workflow of drafting personalized outreach messages and tracking their status,"Drafts personalized emails, LinkedIn messages, or call scripts for initial outreach.","1. Uses templates and AI (e.g., GPT-based models) to generate personalized outreach messages based on the prospect’s profile and financial needs.
+2. Suggests conversation starters based on mutual connections or recent activities (e.g., job changes, promotions).
+3. Tracks the status of outreach (e.g., sent, opened, replied) and provides follow-up reminders.","Prospect Profile: Name, designation, financial needs, mutual connections.
+Templates: Predefined outreach templates (emails, messages, scripts).
+Engagement Data: Outreach status (sent, opened, replied), follow-up triggers.",
+Advisor Journey Based,Prospecting & Introduction,Scheduling meetings,Meeting Scheduling Agent,System,,Automates the scheduling process by interacting with tools like booking links and sending automated reminders,Automates the process of scheduling meetings with prospects.,"1. Provides a self-service booking link (e.g., Calendly-like functionality) for prospects to select a meeting time based on the advisor’s availability.
+2. Sends automated confirmation emails with meeting details and agenda.
+3, Sends reminders (via email/SMS) before the meeting to reduce no-shows.
+4. Allows rescheduling or cancellation with minimal effort.","Advisor Availability: Synced calendar for scheduling.
+Prospect Preferences: Meeting type, preferred time, and agenda.
+Reminders: Automated confirmations and reminders for meetings.",
+Advisor Journey Based,Prospecting & Introduction,Website forms,Website Lead Capture Agent,System,,Focuses on interacting with systems to perform specific tasks related to lead management,Captures and organizes prospect information submitted through website forms.,"1. Monitors website forms and automatically captures lead details (e.g., name, email, financial goals).
+2. Qualifies leads based on responses to specific questions (e.g., “What is your primary financial goal?”).
+3. Sends an acknowledgment email to the prospect and notifies the advisor of the new lead.
+4. Updates the CRM with the captured data for seamless follow-up.","Form Data: Name, email, financial goals, qualifying responses.
+Lead Qualification: Criteria for evaluating leads.
+CRM Data: Automatic updates to CRM with lead details.",
+Advisor Journey Based,Prospecting & Introduction,Product & service info – Knowledge transfer,Knowledge Transfer Agent,Role,,Focuses on decision-making by tailoring product and service information to the prospect's needs,Provides tailored product and service information to prospects.,"1. Generates personalized brochures, presentations, or emails based on the prospect’s financial goals and interests.
+2. Recommends specific services (e.g., retirement planning, investment management) based on the prospect’s profile.
+3. Shares case studies, testimonials, and FAQs to address common concerns.
+4. Tracks whether the prospect has opened or viewed the shared materials.","Prospect Profile: Financial goals, interests, demographics.
+Content Repository: Brochures, case studies, FAQs, and presentations.
+Engagement Tracking: Whether shared materials were opened or viewed.",
+Advisor Journey Based,Prospecting & Introduction,Social media engagement,Social Media Engagement Agent,System,,Interacts with social media platforms and CRM systems to optimize engagement,Enhances the advisor’s presence on social media and engages with prospects.,"1. Schedules and posts content (e.g., blogs, articles, videos) on LinkedIn, Facebook, and Twitter.
+2. Monitors comments, messages, and mentions, and suggests responses to engage with prospects.
+3. Identifies prospects who interact with posts and adds them to the CRM for follow-up.
+4. Tracks engagement metrics (e.g., likes, shares, clicks) and provides insights to optimize content strategy.","Content Data: Blogs, articles, videos, and posting schedules.
+Engagement Metrics: Likes, shares, comments, and clicks.
+Prospect Interaction: Adding engaged prospects to CRM for follow-up.",
+Advisor Journey Based,Prospecting & Introduction,Scheduling meetings,Follow-Up Agent,Process,,"Manages the workflow of tracking lead status, sending follow-ups, and notifying the advisor about responses",Ensures consistent follow-up with prospects to maintain engagement.,"1. Tracks the status of each lead (e.g., contacted, meeting scheduled, follow-up needed).
+2. Sends automated follow-up emails or reminders based on predefined timelines (e.g., after 3 days of no response).
+3. Provides suggestions for follow-up content (e.g., articles, insights, or service updates) to re-engage the prospect.
+4. Notifies the advisor when a prospect responds or takes action.","Lead Status: Contacted, meeting scheduled, or follow-up needed.
+Follow-Up Timelines: Predefined timelines for re-engagement.
+Content Suggestions: Articles or updates for follow-ups.",
+Advisor Journey Based,Prospecting & Introduction,Initial Impression & Outreach,Lead Qualification Agent,Role,,Focuses on decision-making and aligning strategies with conversion likelihood,Evaluates the quality of leads and prioritizes them based on their potential.,"1. Analyzes lead data (e.g., financial goals, income level, engagement history) to score and rank prospects.
+2. Categorizes leads into hot, warm, or cold based on their likelihood to convert.
+3. Provides recommendations for the next steps (e.g., schedule a call, send more information, or deprioritize).","Lead Data: Financial goals, income level, engagement history.
+Scoring Criteria: Parameters to rank leads (hot, warm, cold).
+Next Steps: Recommendations for follow-up actions.",
+Advisor Journey Based,Prospecting & Introduction,Social media engagement,Analytics and Insights Agent,Role,,Focuses on decision-making by analyzing metrics and optimizing strategies,Provides data-driven insights into the effectiveness of prospecting efforts.,"1. Tracks key metrics, such as outreach success rates, meeting conversion rates, and lead response times.
+2. Identifies bottlenecks in the prospecting process (e.g., low response rates to emails).
+3. Suggests improvements based on historical data (e.g., optimal times for outreach, best-performing content).","Key Metrics: Outreach success rates, meeting conversions, response times.
+Historical Data: Past performance and engagement trends.",
+Advisor Journey Based,Proposal & Strategy Development,Investment options & recommendations,Investment Recommendation Agent,System,,Focuses on interacting with systems and data to provide actionable insights,Automates the process of analyzing client goals and generating tailored investment recommendations.,"1. Gathers client data (e.g., risk tolerance, goals) and matches it with suitable investment options.
+2. Analyzes market trends and provides a list of recommended securities, funds, or ETFs.
+3. Generates a report summarizing the rationale for each recommendation.","Client Profile: Risk tolerance, financial goals, investment preferences, constraints, and time horizon.
+Portfolio Data: Current asset allocation, holdings, and historical performance.
+Market Data: Real-time market trends, securities/funds/ETFs data, and historical performance.
+Regulatory/Tax Data: Tax brackets, exemptions, and compliance requirements.",
+Advisor Journey Based,Proposal & Strategy Development,Portfolio construction & goal alignment,Portfolio Construction Agent,Process,,Orchestrates the steps required for portfolio creation and rebalancing strategies,Builds and optimizes client portfolios based on their financial goals and risk tolerance.,"1. Uses algorithms like Modern Portfolio Theory (MPT) to determine optimal asset allocation.
+2. Simulates portfolio performance under different market conditions.
+3. Recommends rebalancing strategies to maintain alignment with goals.","Client Goals and Risk Profile: Target returns, timelines, and risk tolerance.
+Portfolio Data: Current asset allocation, holdings, and diversification metrics.
+Market Data: Historical and real-time asset performance, sector trends.",
+Advisor Journey Based,Proposal & Strategy Development,Financial planning,Financial Planning Agent,Role,,"Focuses on decision-making by creating comprehensive financial plans, analyzing the client's position, and recommending strategies for savings, investments, and risk management","Creates a comprehensive financial plan for the client, integrating savings, investments, and risk management.","1. Analyzes the client’s financial position and identifies gaps.
+2. Recommends savings strategies, tax-efficient investments, and insurance plans.
+3. Provides retirement planning projections and withdrawal strategies.","Client Financial Position: Income, expenses, liabilities, savings, net worth, and cash flow.
+Goals and Milestones: Retirement, education funding, philanthropy, and legacy planning.
+Tax/Legal Data: Tax-efficient strategies, deductions, exemptions, and legal structures.
+Insurance Data: Existing policies and gaps in coverage.",
+Advisor Journey Based,Proposal & Strategy Development,Regulations and Guidelines,Compliance and Regulation Agent,System,,Interacts with regulatory systems and performs compliance checks,Ensures all recommendations and proposals comply with regulatory requirements.,"1. Checks recommendations against regulatory guidelines and fiduciary responsibilities.
+2. Flags potential compliance issues (e.g., unsuitable investments, undisclosed conflicts of interest).
+3. Generates legal disclosures and disclaimers for inclusion in the proposal.","Regulatory Guidelines: Fiduciary responsibilities, suitability criteria, and compliance rules.
+Client Data: Risk tolerance, investment preferences, and constraints.
+Recommendations Data: Proposed securities and rationale for recommendations.",
+Advisor Journey Based,Proposal & Strategy Development,Creating & presenting proposals,Proposal Generation Agent,System,,"Interacts with systems to produce customized, presentation-ready formats",Automates the creation and presentation of client proposals.,"1, Compiles recommendations, portfolio details, and financial strategies into a professional proposal document.
+2. Includes visuals (e.g., charts, graphs) to enhance clarity.
+3. Customizes the proposal based on the client’s preferences and financial situation.
+4. Provides a presentation-ready format for client meetings.","Recommendations Data: Tailored investment options, portfolio details, and rationale.
+Client Profile: Financial goals, risk tolerance, preferences, and constraints.",
+Advisor Journey Based,Proposal & Strategy Development,Creating & presenting proposals,Feedback and Revision Agent,Process,,"Manages the workflow of tracking client feedback, suggesting revisions, and updating proposal documents",Incorporates client feedback into proposals and ensures alignment with their expectations.,"1. Tracks client comments or concerns during the proposal review process.
+2. Suggests revisions to align with client feedback.
+3. Updates the proposal document and notifies the advisor of changes.","Client Feedback: Comments, concerns, and specific requests for changes.
+Proposal Data: Original proposal document and visuals requiring updates.
+Communication Data: Meeting notes, emails, and advisor-client exchanges.",
+Advisor Journey Based,Discovery & Needs Assessment,Online/in-person meetings,Meeting Notes to Actions Agent,Process,,This agent captures and interprets meeting notes to generate actionable insights and trigger relevant agents,Captures and interprets meeting notes to generate actionable insights and trigger relevant agents.,"1. Capture and interpret meeting transcripts or notes.
+2. Summarize the meeting content into concise, actionable insights.
+3. Identify key events, such as new life events, goal changes, or new goals, and interpret their implications.
+4. Trigger other agents (e.g., Goal Management Agent, Life Event Agent) by providing the necessary details as inputs.","Meeting Transcripts/Notes: Captured from Salesforce-integrated meeting tools (e.g., Zoom, Microsoft Teams).
+Client Profile Data: Access to the client’s existing profile in Salesforce FSC, including life events, goals, and financial plan details.",
+Advisor Journey Based,Discovery & Needs Assessment,"Gathering client data (preferences, goals)",Client Data Collection,Process,,"This agent is designed to gather and organize client data, including preferences, financial goals, and personal details, ensuring efficient and secure collection. This clearly outlines a specific, repeatable process of data acquisition and organization","This agent assists in gathering and organizing client data, including preferences, financial goals, and personal details. It ensures that all required information is collected efficiently and securely","1.	Automate the process of collecting client data through online forms or during in-person/virtual meetings.
+2.	Validate the completeness of the data and flag missing or inconsistent information.
+3.	Organize the data into predefined categories (e.g., financial goals, risk tolerance, preferences)","Client-provided data (preferences, financial goals, personal details)",
+Advisor Journey Based,Discovery & Needs Assessment,Risk assessment,Risk Profiler,System,,"This agent evaluates a client's risk tolerance by analyzing financial situations, preferences, and responses to a questionnaire. It functions as a specialized system component that performs analysis and provides an output","This agent evaluates the client’s risk tolerance by analyzing their financial situation, preferences, and responses to a risk assessment questionnaire.","1.	Administer a dynamic risk assessment questionnaire to clients.
+2.	Analyze responses to categorize the client’s risk tolerance (e.g., conservative, moderate, aggressive).
+3.	Cross-reference client financial data to ensure the risk profile aligns with their financial realities.","Risk assessment questionnaire.
+Client financial data (income, expenses, assets, liabilities).",
+Advisor Journey Based,Discovery & Needs Assessment,Preliminary proposal quotes or scenarios,Preliminary Proposal Generator,Process,,"This describes a distinct, automated process for generating proposals, which is a key part of a advisory workflow.","This agent creates preliminary investment scenarios or quotes based on the client’s goals, risk tolerance, and financial situation","1.	Generate investment scenarios using predefined templates and algorithms.
+2.	Provide a range of options (e.g., conservative, moderate, and aggressive strategies).
+3.	Highlight the pros and cons of each scenario for the client’s review.","1.	Client financial data.
+2.	Risk tolerance profile.
+3.	Investment templates and historical performance data.",
+Advisor Journey Based,Onboarding & Account Setup,Explaining Terms and Conditions,Call Management & Plan,Role,,"Schedule meetings, keep record and take or triggered next applicable actions","AI-powered assistant can schedule meetings, send reminders, and conduct calls seamlessly. Moreover, it transcribes conversations and takes notes during discussions with clients, ensuring that all relevant client details are accurately recorded and stored.","Assist advisor with dynamic client profiling questions, Capture goals, preferences, and risk appetite","Client name, contact info, demographics, Investment goals, time horizon, Risk tolerance indicators",
+Advisor Journey Based,Onboarding & Account Setup,Signing Contract Agreements,Contract Docuement Generator,System,,"Transfer data between relevant systems, create documents, and manage workflows.","Generate contract agreement from firm's template and manage update, e/signature and approval workflow.","1. Generate agreement, disclosure, fees schedule and other applicable documents.
+2. Assist in update the document based on suggested modifications.
+3. Manage acknowledgement and approval workflow.","1. Client details.
+2. Compliance clauses and policies
+3. Fee structures
+4. Approval mechanism",
+Advisor Journey Based,Onboarding & Account Setup,Enrollment and Account Setup,External Onboarding system connect,System,,Facilitate flow of client onboarding data between two systems.,AI agent embedded in or integrated with external client onboarding tool.,"1. Validate client selections (account type, custodian)
+2. Provide necessary data require for onboarding a client
+3. Trigger account creation APIs","Account type (individual, joint, trust), Custodian preferences, Funding method, Legal entity info etc...",
+Advisor Journey Based,Onboarding & Account Setup,Welcome Emails/Surveys,Personalize email trigger,Process,,Process personalize email activities.,Send personalized welcome email with onboarding summary and next steps,"1. Generate email content using client profile
+2. Personalize tone and language
+3. Schedule delivery","Client name and preferred salutation, Communication preferences, Advisor name, Meeting summary etc...",
+Advisor Journey Based,Onboarding & Account Setup,Regulatory & Compliance Documentation,Compliance Document Manager,Process,,Collect documents and process data.,"Collect, store and route KYC, AML, and other compliance documentation","1. Identify required documents based on jurisdiction
+2. Auto-populate forms
+3. Route for require approval or department","Nationality, residency, tax classification, Risk profile, Required document types (ID, proof of address), Regulatory flags",
+Advisor Journey Based,Execution & Portfolio Management,Investment Execution and Portfolio Allocation,Investment Execution Assistant,Process,,"This agent focuses on automating and optimizing the execution of specific investment orders, which is a defined series of steps within the broader investment process, ensuring timely and accurate transactions.","This agent automates and optimizes the execution of investment orders, ensuring timely and accurate transactions aligned with the client’s portfolio strategy.","1.	Analyze the client’s portfolio allocation strategy and generate a list of required trades (buy/sell orders).
+2.	Trigger execution of trades across multiple platforms while minimizing transaction costs.
+3.	Monitor market conditions to identify optimal execution timings.
+4.	Provide real-time updates on trade execution status to the advisor.","1.	Portfolio allocation strategy.
+2.	Real-time market data (prices, liquidity).
+3.	Trading platform APIs.",
+Advisor Journey Based,Execution & Portfolio Management,Investment Execution and Portfolio Allocation,Portfolio Allocator,Process,,"This is a specific, repeatable process of resource distribution and adjustment within portfolio management.","This agent dynamically adjusts portfolio allocations based on client goals, risk tolerance, and market conditions.","1.	Analyze the client’s risk profile, financial goals, and current portfolio allocation.
+2.	Suggest adjustments to asset allocation based on market trends and performance metrics.
+3.	Simulate potential outcomes of allocation changes and provide recommendations to the advisor.","1.	Client risk profile and financial goals.
+2.	Current portfolio composition.
+3.	Historical and real-time market data.",
+Advisor Journey Based,Execution & Portfolio Management,Ongoing Investment Management and Training,Portfolio Optimizer,Process,,"This describes an ongoing, iterative process of analysis and recommendation.","This agent continuously monitors the client’s portfolio performance, market conditions, and client preferences to recommend adjustments that optimize returns while managing risk.","1.	Monitor portfolio performance in real-time, comparing it against benchmarks and client goals.
+2.	Analyze market trends, economic indicators, and asset performance to identify opportunities or risks.
+3.	Suggest portfolio rebalancing when allocations deviate from the client’s target due to market movements or changes in client goals.
+4.	Identify and mitigate risks such as overconcentration in specific assets, sectors, or regions.
+5.	Run simulations to evaluate the impact of potential adjustments on portfolio performance.
+6.	Notify the advisor of significant market events, portfolio underperformance, or when rebalancing is required.","1.	Portfolio composition and historical performance data.
+2.	Client risk tolerance, financial goals, and preferences.
+3.	Real-time market data (asset prices, economic indicators, news sentiment).
+4.	Benchmarks and historical trends for comparison.",
+Advisor Journey Based,Execution & Portfolio Management,Ongoing Investment Management and Training,Investment Trainer,Role,,"This agent provides ongoing training and education to advisors. This describes a role focused on human development and knowledge transfer, distinct from directly managing investments or processes","This agent provides ongoing training and education to advisors on investment strategies, tools, and market trends.","1.	Deliver personalized training modules based on the advisor’s knowledge gaps and client needs.
+2.	Provide updates on emerging investment strategies and tools.
+3.	Offer simulations and case studies for hands-on learning.","1.	Advisor’s knowledge profile and training history.
+2.	Market trends and emerging strategies.
+3.	Historical case studies and simulations.",
+Advisor Journey Based,Execution & Portfolio Management,"Monitoring Regulatory, Risk, and Compliance Requirements",Compliance Monitor,System,,"This agent tracks and ensures adherence to regulatory, risk, and compliance requirements. This implies monitoring and enforcement within a system of rules and regulations, ensuring the integrity of the overall framework.","This agent tracks and ensures adherence to regulatory, risk, and compliance requirements for all portfolio activities.","1.	Continuously monitor regulatory updates and compliance requirements.
+2.	Cross-check portfolio activities (e.g., trades, allocations) against compliance rules.
+3.	Flag potential violations and provide corrective recommendations.
+4.	Generate compliance reports for audit purposes.","1.	Regulatory frameworks and compliance rules.
+2.	Portfolio transaction history.
+3.	Client financial and personal data (for suitability checks).",
+Advisor Journey Based,Execution & Portfolio Management,Regular Documentation and Record-Keeping,Documentation Manager,System,,"This agent automates the creation, storage, and retrieval of portfolio-related documentation. This pertains to managing a system of information and records within the organization.","This agent automates the creation, storage, and retrieval of portfolio-related documentation, ensuring accurate and organized record-keeping.","1.	Generate documentation for portfolio activities (e.g., trade confirmations, allocation changes).
+2.	Organize and store documents in a secure and searchable database.
+3.	Retrieve documents for audits, client reviews, or regulatory checks.","1.	Portfolio transaction records.
+2.	Client agreements and contracts.
+3.	Regulatory documentation requirements.",
+Advisor Journey Based,"Monitoring, Optimization & Adjustments","Reassess goals, plans, life events",Goal Reassessment Agent,Process,,"Automates the process of tracking client goals and identifying changes, indicating a focus on workflow execution and sequence management",Automates the process of tracking client goals and identifying changes due to life events.,"1. Sends periodic reminders to clients to update their financial goals and report life events.
+2. Analyzes client responses to identify areas requiring adjustments.
+3. Updates the advisor’s CRM with new goals and priorities.","Client profile information: Name, age, marital status, dependents, and occupation.
+Financial goals: Short-term, medium-term, and long-term goals (e.g., retirement, education funding, philanthropy).
+Risk tolerance: Risk appetite (conservative, moderate, aggressive) and any changes over time.
+Life events: Recent or upcoming milestones (e.g., marriage, retirement, inheritance).
+Communication history: Notes from previous meetings or calls with David.
+Income and expenses: Changes in cash flow, income sources, or recurring expenses",
+Advisor Journey Based,"Monitoring, Optimization & Adjustments",Portfolio Modeling and Strategy Adjustments,Forecasting & Scenario Analysis Agent,Role,,"Performs a specialized analytical function (providing projections, evaluating outcomes), akin to a dedicated expert role within the system",Provides projections for future portfolio performance and evaluates potential outcomes under different market conditions.,"1. Uses historical data and market trends to generate forecasts for portfolio performance.
+2. Runs scenario analyses to evaluate how the portfolio would perform under various conditions (e.g., economic downturns, interest rate changes).
+3. Provides recommendations for adjustments based on forecast insights.","Historical performance data: Asset-level and portfolio-level historical returns and volatility.
+Market trends: Economic forecasts, sector performance, and interest rate projections.
+Client goals: Target returns and timelines for achieving financial goals.
+Risk parameters: Stress-testing scenarios (e.g., economic downturns, market crashes).
+Portfolio allocation: Current and proposed allocation for scenario modeling.",
+Advisor Journey Based,"Monitoring, Optimization & Adjustments",Portfolio Modeling and Strategy Adjustments,Portfolio Optimization Agent,Role,,"Automates performance analysis and recommends adjustments, embodying a strategic, decision-making role focused on optimizing a specific domain",Automates portfolio performance analysis and recommends adjustments.,"1. Evaluates portfolio performance against benchmarks and client goals.
+2. Conducts risk assessments and stress tests to identify vulnerabilities.
+3. Suggests rebalancing strategies and asset replacements to optimize performance.","Portfolio data: Current asset allocation (e.g., equities, bonds, cash, alternatives), holdings (e.g., stock symbols, fund names, real estate properties).
+Performance metrics: Historical returns, risk-adjusted returns, and benchmark comparisons.
+Market data: Real-time data on asset prices, interest rates, and economic indicators.
+Risk profile: David’s risk tolerance and any changes in his preferences.
+Investment constraints: Exclusions (e.g., ethical investing, avoiding certain sectors).
+Diversification metrics: Asset class, sector, and geographic diversification.",
+Advisor Journey Based,"Monitoring, Optimization & Adjustments","Alerts, notifications on changes to the portfolio",Alerts & Notifications Agent,Process,,"Monitors events and sends timely alerts, indicating a clear role in managing and executing a communication-based workflow or process","Monitors portfolio changes and market events, sending timely alerts to the advisor and client.","1. Tracks portfolio performance and market conditions in real time.
+2. Sends automated alerts for significant changes (e.g., asset value drops, allocation shifts).
+3. Provides actionable recommendations in the notifications.","Portfolio thresholds: Defined triggers for alerts (e.g., asset value drops by 10%, allocation shifts beyond 5%).
+Market events: Economic indicators, interest rate changes, geopolitical events.
+Real-time portfolio data: Current portfolio value, asset performance, and allocation.
+Notification preferences: David’s preferred communication channels (e.g., email, SMS, app notifications).",
+Advisor Journey Based,"Monitoring, Optimization & Adjustments",Visualization & Reporting,Visualization & Reporting Agent,System,,"Automates the creation of reports and visualizations, indicating a direct interaction with the system's data processing and output functionalities to present information",Automates the creation of portfolio performance reports and visualizations.,"1. Generates performance reports with metrics like ROI, risk-adjusted returns, and benchmark comparisons.
+2. Creates visual dashboards with charts and graphs to simplify data interpretation.
+3. Shares reports with clients via email or a secure portal.","Portfolio performance: ROI, risk-adjusted returns, and benchmark comparisons.
+Asset allocation: Current and historical allocation across asset classes, sectors, and geographies.
+Goal progress: Comparison of portfolio performance with David’s financial goals.
+Historical data: Performance trends over time (e.g., monthly, quarterly, annually).",
+Advisor Journey Based,Relationship Management,Account Servicing,Account Service Assistant,Process,,Record details and integrate data into the appropriate workflow.,"Assist in ongoing support for account maintenance, updates, and service requests","1. Route service requests to appropriate teams
+2. Track SLAs and resolution status
+3. Auto-fill forms with require details","1. Account ID, client preferences
+2. Service history
+3. Request type and seviarity",
+Advisor Journey Based,Relationship Management,Personalized FAQ,General query responder,,,GenAI Chatbot trained on company policies and processes,"Chatbot powered by AI and trained on company policy, products, client query and engagement history can provide personalised answers of queries asked.","1. Curate responses based on client type and behavior
+2. Embed in client portal or service portal/bot","1. Client segment, product usage
+2. Recent queries or service tickets
+3. Advisor notes",
+Advisor Journey Based,Relationship Management,Extended Networks & Resources,Content to client assistant,Process,,Facilitate connections to applicable mode.,"Connect clients with relevant professionals, tools, or educational content","1. Personalized services and offerings to meet client goals.
+2. Support for introductions and tool accessibility.","1. Client goals and interests
+2. Advisor network
+3. Resource library metadata",
+Advisor Journey Based,Relationship Management,Networking Support,Client event manager,Process,,Manage client communications,Enable clients to participate in curated networking events or forums,"1. Match clients to relevant events
+2. Send invites and track engagement","1. Industry, location, interests
+2. Event calendar
+3. RSVP and attendance history",
+Advisor Journey Based,Relationship Management,Community Building,Client community manager,Process,,Manage client communications,Foster client communities around shared interests or financial goals,"1. Create and manage community groups
+2. Moderate discussions and content","1. Client interests and demographics
+2. Group membership data
+3. Engagement metrics",
+Advisor Journey Based,Relationship Management,Newsletters,News insights,Process,,Triggered news,"Send personalized newsletters with market insights, updates, and tips pertaining to clients interest, investment portfolio.","1. Curate content based on client profile
+2. Schedule and track delivery
+3. Capture and maintain news source.","1. Investment preferences
+2. Communication settings
+3. Content tags and engagement history",
+Advisor Journey Based,Relationship Management,Up-skilling,Informatic content offer,Process,,Bring or triggered applicable information to clients as per companies initiatives.,"Offer learning modules or webinars to enhance financial literacy, company informations and offerings or tech fluency","1. Recommend courses or webinars, leadership videos etc...
+2. Track progress and feedback","1. Client education level
+2. Learning preferences
+3. Course catalog and completion data",

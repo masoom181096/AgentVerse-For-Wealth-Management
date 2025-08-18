@@ -1,0 +1,450 @@
+You are an expert full-stack engineer. Build a complete, production-ready web app called **AgentFlow** in ONE PASS. Do NOT use Next.js. Use **Vite + React + TypeScript**. I will attach two files:
+
+- Attached file 1: agents_graph.json  (GraphData with nodes[]/edges[]; may include legacy 6-level structure)
+- Attached file 2: agents_flat.csv    (flat list used for quick lists/search)
+
+If attachments are missing at runtime, auto-fallback to a bundled `public/data/sample.json` so the app always loads.
+
+# GOAL & HIERARCHY (MANDATORY)
+Show a beautiful, interactive **hierarchical flow** with levels:
+
+- **Level 0:** Flow
+- **Level 1:** Phase
+- **Level 2:** Workflow
+- **Level 3:** Agent (leaf)
+
+Notes:
+- The input JSON **might** contain extra levels like Class/Category (old model). **Always collapse** to the 4-level model above at load time.
+- **When an Agent is selected**, the right-side **Inspector** must show: **Category, Reasoning, Description, Role, Underlying Data, Impact** (fields come from the agent node’s data).
+
+# TECH STACK
+- Vite + React + TypeScript
+- Tailwind CSS (dark mode via `class` on `<html>`)
+- Icons: `lucide-react`
+- Graph: `reactflow`
+- DAG layout: `@dagrejs/dagre` (top→down, rank separation by level)
+- Animations: `framer-motion`
+- State: `zustand`
+- Excel parsing: `xlsx`
+- Router: `react-router-dom` (single page)
+- Utilities: `classnames`, `html-to-image` (PNG export)
+
+Install:
+```bash
+npm create vite@latest agentflow -- --template react-ts
+cd agentflow
+npm i reactflow @dagrejs/dagre framer-motion zustand xlsx react-router-dom lucide-react classnames html-to-image
+npm i -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+Tailwind:
+
+    tailwind.config.js → content: ["./index.html","./src/**/*.{ts,tsx}"]
+
+    src/index.css must contain:
+
+    @tailwind base;
+    @tailwind components;
+    @tailwind utilities;
+
+APP STRUCTURE (CREATE ALL FILES)
+
+public/
+  data/
+    sample.json     # create a minimal valid 4-level fallback (see bottom)
+
+src/
+  main.tsx
+  App.tsx
+  index.css
+
+  graph/
+    types.ts
+    layout.ts
+    transform.ts    # includes legacy->4level collapse
+
+  store/
+    useAppStore.ts
+
+  components/
+    Topbar.tsx
+    SidebarFilters.tsx
+    Inspector.tsx
+    GraphCanvas.tsx
+    nodes/
+      GroupNode.tsx
+      AgentNode.tsx
+
+  lib/
+    toast.tsx
+
+  components/ui/
+    button.tsx
+    badge.tsx
+    select.tsx
+    input.tsx
+    tooltip.tsx
+
+TYPES (src/graph/types.ts)
+
+export type NodeType = "group" | "agent";  // groups = Flow/Phase/Workflow; agent = leaf
+
+export interface AgentNodeData {
+  flow?: string;
+  phase?: string;
+  workflow?: string;
+  // keep extra fields on the agent for the Inspector:
+  category?: string;
+  reasoning?: string;
+  description?: string;
+  role?: string;
+  underlying_data?: string;
+  impact?: string;
+}
+
+export interface GNode {
+  id: string;
+  label: string;            // display label
+  type: NodeType;           // "group" or "agent"
+  level: 0 | 1 | 2 | 3;     // 0=Flow, 1=Phase, 2=Workflow, 3=Agent
+  position?: { x: number; y: number };
+  data?: AgentNodeData;     // agents have full metadata; groups have path metadata (flow/phase/workflow)
+}
+
+export interface GEdge {
+  id: string;
+  source: string;
+  target: string;
+  label?: string;
+}
+
+export interface GraphData {
+  nodes: GNode[];
+  edges: GEdge[];
+}
+
+LAYOUT (src/graph/layout.ts)
+
+    Use @dagrejs/dagre to compute top→down layout.
+
+    Rank nodes by level (0..3). Keep generous spacing: ranksep≈140, nodesep≈80.
+
+    export function layoutGraph(g: GraphData): GraphData returns nodes with position.
+
+TRANSFORM & COLLAPSE (src/graph/transform.ts)
+
+Implement utilities:
+
+import type { GraphData, GNode } from "./types";
+import * as XLSX from "xlsx";
+
+/** Basic normalizers */
+export const norm = (s?: string | null) => (s ?? "").toString().trim();
+
+/** Ensure a stable agent id */
+export const agentId = (flow:string, phase:string, workflow:string, agentName:string) =>
+  `agent::${flow}::${phase}::${workflow}::${agentName}`;
+
+/** Build 4-level graph from flat rows */
+export function buildGraphFromRows(rows: Array<{
+  Flow: string; Phase: string; "Workflow/ Activities": string;
+  "Agent Name": string; "Agent Category"?: string;
+  "Reasoning"?: string; "Brief Description"?: string;
+  "Role"?: string; "Underlying Data"?: string; "Impact"?: string;
+}>): GraphData {
+  const nodes = new Map<string,GNode>();
+  const edges: {id:string;source:string;target:string}[] = [];
+
+  function addGroup(id:string, label:string, level:0|1|2, data:any){ if(!nodes.has(id)){
+    nodes.set(id, { id, label, type:"group", level, data }); } }
+  function addEdge(a:string,b:string){ edges.push({ id: `${a}->${b}`, source:a, target:b }); }
+
+  for (const r of rows) {
+    const flow = norm(r["Flow"]) || "Unspecified Flow";
+    const phase = norm(r["Phase"]) || "Unspecified Phase";
+    const workflow = norm(r["Workflow/ Activities"]) || "Unspecified Workflow";
+    const name = norm(r["Agent Name"]) || "Unnamed Agent";
+
+    const flowId = `flow::${flow}`;
+    const phaseId = `phase::${flow}::${phase}`;
+    const wfId   = `workflow::${flow}::${phase}::${workflow}`;
+    const aId    = agentId(flow, phase, workflow, name);
+
+    addGroup(flowId, flow, 0, { flow });
+    addGroup(phaseId, phase, 1, { flow, phase });
+    addGroup(wfId, workflow, 2, { flow, phase, workflow });
+
+    if (!nodes.has(aId)) {
+      nodes.set(aId, {
+        id: aId,
+        label: name,
+        type: "agent",
+        level: 3,
+        data: {
+          flow, phase, workflow,
+          category: norm(r["Agent Category"]),
+          reasoning: norm(r["Reasoning"]),
+          description: norm(r["Brief Description"]),
+          role: norm(r["Role"]),
+          underlying_data: norm(r["Underlying Data"]),
+          impact: norm(r["Impact"]),
+        }
+      });
+    }
+
+    addEdge(flowId, phaseId);
+    addEdge(phaseId, wfId);
+    addEdge(wfId, aId);
+  }
+
+  return { nodes: Array.from(nodes.values()), edges };
+}
+
+/** Convert Excel ArrayBuffer to rows → 4-level graph */
+export function fromExcelToGraph(buf:ArrayBuffer): GraphData {
+  const wb = XLSX.read(buf, { type:"array" });
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  const rows = XLSX.utils.sheet_to_json<any>(ws, { defval:"" });
+  return buildGraphFromRows(rows);
+}
+
+/** Collapse any incoming GraphData (old 6-level or already 4-level) to the enforced 4-level model */
+export function collapseTo4Levels(input: GraphData): GraphData {
+  // If graph already looks 4-level (no class/category nodes), return as-is
+  const hasClassOrCategory = input.nodes.some(n => n.type !== "agent" && /class|agentcat/i.test(n.id));
+  if (!hasClassOrCategory) {
+    // Sanity: ensure agents are level=3, groups <=2
+    const fixedNodes = input.nodes.map(n => ({
+      ...n,
+      level: (n.type === "agent" ? 3 : (n.level as any) ?? (n.id.startsWith("workflow::") ? 2 : n.id.startsWith("phase::") ? 1 : 0))
+    }));
+    return { nodes: fixedNodes, edges: input.edges };
+  }
+
+  // Legacy: rebuild from agent nodes only
+  const agents = input.nodes.filter(n => n.type === "agent");
+  const rows = agents.map(a => ({
+    Flow: a.data?.flow ?? "",
+    Phase: a.data?.phase ?? "",
+    "Workflow/ Activities": a.data?.workflow ?? "",
+    "Agent Name": a.label ?? a.id.replace(/^agent::/,""),
+    "Agent Category": a.data?.category ?? "",
+    "Reasoning": a.data?.reasoning ?? "",
+    "Brief Description": a.data?.description ?? "",
+    "Role": a.data?.role ?? "",
+    "Underlying Data": a.data?.underlying_data ?? "",
+    "Impact": a.data?.impact ?? "",
+  }));
+  return buildGraphFromRows(rows);
+}
+
+/** Build filter options from a 4-level graph */
+export function getFilterOptions(g?: GraphData) {
+  const empty = { flows:[], phases:[], workflows:[] };
+  if (!g) return empty;
+  const flows = new Set<string>(), phases = new Set<string>(), wfs = new Set<string>();
+  g.nodes.forEach(n => {
+    const d = n.data || {};
+    if (d.flow) flows.add(d.flow);
+    if (d.phase) phases.add(d.phase);
+    if (d.workflow) wfs.add(d.workflow);
+  });
+  const sort = (s:Set<string>) => [...s].filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  return { flows: sort(flows), phases: sort(phases), workflows: sort(wfs) };
+}
+
+/** Apply filters + search to 4-level graph */
+export function subgraphByFilters(graph: GraphData, filters:{flows:string[]; phases:string[]; workflows:string[]}, searchText:string) {
+  const matches = (val?:string, list?:string[]) => !list?.length || (val ? list.includes(val) : false);
+  const q = (searchText||"").toLowerCase();
+
+  const keep = (n:GNode) => {
+    const d = n.data || {};
+    const ok = matches(d.flow, filters.flows) && matches(d.phase, filters.phases) && matches(d.workflow, filters.workflows);
+    if (!ok) return false;
+    if (!q) return true;
+    const hay = `${n.label} ${d.reasoning||""} ${d.description||""} ${d.role||""} ${d.underlying_data||""} ${d.impact||""} ${d.category||""}`;
+    return hay.toLowerCase().includes(q);
+  };
+
+  const nodes = graph.nodes.filter(keep);
+  const ids = new Set(nodes.map(n=>n.id));
+  const edges = graph.edges.filter(e => ids.has(e.source) && ids.has(e.target));
+  return { nodes, edges };
+}
+
+/** Path helper for Inspector */
+export function extractPath(n:GNode) {
+  const d = n.data || {};
+  const parts = [d.flow, d.phase, d.workflow].filter(Boolean);
+  return parts.join(" > ");
+}
+
+STORE (src/store/useAppStore.ts)
+
+Use zustand. State keys (adapted to 4-level filters):
+
+graphData: GraphData | null;
+filteredGraphData: GraphData | null;
+
+filters: { flows: string[]; phases: string[]; workflows: string[] };
+options: { flows: string[]; phases: string[]; workflows: string[] };
+
+searchText: string;
+selectedNodeId?: string;
+theme: "light" | "dark";
+filtersCollapsed: boolean;
+
+Actions:
+
+    setGraph(g): call collapseTo4Levels(g) then set graphData, filteredGraphData, and options = getFilterOptions(graphData).
+
+    applyFilters(): filteredGraphData = subgraphByFilters(graphData, filters, searchText).
+
+    setFilters(partial), clearAllFilters(), setSearchText, selectNode, toggleTheme, setFiltersCollapsed.
+
+COMPONENTS
+GraphCanvas.tsx
+
+    React Flow with nodeTypes: { group: GroupNode, agent: AgentNode }
+
+    <MiniMap/> <Controls/> <Background variant="dots" />
+
+    On data/filter/search change: run layoutGraph then fitView() (debounced).
+
+    Keyboard: f → fit, Esc → clear selection.
+
+GroupNode.tsx & AgentNode.tsx
+
+    GroupNode for Flow/Phase/Workflow levels (0/1/2) → rounded card, level chip, hover micro-scale.
+
+    AgentNode (level 3) → compact card; hover tooltip shows description.
+
+    On click: selectNode(id) and update URL hash #node=<id>.
+
+SidebarFilters.tsx
+
+    ONLY these multi-selects: Flow, Phase, Workflow (chips + remove).
+
+    “Clear All” button.
+
+    Animate mount/unmount with framer-motion.
+
+    Re-apply applyFilters() on change.
+
+Inspector.tsx (CRITICAL PER YOUR NOTE)
+
+If no selection → empty state.
+If a group: show label + level + path (extractPath).
+If an agent: must show these fields (if present):
+
+    Category
+
+    Reasoning
+
+    Description
+
+    Role
+
+    Underlying Data
+
+    Impact
+
+Use tasteful slide/fade transitions.
+Topbar.tsx
+
+    Global search (debounced).
+
+    Theme toggle (persist in localStorage, toggle .dark on <html>).
+
+    Import:
+
+        JSON: read file → JSON.parse → setGraph(collapseTo4Levels(json)) → applyFilters().
+
+        Excel: arrayBuffer() → fromExcelToGraph (already 4-level) → setGraph() → applyFilters().
+
+    Export:
+
+        PNG: export the canvas via html-to-image with filename agentflow-<timestamp>.png.
+
+        JSON: download current filteredGraphData as agentflow-subgraph.json.
+
+BOOT LOGIC (src/App.tsx)
+
+    On mount, try load in order: /data/agents_graph.json (if I put the attachment there) → /data/sample.json.
+
+    Only call res.json() when content-type includes application/json. Otherwise fall back.
+
+    After load: setGraph(collapseTo4Levels(graph)) → applyFilters().
+
+    Deep-link: if #node=<id> present, select and center it.
+
+UI PRIMITIVES (components/ui)
+
+Implement small local Button, Badge, Select, Input, Tooltip with Tailwind—no external UI codegen.
+MICRO-INTERACTIONS
+
+    Nodes: hover scale + soft shadow; agent tooltip shows description.
+
+    Filter chips: animate in/out.
+
+    Panels: spring slide.
+
+    Smooth layout transitions on filter/search.
+
+KEYBOARD SHORTCUTS
+
+    f → fit view
+
+    Esc → clear selection
+
+    Cmd/Ctrl + k → focus search
+
+ACCEPTANCE (SELF-TESTS AFTER BUILD)
+
+    App boots with sample.json if no attachments present.
+
+    Import JSON (my agents_graph.json) → graph collapses to Flow→Phase→Workflow→Agent; filters populate.
+
+    Import Excel → graph renders identical 4-level structure.
+
+    Selecting an Agent shows Category, Reasoning, Description, Role, Underlying Data, Impact in Inspector.
+
+    Filters (Flow/Phase/Workflow) narrow graph; transitions are smooth; search dims non-matches.
+
+    PNG/JSON export works; theme toggle persists; deep-link by #node= works.
+
+WHERE TO PLACE ATTACHMENTS
+
+    Save agents_graph.json to public/data/agents_graph.json
+
+    Save agents_flat.csv to public/data/agents_flat.csv (optional helper dataset)
+
+    Keep public/data/sample.json as fallback.
+
+SAMPLE FALLBACK (public/data/sample.json)
+
+Use this exact minimal 4-level graph:
+{
+"nodes": [
+{ "id": "flow::Life Event Based", "label": "Life Event Based", "type": "group", "level": 0, "data": { "flow": "Life Event Based" } },
+{ "id": "phase::Life Event Based::Parenthood", "label": "Parenthood", "type": "group", "level": 1, "data": { "flow": "Life Event Based", "phase": "Parenthood" } },
+{ "id": "workflow::Life Event Based::Parenthood::Education Funding", "label": "Education Funding", "type": "group", "level": 2, "data": { "flow": "Life Event Based", "phase": "Parenthood", "workflow": "Education Funding" } },
+{ "id": "agent::Life Event Based::Parenthood::Education Funding::Goal Extraction Agent", "label": "Goal Extraction Agent", "type": "agent", "level": 3, "data": {
+"flow": "Life Event Based",
+"phase": "Parenthood",
+"workflow": "Education Funding",
+"category": "Analysis Agent",
+"reasoning": "NLP transform",
+"description": "Extracts structured goals from client notes.",
+"role": "Interpret & Summarize",
+"underlying_data": "Client notes",
+"impact": "Clear, actionable tasks"
+} }
+],
+"edges": [
+{ "id": "e1", "source": "flow::Life Event Based", "target": "phase::Life Event Based::Parenthood" },
+{ "id": "e2", "source": "phase::Life Event Based::Parenthood", "target": "workflow::Life Event Based::Parenthood::Education Funding" },
+{ "id": "e3", "source": "workflow::Life Event Based::Parenthood::Education Funding", "target": "agent::Life Event Based::Parenthood::Education Funding::Goal Extraction Agent" }
+]
+}
