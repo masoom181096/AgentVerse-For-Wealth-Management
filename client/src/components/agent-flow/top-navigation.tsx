@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Filter, Upload, Download, Moon, Sun, ProjectorIcon } from 'lucide-react';
-import tensaiLogo from '@assets/1656527467732_1756376719244.jpg';
+import tensaiLogo from '@assets/1656527467732-removebg-preview_1756376944239.png';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
