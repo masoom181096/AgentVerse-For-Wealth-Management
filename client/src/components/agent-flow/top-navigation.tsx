@@ -99,8 +99,12 @@ export function TopNavigation({
         <div className="flex items-center justify-between">
           {/* Logo and Title */}
           <div className="flex items-center space-x-4">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-              <ProjectorIcon className="text-white w-4 h-4" />
+            <div className="w-8 h-8 flex items-center justify-center">
+              <img 
+                src="/attached_assets/1656527467732_1756376719244.jpg" 
+                alt="Tensai Logo" 
+                className="w-8 h-8 object-contain"
+              />
             </div>
             <div>
               <h1 className="text-xl font-semibold text-gray-900 dark:text-white">AgentVerse for Wealth Advisory</h1>
