@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Search, Filter, Upload, Download, Moon, Sun, ProjectorIcon } from 'lucide-react';
+import tensaiLogo from '@assets/1656527467732_1756376719244.jpg';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
@@ -101,7 +102,7 @@ export function TopNavigation({
           <div className="flex items-center space-x-4">
             <div className="w-8 h-8 flex items-center justify-center">
               <img 
-                src="/attached_assets/1656527467732_1756376719244.jpg" 
+                src={tensaiLogo} 
                 alt="Tensai Logo" 
                 className="w-8 h-8 object-contain"
               />
