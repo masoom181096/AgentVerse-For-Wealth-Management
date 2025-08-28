@@ -104,7 +104,6 @@ export function TopNavigation({
             </div>
             <div>
               <h1 className="text-xl font-semibold text-gray-900 dark:text-white">AgentVerse for Wealth Advisory</h1>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Reimagined Advisory Workflows</p>
             </div>
           </div>
 
