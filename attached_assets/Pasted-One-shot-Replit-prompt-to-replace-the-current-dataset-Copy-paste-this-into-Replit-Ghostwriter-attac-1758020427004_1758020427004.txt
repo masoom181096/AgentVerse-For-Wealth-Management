@@ -1,0 +1,101 @@
+One-shot Replit prompt to replace the current dataset
+Copy–paste this into Replit/Ghostwriter (attach the two files above). It overwrites your old files and ensures the app fully replaces in-memory data (no merging), so filters and agent details come strictly from the new dataset.
+You are an expert full-stack engineer. Replace my app’s dataset with NEW files and guarantee there’s NO overlap with the old data.
+
+### What I will attach
+- agents_graph.json  ← authoritative source for graph + filters
+- agents_flat.csv    ← optional helper (lists/search only)
+
+### File overwrite
+- Save both to: `public/data/`
+  - `public/data/agents_graph.json`
+  - `public/data/agents_flat.csv`
+
+### Loader (App.tsx)
+- Always fetch with cache busting and no-store:
+  ```ts
+  async function fetchJSON(url: string) {
+    const res = await fetch(url + (url.includes('?') ? '' : `?t=${Date.now()}`), { cache: "no-store" });
+    const ct = res.headers.get("content-type") || "";
+    if (!res.ok || !ct.includes("application/json")) throw new Error("Not JSON");
+    return res.json();
+  }
+•	On mount:
+•	const setGraph = useAppStore.getState().setGraph;
+•	const applyFilters = useAppStore.getState().applyFilters;
+•	
+•	(async () => {
+•	  try {
+•	    const g = await fetchJSON("/data/agents_graph.json");
+•	    setGraph(g);        // HARD REPLACE dataset
+•	    applyFilters();     // recompute subgraph + cross-options
+•	  } catch {
+•	    const g = await fetchJSON("/data/sample.json");
+•	    setGraph(g);
+•	    applyFilters();
+•	  }
+•	})();
+Store semantics (src/store/useAppStore.ts)
+•	IMPORTANT: Replace, don’t merge. Reset filters & selection when new data loads.
+•	import { create } from "zustand";
+•	import type { GraphData } from "@/graph/types";
+•	import { subgraphByFilters, getCrossOptions, collapseTo4Levels } from "@/graph/transform";
+•	
+•	type Filters = { flows: string[]; phases: string[]; workflows: string[] };
+•	
+•	export const useAppStore = create<{
+•	  graphData: GraphData | null;
+•	  filteredGraphData: GraphData | null;
+•	  filters: Filters;
+•	  options: { flows: string[]; phases: string[]; workflows: string[] };
+•	  selectedNodeId?: string;
+•	  setGraph: (g: GraphData) => void;
+•	  applyFilters: () => void;
+•	  setFilters: (f: Partial<Filters>) => void;
+•	  clearAllFilters: () => void;
+•	}>((set, get) => ({
+•	  graphData: null,
+•	  filteredGraphData: null,
+•	  filters: { flows: [], phases: [], workflows: [] },
+•	  options: { flows: [], phases: [], workflows: [] },
+•	
+•	  setGraph: (g) => {
+•	    // HARD REPLACE dataset and clear UI state
+•	    const base = collapseTo4Levels(g);
+•	    const options = getCrossOptions(base, { flows: [], phases: [], workflows: [] });
+•	    set({
+•	      graphData: base,
+•	      filteredGraphData: base,
+•	      filters: { flows: [], phases: [], workflows: [] },
+•	      options,
+•	      selectedNodeId: undefined,
+•	    });
+•	  },
+•	
+•	  applyFilters: () => {
+•	    const { graphData, filters } = get();
+•	    if (!graphData) return;
+•	    const sub = subgraphByFilters(graphData, filters);
+•	    const options = getCrossOptions(graphData, filters);
+•	    set({ filteredGraphData: sub, options });
+•	  },
+•	
+•	  setFilters: (f) => {
+•	    set((s) => ({ filters: { ...s.filters, ...f }, selectedNodeId: undefined }));
+•	    get().applyFilters();
+•	  },
+•	
+•	  clearAllFilters: () => {
+•	    set({ filters: { flows: [], phases: [], workflows: [] }, selectedNodeId: undefined });
+•	    get().applyFilters();
+•	  },
+•	}));
+Filters UI
+•	Dropdowns should render from useAppStore().options only (which is recomputed from current graph). Don’t keep any static “allOptions” array that survives between datasets.
+Reload button (optional)
+•	Add a Reload Data button to fetch /data/agents_graph.json?t=${Date.now()} and call setGraph(g); applyFilters();.
+Acceptance
+•	Replace the two files under public/data/, refresh or click Reload.
+•	Filter options & graph should reflect ONLY the new dataset.
+•	Selecting an Agent shows category, reasoning, description, role, underlying_data, impact from the new JSON.
+•	No duplicate/ghost options from the old files.
