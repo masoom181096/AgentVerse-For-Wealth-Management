@@ -34,6 +34,7 @@ export interface Filters {
   flows: string[];
   phases: string[];
   workflows: string[];
+  searchTerm: string;
 }
 
 export interface FilterOptions {

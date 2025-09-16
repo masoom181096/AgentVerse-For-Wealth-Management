@@ -18,18 +18,18 @@ interface AppStore {
 export const useAppStore = create<AppStore>((set, get) => ({
   graphData: null,
   filteredGraphData: null,
-  filters: { flows: [], phases: [], workflows: [] },
+  filters: { flows: [], phases: [], workflows: [], searchTerm: '' },
   options: { flows: [], phases: [], workflows: [] },
   selectedNodeId: undefined,
 
   setGraph: (g) => {
     // HARD REPLACE dataset and clear UI state
     const base = collapseTo4Levels(g);
-    const options = getCrossOptions(base, { flows: [], phases: [], workflows: [] });
+    const options = getCrossOptions(base, { flows: [], phases: [], workflows: [], searchTerm: '' });
     set({
       graphData: base,
       filteredGraphData: base,
-      filters: { flows: [], phases: [], workflows: [] },
+      filters: { flows: [], phases: [], workflows: [], searchTerm: '' },
       options,
       selectedNodeId: undefined,
     });
@@ -49,7 +49,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   },
 
   clearAllFilters: () => {
-    set({ filters: { flows: [], phases: [], workflows: [] }, selectedNodeId: undefined });
+    set({ filters: { flows: [], phases: [], workflows: [], searchTerm: '' }, selectedNodeId: undefined });
     get().applyFilters();
   },
 

@@ -1,0 +1,2892 @@
+{
+  "nodes": [
+    {
+      "id": "flow::Life Event Based",
+      "label": "Life Event Based",
+      "type": "group",
+      "level": 0,
+      "data": {
+        "flow": "Life Event Based"
+      }
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood",
+      "label": "Parenthood",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding",
+      "label": "Education Funding",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Meeting Summarization",
+      "label": "Meeting Summarization",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Manages the workflow of converting unstructured data into structured actions",
+        "description": "Captures and interprets meeting notes to generate actionable insights and trigger relevant agents.",
+        "role": "1. Capture and interpret meeting transcripts or notes.\n2. Summarize the meeting content into concise, actionable insights.\n3. Identify key events, such as new life events, goal changes, or new goals, and interpret their implications.\n4. Trigger other agents (e.g., Goal Management Agent, Life Event Agent) by providing the necessary details as inputs.",
+        "underlying_data": "Meeting Transcripts/Notes: Captured from Salesforce-integrated meeting tools (e.g., Zoom, Microsoft Teams).\nClient Profile Data: Access to the client’s existing profile in Salesforce FSC, including life events, goals, and financial plan details.",
+        "impact": "Action Notes"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Education Planning",
+      "label": "Education Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Interacts with Salesforce Financial Services Cloud (FSC) to create or update life events, ensuring accurate data entry and integration with other systems",
+        "description": "Creates or updates life events in Salesforce Financial Services Cloud (FSC)",
+        "role": "1. Take required inputs (e.g., event type, date, associated client) to set up a new Life Event in Salesforce or modify an existing Life Event.\n2. Ensure the Life Event is accurately linked to the client’s profile and financial plan in Salesforce Financial Services Cloud (FSC).\n3. Trigger the Portfolio Monitoring Assistant Agent to update the client’s portfolio status based on the Life Event.",
+        "underlying_data": "Client Profile Data: Access to the client’s existing profile in Salesforce FSC, including current Life Events, goals, and financial plan.\nInput Data: Required inputs provided by other agents (e.g., Meeting Notes to Actions Agent) or manually by the advisor, such as: Event type (e.g., \"Birth of a Child\"), Event date, Associated details (e.g., dependent's name, relationship).",
+        "impact": "Education Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Financial Planning",
+      "label": "Financial Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Automates the process of creating or updating financial goals in Salesforce FSC, focusing on data management and integration",
+        "description": "Creates or updates financial goals in Salesforce Financial Services Cloud (FSC).",
+        "role": "1. Take required inputs (e.g., goal type, target amount, time horizon, priority level) to set up a new Goal in Salesforce or modify an existing Goal.\n2. Ensure the Goal is accurately linked to the client’s profile and financial plan in Salesforce Financial Services Cloud (FSC).\n3. Trigger the Portfolio Monitoring Assistant Agent to update the client’s portfolio status based on the new or updated Goal.",
+        "underlying_data": "Client Profile Data: Access to the client’s existing profile in Salesforce FSC, including current goals, life events, and financial plan.\nInput Data: Required inputs provided by other agents (e.g., Meeting Notes to Actions Agent), such as: Goal type (e.g., \"Education Savings\"), Target amount, Time horizon (e.g., 10 years), Priority level (e.g., \"High Priority\").",
+        "impact": "Goal Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Proposal Creation",
+      "label": "Proposal Creation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Orchestrates the workflow for proposal creation",
+        "description": "Consolidates outcomes from various agents to generate a comprehensive proposal report.",
+        "role": "1. Orchestrate and consolidate the outcomes of the Current Portfolio Assessment Agent and other relevant agents.\n2. Generate a comprehensive proposal report that includes portfolio analysis, actionable recommendations, and alignment with the client’s financial goals and strategy.\n3. Present the proposal in a professional format that can be shared with the client.",
+        "underlying_data": "Current Portfolio Assessment Outcomes: Summary, projections, and commentary provided by the Current Portfolio Assessment Agent.\nClient Financial Goals: Goals set or updated by the Set Goal in SF Agent. \nPortfolio Performance and Benchmarks: Detailed performance metrics and benchmarks fetched by the Fetch PMS Details Agent.\nLife Events: Relevant life events provided by the Set Life Event in SF Agent that may impact the client’s financial plan.\nAdvisor Recommendations: Advisor’s manual inputs or preferences for the proposal, if applicable.",
+        "impact": "Proposal Generator"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Automates client notifications, selecting appropriate communication channels and ensuring timely delivery of updates",
+        "description": "Notifies clients with updates, alerts, or reports through their preferred communication channels.",
+        "role": "1. Notify clients with the required details, which may include text messages, PDF reports, or alerts.\n2. Determine the most appropriate communication channel (e.g., email, mobile SMS, client portal) based on the client’s preferences and the nature of the notification.\n3. Ensure timely and accurate delivery of notifications to enhance client engagement and satisfaction.",
+        "underlying_data": "Client Communication Preferences: Retrieve client preferences for communication channels (e.g., email, SMS, or client portal) stored in Salesforce Financial Services Cloud (FSC).\nNotification Content: Text-based updates, alerts, or reports generated by other agents, such as: Portfolio updates from the Current Portfolio Assessment Agent, Proposal reports from the Agents to Orchestrate, Consolidate & Generate Proposal, Alerts from the Portfolio Monitoring Assistant Agent.\nClient Profile Data: Contact details (e.g., email address, phone number) and client portal access information stored in Salesforce FSC.",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Scenario Modeling",
+      "label": "Scenario Modeling",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Focuses on decision-making and aligning strategies with client goals",
+        "description": "Evaluates and compares various funding options tailored to the client’s financial goals.",
+        "role": "1. Analyze various funding options available to the client.\n2. Evaluate each option based on contributions, tax efficiencies, and associated risks.\n3. Provide a comparative analysis to help the client decide on the best combination of funding options tailored to their financial goals and preferences.",
+        "underlying_data": "Client Financial Goals: Goals set by the client (e.g., retirement, education, home purchase) to determine the suitability of funding options.\nFunding Options: Details of available funding options, such as: 529, Personal savings, Loans or credit facilities, Investment accounts (e.g., 401(k), IRAs, mutual funds), Tax-advantaged accounts (e.g., Health Savings Accounts, education savings plans).\nTax Regulations: Relevant tax rules and benefits associated with each funding option, including deductions, exemptions, and tax deferral opportunities.\nRisk Tolerance: Client-specific risk tolerance to evaluate the risk levels of funding options.\nMarket Data: Current market conditions and interest rates to assess the viability of funding options like loans or investments.\nContribution Limits: Contribution limits or caps for tax-advantaged accounts (e.g., annual limits for IRAs or 401(k)s).",
+        "impact": "Scenario Modelling"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Trend Analysis",
+      "label": "Trend Analysis",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Supports decision-making by providing advisors with relevant updates",
+        "description": "Analyzes financial news to identify risks, trends, and actionable insights.",
+        "role": "1. Connect to news portals (e.g., Google News Alerts, financial news APIs, or RSS feeds) to fetch relevant news and updates on specific funds or products.\n2. Analyze the fetched news to identify potential risks, performance trends, and key insights.\n3. Provide actionable analysis to advisors for better decision-making and client communication.",
+        "underlying_data": "News Portals and APIs: Google News Alerts, \nFinancial news platforms (e.g., Bloomberg, Reuters, Yahoo Finance), Fund-specific news from fund houses or asset management companies.\nFund/Product Details: \nFund name, type, and category.\nPerformance metrics and risk indicators (from the Fund/Product Details Agent).\nMarket Data: Broader market trends and events that may impact fund performance.\nSentiment Analysis Data: Positive, negative, or neutral sentiment derived from the news articles.",
+        "impact": "Market Analysis"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Portfolio Tracking",
+      "label": "Portfolio Tracking",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Interacts with Salesforce FSC to provide real-time alerts",
+        "description": "Monitors client portfolios for changes or events that impact financial plans.",
+        "role": "1. Continuously monitor all client portfolios associated with the advisor in Salesforce Financial Services Cloud (FSC).\n2. Detect changes or events that impact client portfolios, such as new Life Events, new or modified Goals, market fluctuations, or portfolio underperformance.\n3. Alert the advisor in real-time on their mobile device or within Salesforce, highlighting the impacted portfolio and the specific area of impact.",
+        "underlying_data": "Client Portfolio Data: Comprehensive portfolio details for each client, including asset allocation, performance metrics, and risk levels.\nLife Events and Goals: Updates from the Set Life Event in SF Agent and Set Goal in SF Agent to assess their impact on the portfolio.\nMarket Data: External financial market data (e.g., stock prices, interest rates, and economic indicators) to identify market-driven portfolio risks.\nAdvisor Preferences: Customizable thresholds and preferences set by the advisor for alerts (e.g., \"Notify me if portfolio performance drops below X%\").",
+        "impact": "Portfolio Monitoring"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Performance Summarization",
+      "label": "Performance Summarization",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Generates detailed portfolio summary reports, presenting insights and metrics in a professional format for client communication",
+        "description": "Generates a detailed report summarizing portfolio performance and alignment with goals.",
+        "role": "1. Generate a detailed Portfolio Summary Report using the outcomes of the Current Portfolio Assessment Agent.\n2. Present the report in a professional and structured format, including key insights, performance metrics, and alignment with client goals.\n3. Provide the report in a shareable format (e.g., PDF) for advisors to review and share with clients.",
+        "underlying_data": "Current Portfolio Assessment Outcomes: Portfolio summary, projections, and commentary generated by the Current Portfolio Assessment Agent.\nClient Financial Goals: Goals set or updated by the Set Goal in SF Agent, which are used to evaluate portfolio alignment.\nPerformance Metrics and Benchmarks: Detailed performance data and benchmarks fetched by the Fetch PMS Details Agent.\nLife Events: Relevant life events provided by the Set Life Event in SF Agent that may impact the portfolio or financial goals.",
+        "impact": "Reports Generator"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Portfolio Implementation",
+      "label": "Portfolio Implementation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Prepares and sends details for implementing portfolio changes, ensuring updates are reflected in the PMS",
+        "description": "Prepares and sends details for implementing portfolio changes in the Portfolio Management System (PMS).",
+        "role": "1. Construct the required details for implementing new changes to the client’s portfolio.\n2. Send these details to the Portfolio Management System (PMS) for setup.\n3. Receive confirmation from the PMS on the successful setup of the portfolio changes.\n4. Trigger the Update Client Portfolio Details in SF Agent to ensure Salesforce reflects the updated portfolio information.",
+        "underlying_data": "Proposed Portfolio Changes: Details of recommended portfolio changes generated by the Portfolio Summary Report Agent or other relevant agents.\nClient Preferences and Constraints: Client-specific preferences, constraints, or restrictions on portfolio construction (e.g., risk tolerance, asset allocation limits).\nPMS Configuration Requirements: Specific data formats and inputs required by the PMS for setting up portfolio changes.\nPMS Confirmation: Feedback or confirmation from the PMS on whether the setup was successful or if further adjustments are needed.",
+        "impact": "Implementation Coordination"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Education Funding::Portfolio Analytics",
+      "label": "Portfolio Analytics",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Education Funding",
+        "category": "",
+        "reasoning": "Fetches and displays fund or product details from the Fund Master and websites, providing actionable insights for investment decisions",
+        "description": "Provides insights into funds or products to support investment decisions.",
+        "role": "1. Connect to the Fund Management System (FMS) to fetch relevant fund or product details.\n2. Retrieve and display critical information such as performance metrics, risk factors, and other key attributes.\n3. Provide advisors with actionable insights to help clients make informed investment decisions.",
+        "underlying_data": "Fund/Product Information: \nFund name, type (e.g., equity, fixed income, hybrid), and category, Fund manager details and tenure, Key attributes such as expense ratio, minimum investment, and fund size.\nPerformance Metrics: \nHistorical returns (e.g., 1-year, 3-year, 5-year, and since inception), Benchmark comparisons, Alpha, beta, Sharpe ratio, and other performance indicators.\nRisk Metrics: \nVolatility, standard deviation, and maximum drawdown.\nSector or geographic concentration risks.\nCredit risk (for debt funds).\nFund Holdings: Top holdings and their weightage in the portfolio, Sectoral and geographic allocation.\nExternal Data Sources: \nMarket trends or news that may impact fund performance.",
+        "impact": "Insights"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Life and Health Insurance",
+      "label": "Life and Health Insurance",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Life and Health Insurance"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Life and Health Insurance::Insurance Planning",
+      "label": "Insurance Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Life and Health Insurance",
+        "category": "",
+        "reasoning": "Interacts with systems and databases to access David's insurance policies",
+        "description": "Automates the review of David's existing insurance policies to identify gaps in coverage based on his updated family profile.",
+        "role": "1. Access David’s insurance policies from the system or database.\n2. Analyze the policies to determine coverage areas (e.g., life insurance, health insurance, disability insurance).\n3. Compare coverage against David’s updated family profile, factoring in Lily’s needs (e.g., education, healthcare, future lifestyle).\n4. Generate a report for Sarah that highlights: Coverage gaps, recommendations for additional coverage or policy enhancements.\n5. Provide actionable insights to help Sarah prioritize next steps in the workflow.",
+        "underlying_data": "Policy Data: Details of David’s current insurance policies (e.g., life, health, disability).\nFamily Profile: Updated family details, including Lily’s needs (e.g., education, healthcare, lifestyle).\nCoverage Analysis: Comparison of current coverage with family needs to identify gaps.\nReport Insights: Coverage gaps, recommendations for additional policies, and prioritization steps.",
+        "impact": "Insurance Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Life and Health Insurance::Scenario Modeling",
+      "label": "Scenario Modeling",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Life and Health Insurance",
+        "category": "",
+        "reasoning": "Decision-making is involved",
+        "description": "Calculates the additional insurance coverage needed for David’s updated responsibilities and visualizes the results for informed decision-making.",
+        "role": "1. Run simulations based on David’s financial goals, including:\nLily’s education funding, Healthcare costs for Lily and the family, Maintaining a desired lifestyle for Lily in case of unforeseen events.\n2. Use predictive modeling to estimate the financial impact of different coverage levels.\n3. Generate easy-to-understand visualizations (e.g., charts, graphs) showing: How increased coverage would support specific goals, Cost comparisons for different coverage scenarios.\n4. Provide Sarah with a detailed report to discuss with David during their meeting.",
+        "underlying_data": "Financial Goals: Data on Lily’s education funding, healthcare costs, and desired lifestyle.\nSimulations: Predictive models estimating the financial impact of various coverage levels.",
+        "impact": "Scenario Modelling"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Life and Health Insurance::Portfolio Tracking",
+      "label": "Portfolio Tracking",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Life and Health Insurance",
+        "category": "",
+        "reasoning": "Ensures the process of monitoring and adjustment is executed smoothly",
+        "description": "Continuously monitors David’s insurance policies and savings accounts, sending alerts and suggesting adjustments as needed.",
+        "role": "1. Track the performance of David’s insurance policies and savings accounts in real time.\n2. Monitor key metrics, such as: Policy coverage adequacy, Growth of the Health Savings Fund, Any changes in David’s financial profile (e.g., income, expenses).\n3. Send alerts to Sarah if adjustments are needed, such as updating policies due to regulatory changes, increasing contributions to the Health Savings Fund, addressing gaps caused by life events (e.g., job changes, health issues).\n4. Generate periodic performance reports showing progress toward financial goals, recommendations for optimizing the plan.\n5. Ensure David’s financial strategy remains aligned with his evolving needs and priorities.",
+        "underlying_data": "Policy and Savings Data: Real-time tracking of insurance policies and savings accounts.\nKey Metrics: Policy adequacy, health savings growth, financial profile changes (e.g., income, expenses).\nAlerts: Notifications for updates due to regulatory changes, life events, or gaps.\nPerformance Reports: Regular updates on financial progress and optimization recommendations.",
+        "impact": "Portfolio Monitoring"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Life and Health Insurance::Portfolio Rebalancing",
+      "label": "Portfolio Rebalancing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Life and Health Insurance",
+        "category": "",
+        "reasoning": "Decision-making is involved",
+        "description": "Optimizes health insurance plans based on family health history and anticipated medical expenses.",
+        "role": "1. Analyzes cost-benefit of health insurance plans.\n2. Identifies potential savings through HSAs or FSAs.\n3. Suggests plans tailored to family health needs.",
+        "underlying_data": "1. Current Health Insurance Policy Details\n2. Family Health History\n3. Anticipated Medical Expenses\n4. Health Savings Accounts (HSAs) or Flexible Spending Accounts (FSAs)\n5. Available Health Insurance Plans\n6. Regulatory and Compliance Data - Local and federal regulations impacting health insurance plans",
+        "impact": "Rebalancing Agent"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Estate Planning",
+      "label": "Estate Planning",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Estate Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Estate Planning::Meeting Summarization",
+      "label": "Meeting Summarization",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Estate Planning",
+        "category": "",
+        "reasoning": "Process call transcription and associated activities",
+        "description": "Captures and interprets meeting transcripts or notes to generate actionable insights.",
+        "role": "1. Transcription: Captures and interprets meeting transcripts or notes\n2. Identify Key Points & Events: Summarizes meeting content into concise insights and detects key events such as life events or goal changes.\n3. Capture Details: Extracts actionable items, such as tasks or follow-up actions for advisors\n4. Store and Create Events: Stores relevant details in Salesforce and creates tasks or triggers events",
+        "underlying_data": "1. Call Transcript - child's details (e.g., name, date of birth) and family dynamics, along with financial status, existing savings, and insurance policies.\n2. Meeting transcripts/notes from Salesforce-integrated tools and client profile data from Salesforce FSC.\n3. Information on the client’s goals for the child’s education, lifestyle, and healthcare, as well as legal or tax considerations.",
+        "impact": "Action Notes"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Estate Planning::Portfolio Implementation",
+      "label": "Portfolio Implementation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Estate Planning",
+        "category": "",
+        "reasoning": "Process call outcome activities",
+        "description": "Manages and updates beneficiary information to ensure alignment with client goals and financial plans.",
+        "role": "Reviews beneficiary designations, proposes updates, generates alerts, and collaborates with other agents.",
+        "underlying_data": "1. Client profile data from Salesforce FSC \n2. Including financial accounts, and beneficiary details.\n3. Beneficiary details.",
+        "impact": "Implementation Coordination"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Estate Planning::Inheritance Planning",
+      "label": "Inheritance Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Estate Planning",
+        "category": "",
+        "reasoning": "Process uploaded documents data and related tasks",
+        "description": "Upload, parse documents such as wills, insurance policies, and trusts and extract key entities like beneficiaries, trustees, assets, liabilities, and policy terms/legal clauses",
+        "role": "1. Extracts content and metadata for further processing\n2. Enables semantic understanding of document content",
+        "underlying_data": "1. PDFs, DOCX, scanned images (OCR), metadata from Salesforce records - Legal and Contractual Data, Annotated Legal Clause Data, Product or Service Details etc..\n2. Pre-trained classification models, annotated legal clause datasets",
+        "impact": "Document Processing"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Estate Planning::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Estate Planning",
+        "category": "",
+        "reasoning": "Act as a secretary to schedule and manage call with subsequent activities.",
+        "description": "An AI-powered assistant that schedules, reminds, and conducts calls, transcribes conversations, and takes notes in collaboration with financial advisors, clients, tax planners, attorneys, etc.",
+        "role": "1. Collaboration Support: Acts as a bridge between multiple stakeholders, ensuring clear communication and alignment on financial goals and strategies.\n2. Data Integration: Utilizes underlying financial plans, client profiles, and other relevant documents to provide contextually relevant insights during discussions.\n3. Reminders and Notifications: Sends timely reminders to all participants about upcoming meetings, deadlines, or tasks related to financial planning.\n4. Real-Time Transcription: Provides live transcription of discussions during calls or meetings, capturing key points and decisions.\n5. Note-Taking and Summarization: Generates actionable notes and summaries from conversations, highlighting important tasks, follow-ups, and insights.",
+        "underlying_data": "1. Financial Plan; Processes data from schedules, meeting logs, client profiles, and financial documents.\n2. Schedules, deadlines, and relevant documents.\n3. Notes and summaries, follow-ups points",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Tax Planning",
+      "label": "Tax Planning",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Tax Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Tax Planning::Tax Strategy",
+      "label": "Tax Strategy",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Tax Planning",
+        "category": "",
+        "reasoning": "Primarily focuses on interacting with a system (tax laws and eligibility criteria) to gather and present comprehensive data, acting as an information-gathering component of a larger system",
+        "description": "This agent gathers a comprehensive list of tax benefits available based on current tax laws and eligibility criteria. It ensures that advisor has access to all relevant options for client's situation.",
+        "role": "1. Access the latest tax laws and regulations from government databases or trusted tax resources.\n2. Retrieve David’s financial and personal profile from the system.\n3. Match David’s profile against eligibility criteria for available tax benefits.\n4. Generate a comprehensive list of all tax benefits that David qualifies for.\nProvide the list to Sarah for further analysis.",
+        "underlying_data": "* Current tax laws and regulations.\n* David's financial profile (income, expenses, assets, liabilities).\n* Family details (dependents, marital status, etc.).\n* Employment details (job type, retirement plans, etc.).",
+        "impact": "Tax Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Tax Planning::Scenario Modeling",
+      "label": "Scenario Modeling",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Tax Planning",
+        "category": "",
+        "reasoning": "This agent performs a crucial step in the tax planning process by creating detailed scenarios and analyzing implications, directly contributing to the analytical phase of a workflow",
+        "description": "This agent creates detailed scenarios for each shortlisted tax benefit, including tax implications and potential savings. It provides advisors with clear, data-driven insights to present to client.",
+        "role": "1. Take the refined list of tax benefits and calculate potential tax savings for each option.\n2. Generate detailed scenarios showing the financial impact of each benefit.\n3. Include visualizations (e.g., charts, tables) to make the data easier to understand.\n4. Highlight the pros and cons of each scenario.\n5. Provide the scenarios to Sarah to discuss with David.",
+        "underlying_data": "* Refined list of tax benefits (provided by the Tax Benefits Shortlisting Agent).\n* Financial data (income, deductions, tax bracket, etc.).\n* Tax calculation formulas and rules.",
+        "impact": "Scenario Modelling"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Tax Planning::Portfolio Implementation",
+      "label": "Portfolio Implementation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Tax Planning",
+        "category": "",
+        "reasoning": "This agent outlines the actionable steps for putting recommended strategies into practice, effectively planning and guiding the execution phase of the overall process",
+        "description": "This agent outlines the next steps for implementing the recommended tax-saving strategies. It provides advisor with a clear roadmap for execution.",
+        "role": "1. Break down each recommended strategy into actionable steps.\n2. Identify any required documents, forms, or deadlines for implementation.\n3. Create a timeline for executing each step.\n4. Provide Sarah with a detailed roadmap to discuss with David.",
+        "underlying_data": "* Recommended strategies (provided by the Strategy Recommendation Agent).\n* Implementation requirements for each strategy (e.g., paperwork, deadlines).\n* David’s availability and preferences for implementation.",
+        "impact": "Implementation Coordination"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Emergency Funds",
+      "label": "Emergency Funds",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Emergency Funds"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Impact Analysis",
+      "label": "Portfolio Impact Analysis",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Emergency Funds",
+        "category": "",
+        "reasoning": "Involves decision making",
+        "description": "Assesses the availability of instantly accessible cash and near-liquid assets in David’s financial portfolio.",
+        "role": "1. Evaluate the proportion of wealth held in instantly accessible cash (e.g., savings accounts).\n2. Analyze near-liquid assets like debt funds, short-term bonds, or money market instruments.\n3. Assess global accounts or standby credit lines for accessibility during emergencies.\n4. Compare liquidity levels against monthly expenses, lifestyle maintenance expectations, and tax strategies.\n5. Provide recommendations to optimize liquidity buffers for better alignment with financial goals.",
+        "underlying_data": "Cash and Asset Data: Instantly accessible cash (e.g., savings accounts) and near-liquid assets (e.g., debt funds, short-term bonds).\nGlobal Accessibility: Details of global accounts or standby credit lines for emergencies.\nExpense Comparison: Liquidity levels compared against monthly expenses, lifestyle needs, and tax strategies.",
+        "impact": "Impact Analysis"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Emergency Funds::Scenario Modeling",
+      "label": "Scenario Modeling",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Emergency Funds",
+        "category": "",
+        "reasoning": "Focuses on decision-making",
+        "description": "Identifies vulnerabilities in David’s financial plan through risk assessments and scenario-based simulations.",
+        "role": "1. Conduct risk assessments specific to high-net-worth (HNW) concerns, such as medical emergencies, travel disruptions, and trust liquidity.\n2. Use scenario-based simulations to predict cashflow gaps under various conditions (e.g., economic downturns, unexpected expenses).\n3. Highlight vulnerabilities in the emergency funding setup and recommend strategies to mitigate risks.\n4. Ensure David is prepared for disruptions without compromising his lifestyle or long-term investments.",
+        "underlying_data": "Risk Profile: Vulnerabilities related to medical emergencies, travel disruptions, and trust liquidity.\nScenario Simulations: Predictions of cashflow gaps under various conditions (e.g., economic downturns, unexpected expenses).\nEmergency Funding Data: Identification of weaknesses in the funding setup and mitigation strategies.",
+        "impact": "Scenario Modelling"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Rebalancing",
+      "label": "Portfolio Rebalancing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Emergency Funds",
+        "category": "",
+        "reasoning": "Ensures decision-making around liquidity structures and risk hedging",
+        "description": "Redefines emergency funding targets using a tiered liquidity structure.",
+        "role": "1. Implement a three-tier funding structure:\nTier 1: Immediate-access cash for ultra-short-term needs (e.g., emergencies within 1-2 weeks).\nTier 2: Near-liquid, stable-yield assets for mid-term buffers (e.g., emergencies lasting 1-6 months).\nTier 3: Dedicated reserves in global accounts or standby facilities for high-threshold emergencies (e.g., major medical issues, legal matters).\n2. Optimize asset allocation to balance accessibility, risk hedging, and capital efficiency.\n3. Ensure the funding model aligns with David’s preferences and financial goals.\nProvide a clear strategy to handle emergencies without disrupting core investments.",
+        "underlying_data": "Three-Tier Structure Data:\nTier 1: Immediate-access cash for ultra-short-term needs.\nTier 2: Near-liquid, stable-yield assets for mid-term buffers.\nTier 3: Dedicated reserves for high-threshold emergencies.\nAsset Allocation: Optimization to balance accessibility, risk hedging, and capital efficiency.\nAlignment: Ensure funding model matches David’s preferences and goals.",
+        "impact": "Rebalancing Agent"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Implementation",
+      "label": "Portfolio Implementation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Emergency Funds",
+        "category": "",
+        "reasoning": "Manages the workflow of executing the emergency funding strategy",
+        "description": "Executes the emergency funding strategy and automates fund allocation and transfers.",
+        "role": "1. Reallocate idle funds into the appropriate liquidity tiers based on the contingency funding model.\n2. Set up automatic transfers to designated accounts, eliminating the need for manual management.\n3. Label funds clearly for specific purposes (e.g., health, travel, job-related needs).\n4. Place funds in trusts or special accounts if required for tax or legal purposes.\n5. Automate growth tracking to ensure emergency funds grow consistently without affecting regular lifestyle or long-term investments.",
+        "underlying_data": "Fund Allocation: Reallocation of idle funds into liquidity tiers based on contingency funding model.\nGrowth Data: Monitoring emergency fund growth without affecting lifestyle or investments.\nTax/Legal Compliance: Placement of funds in trusts or special accounts if required.",
+        "impact": "Implementation Coordination"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Emergency Funds::Proposal Creation",
+      "label": "Proposal Creation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Emergency Funds",
+        "category": "",
+        "reasoning": "Orchestrates the workflow of compiling the funding strategy into a formal document",
+        "description": "Compiles the emergency funding strategy into a formal document for review and approval.",
+        "role": "1. Document the rationale behind the funding model, including assumptions and calculations.\n2. Outline the target corpus, liquidity tiering structure, and implementation strategy.\n3. Ensure compliance with regulatory requirements and provide an audit trail for future reference.\n4. Present the document to David for review and digital approval, ensuring full transparency and consent.\n5. Safeguard the strategy for future discussions with family offices, trustees, or legal advisors.",
+        "underlying_data": "Formal Documentation: Compilation of the funding strategy, including assumptions, calculations, and rationale.\nCompliance: Ensure regulatory adherence and provide an audit trail.\nApproval Process: Present the document to David for review and digital approval.",
+        "impact": "Reports Generator"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Setting up a custodial account",
+      "label": "Setting up a custodial account",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Setting up a custodial account"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Setting up a custodial account::Financial Planning",
+      "label": "Financial Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Setting up a custodial account",
+        "category": "",
+        "reasoning": "Process call transcription, information recording, and follow-up tasks.",
+        "description": "Assists advisors in capturing requirements and determining the appropriate account type for minors.",
+        "role": "1. Understanding the client's requirement: Gathers information about the client's needs and objectives for opening the account.\n2. Guides advisors in selecting between Custodial Account (UGMA/UTMA equivalent) and Minor Investment Account providing localized insights",
+        "underlying_data": "1. Transcript/Requirement capture form\n2. Account type definitions and rules.\n3. Decision tree for account selection.",
+        "impact": "Financial Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Setting up a custodial account::Onboarding Processing",
+      "label": "Onboarding Processing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Setting up a custodial account",
+        "category": "",
+        "reasoning": "Assist the advisor, document details, and manage processing.",
+        "description": "Helps advisors ensure that all required documents are gathered and verified for both the minor and the guardian.",
+        "role": "1. Lists required documents for minors and guardians.\n2. Validates uploaded documents for completeness and accuracy.\n3. Flags missing or incorrect documents.",
+        "underlying_data": "1. Onboarding Document templates and checklists.\n2. Verification logic for document authenticity.",
+        "impact": "Document Processing"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Setting up a custodial account::Client Onboarding",
+      "label": "Client Onboarding",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Setting up a custodial account",
+        "category": "",
+        "reasoning": "Enable seamless transfer of client onboarding data between two systems.",
+        "description": "Facilitates the flow of necessary client data to the onboarding system and tracks the onboarding status to ensure a smooth account setup process.",
+        "role": "1. Pushes verified data to the onboarding system.\n2. Tracks and reports onboarding progress to advisors.",
+        "underlying_data": "1. Client data integration - Social Security number, Minor's details (i.e. Name, SSN etc..), Source & Purpose of account.\n2. Onboarding system status data (Acc Num, Acc Status etc...).\n3. Workflow orchestration logic.\n4. Funding status, account balance.",
+        "impact": "Onboarding"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Charitable Giving",
+      "label": "Charitable Giving",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Charitable Giving"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Charitable Giving::Tax Strategy",
+      "label": "Tax Strategy",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Charitable Giving",
+        "category": "",
+        "reasoning": "It acts as an information gathering and initial filtering step in the overall charitable giving process.",
+        "description": "This agent generates a list of tax-efficient charitable giving strategies along with their eligibility criteria. It ensures advisor has access to all relevant options for client's situation.",
+        "role": "1. Access the latest tax laws and regulations regarding charitable giving.\n2. Retrieve clients financial and personal profile from the system.\n3. Identify charitable giving strategies (e.g., donor-advised funds, direct donations, charitable trusts).\n4. Match clients profile against the eligibility criteria for each strategy.\n5. Provide advisor with a list of all applicable options for discussion with client.",
+        "underlying_data": "1. Current tax laws and regulations related to charitable giving.\n2. Clients financial profile (income, assets, liabilities).\n3. Family details (dependents, long-term financial goals).\n4. Information about eligible charitable organizations",
+        "impact": "Tax Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Charitable Giving::Scenario Modeling",
+      "label": "Scenario Modeling",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Charitable Giving",
+        "category": "",
+        "reasoning": "This agent evaluates identified opportunities and shortlists them, indicating a process of analysis and selection based on predefined criteria (David's profile, eligibility, priorities). It refines the output of the Identifier Agent",
+        "description": "This agent evaluates the identified charitable giving opportunities and shortlists those most applicable to David’s financial profile, eligibility, and priorities",
+        "role": "1.\tAnalyze the list of charitable giving strategies provided by the Charitable Opportunities Identifier.\n2.\tCross-reference each strategy with David’s financial goals and eligibility.\n3.\tFilter out strategies that do not align with David’s priorities or financial situation.\n4.\tCreate a refined list of the most relevant charitable giving options.\n5.\tShare the refined list with Sarah for further discussion with David.",
+        "underlying_data": "1.\tComprehensive list of charitable giving strategies (from the Charitable Opportunities Identifier).\n2.\tDavid’s financial priorities (e.g., funding Lily’s education, retirement savings).\n3.\tDetailed eligibility criteria for each strategy",
+        "impact": "Scenario Modelling"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Charitable Giving::Financial Planning",
+      "label": "Financial Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Charitable Giving",
+        "category": "",
+        "reasoning": "This agent primarily fulfills a role focused on ensuring alignment between charitable giving and personal financial goals, acting as a strategic advisor or financial planner for David",
+        "description": "This agent ensures that the selected charitable giving strategies align with David’s long-term financial goals, such as funding Lily’s education and securing retirement savings",
+        "role": "1.\tReview the shortlisted charitable giving strategies.\n2.\tCompare the financial impact of each strategy against David’s long-term goals.\n3.\tIdentify strategies that align with David’s priorities without jeopardizing other financial objectives.\n4.\tProvide Sarah with insights on how each strategy supports David’s goals.",
+        "underlying_data": "1.\tRefined list of charitable giving strategies (from the Charitable Scenario Planner).\n2.\tDavid’s financial goals (e.g., education funding, retirement savings).\n3.\tProjected financial impact of each strategy.",
+        "impact": "Financial Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Charitable Giving::Portfolio Implementation",
+      "label": "Portfolio Implementation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Charitable Giving",
+        "category": "",
+        "reasoning": "This agent outlines the actionable steps for putting recommended strategies into practice, effectively planning and guiding the execution phase of the overall process",
+        "description": "This agent updates client's financial plan to reflect the selected charitable giving strategy and ensures that all necessary steps are outlined for implementation.",
+        "role": "1.\tUpdate client's financial plan to include the selected charitable giving strategy.\n2.\tIdentify any required documents, forms, or deadlines for implementation.\n3.\tCreate a step-by-step implementation plan.\n4.\tProvide advisor with a roadmap to discuss with David.",
+        "underlying_data": "1. Selected charitable giving strategy (from the Strategy Selection Agent).\n2. Implementation requirements (e.g., paperwork, deadlines, coordination with charitable organizations).\n3. David’s financial plan.",
+        "impact": "Implementation Coordination"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Update household budget",
+      "label": "Update household budget",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Update household budget"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Update household budget::Portfolio Impact Analysis",
+      "label": "Portfolio Impact Analysis",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Update household budget",
+        "category": "",
+        "reasoning": "Gathers and organizes financial data, interacting with systems and sources to collect information",
+        "description": "Gathers and organizes all relevant financial information to provide a clear picture of the current financial situation and immediate changes due to Lily’s birth.",
+        "role": "1. Collect data on Current income (e.g., salaries, investments, other sources, Fixed expenses (e.g., mortgage, utilities, insurance premiums), Variable expenses (e.g., groceries, entertainment, dining out), New child-related expenses (e.g., childcare, baby supplies, medical expenses).\n2. Identify any immediate financial changes or one-time costs (e.g., hospital bills, setting up a nursery).\n3. Provide a comprehensive overview of the household’s financial position to serve as the foundation for the updated budget.",
+        "underlying_data": "Income Data: Current income from salaries, investments, and other sources.\nExpense Data: Fixed expenses (e.g., mortgage, utilities), variable expenses (e.g., groceries, entertainment), and new child-related costs (e.g., childcare, baby supplies, medical expenses).",
+        "impact": "Impact Analysis"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Update household budget::Financial Planning",
+      "label": "Financial Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Update household budget",
+        "category": "",
+        "reasoning": "Reassesses and prioritizes financial goals, aligning them with David's new responsibilities, decision making is involved",
+        "description": "Reassesses and prioritizes financial goals based on David’s new responsibilities and life stage.",
+        "role": "1. Review existing financial goals (e.g., retirement savings, emergency fund).\n2. Incorporate new goals related to Lily, such as Education savings (e.g., 529 plan, custodial accounts), Childcare and healthcare costs\n3. Prioritize goals based on importance and urgency - Ensure retirement savings remain on track, Allocate funds for Lily’s immediate needs and future education, Build or adjust the emergency fund to cover unexpected child-related expenses.\n4. Provide a clear hierarchy of financial goals to guide the updated budget.",
+        "underlying_data": "Existing Goals: Review of current financial goals (e.g., retirement savings, emergency fund).\nNew Goals: Incorporation of goals related to Lily, such as:\nEducation savings (e.g., 529 plan, custodial accounts).\nChildcare and healthcare costs.",
+        "impact": "Goal Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Update household budget::Tax Strategy",
+      "label": "Tax Strategy",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Update household budget",
+        "category": "",
+        "reasoning": "Focuses on decision-making by identifying and incorporating tax benefits",
+        "description": "Identifies and incorporates tax benefits or deductions available due to the new dependent (Lily).",
+        "role": "1. Research and claim applicable tax benefits, such as Child Tax Credit, Dependent Care Benefits, Other deductions or credits related to childcare or education.\n2. Adjust tax withholding to reflect the new dependent, ensuring David’s paycheck reflects the updated tax situation.\n4. Provide recommendations to maximize tax savings, such as contributing to tax-advantaged accounts (e.g., 529 plan, dependent care FSA).",
+        "underlying_data": "Tax Benefits: Research and claim applicable benefits, such as:\nChild Tax Credit.\nDependent Care Benefits.\nOther deductions or credits related to childcare or education.\nTax Adjustments: Update tax withholding to reflect the new dependent.",
+        "impact": "Tax Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Update household budget::Portfolio Tracking",
+      "label": "Portfolio Tracking",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Update household budget",
+        "category": "",
+        "reasoning": "Manages the workflow of monitoring the budget, scheduling reviews, comparing actual expenses against the budget, and making adjustments",
+        "description": "Ensures the updated budget is implemented effectively and monitored regularly to stay aligned with financial goals.",
+        "role": "1. Schedule regular reviews (e.g., monthly, quarterly) to track progress.\n2. Compare actual expenses against the budget to identify deviations.\n3. Adjust the budget as needed based on: Changes in income (e.g., salary increase, bonuses), Changes in expenses (e.g., new costs for Lily, reduced discretionary spending), Updates to financial goals or priorities.\n4. Provide periodic reports to David to ensure transparency and accountability.\n5. Recommend ongoing improvements to improve financial discipline and alignment with goals.",
+        "underlying_data": "Expense Data: Compare actual expenses against the budget to identify deviations.\nDynamic Adjustments: Update the budget based on:\nChanges in income (e.g., salary increase, bonuses).\nChanges in expenses (e.g., new costs for Lily, reduced discretionary spending).\nUpdates to financial goals or priorities.",
+        "impact": "Portfolio Monitoring"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Childcare planning",
+      "label": "Childcare planning",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Childcare planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Childcare planning::Meeting Summarization",
+      "label": "Meeting Summarization",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Childcare planning",
+        "category": "",
+        "reasoning": "Process call transcription and associated activities.",
+        "description": "Captures and interprets meeting transcripts or notes to generate actionable insights.",
+        "role": "Analyzes family structure and preferences based on client input.",
+        "underlying_data": "Family demographics, dependents, special needs, education preferences, cultural/religious considerations.",
+        "impact": "Action Notes"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Childcare planning::Portfolio Implementation",
+      "label": "Portfolio Implementation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Childcare planning",
+        "category": "",
+        "reasoning": "Facilitate flow of goal planning data between two systems",
+        "description": "AI agent embedded in or integrated with external financial planning/tax tools.",
+        "role": "1. Facilitates Data Dispatch to External Systems by sharing all relevant client data, including financial goals, risk tolerance, liquidity needs, and estate planning preferences, with external systems.\n2. Ingests and Interprets External Outputs by processing simulation results (e.g., optimal fund mixes, projected returns, risk metrics) and tax outputs (e.g., harvesting opportunities, gain realization timing, asset location suggestions).\n3. Aligns and Combines Outputs from funding strategies and tax planning into actionable insights, prioritizing recommendations based on client goals (e.g., retirement, liquidity), tax efficiency, and risk tolerance.",
+        "underlying_data": "1. Financial data: Income data, expense reports, childcare costs (daycare, schooling, extracurriculars, medical expenses).\n2. Education Cost data: Inflation-adjusted Collage costs.\n3. Legal data: Guardianship nominations, trust documents, will templates, legal compliance data.",
+        "impact": "Implementation Coordination"
+      }
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal",
+      "label": "Impact assessment on existing retirement goal",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Impact assessment on existing retirement goal"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Retirement Planning",
+      "label": "Retirement Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Impact assessment on existing retirement goal",
+        "category": "",
+        "reasoning": "Automates the retrieval of retirement goal details from financial planning tools and generates summaries",
+        "description": "Automates the review of David's retirement goal by extracting data from financial planning tools and summarizing its alignment with priorities.",
+        "role": "1. Retrieve retirement goal details such as target amount, timeline, and priority level.\n2. Compare retirement goals against David's overall financial priorities.\n3. Identify misalignments and flag areas requiring adjustment.\n4. Provide a concise summary of the retirement goal's alignment with broader financial objectives.",
+        "underlying_data": "Retirement Goal Details: Target amount, timeline, and priority level.\nFinancial Priorities: Alignment of the retirement goal with overall financial goals.",
+        "impact": "Retirement Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Financial Planning",
+      "label": "Financial Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Impact assessment on existing retirement goal",
+        "category": "",
+        "reasoning": "Focuses on decision-making by estimating and quantifying new financial goals, adjusting for inflation, and categorizing them",
+        "description": "Uses AI to estimate and quantify new financial goals, such as Lily’s education, healthcare, and emergency funding. Adjusts projections dynamically for inflation and timelines.",
+        "role": "1. Collect details of new financial goals (e.g., education, healthcare, emergency funding).\n2. Estimate costs for each goal, factoring in inflation rates and timelines. \n3. Categorize goals based on urgency and importance.\n4. Dynamically adjust projections based on real-time changes in income or expenses.",
+        "underlying_data": "New Goal Data: Details of new goals (e.g., education, healthcare, emergency funding).\nEstimation Inputs: Costs for new goals, inflation rates, and timelines.",
+        "impact": "Goal Planning"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Portfolio Impact Analysis",
+      "label": "Portfolio Impact Analysis",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Impact assessment on existing retirement goal",
+        "category": "",
+        "reasoning": "Focuses on interacting with financial data to determine budget flexibility",
+        "description": "Analyzes David's income, expenses, and savings capacity to determine budget flexibility. Simulates cash flow changes under different scenarios.",
+        "role": "1. Analyze current income, fixed expenses, and discretionary spending. \n2. Identify areas where discretionary spending can be reallocated.\n3. Assess savings capacity and budget flexibility to accommodate new financial goals.\n4. Simulate cash flow changes under different scenarios (e.g., income fluctuations, expense increases).",
+        "underlying_data": "Income and Expense Data: Current income, fixed and discretionary expenses.\nSavings Capacity: Savings rate and potential for reallocation.\nBudget Flexibility: Ability to accommodate new financial goals.",
+        "impact": "Impact Analysis"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Scenario Modeling",
+      "label": "Scenario Modeling",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Impact assessment on existing retirement goal",
+        "category": "",
+        "reasoning": "Focuses on decision-making by providing actionable insights to balance competing priorities",
+        "description": "Uses financial modeling tools to simulate scenarios and assess the impact of funding Lily’s goals on David’s retirement plan.",
+        "role": "1. Model various financial scenarios, such as delaying retirement, increasing savings rates, or reducing discretionary spending.\n2. Assess the impact of each scenario on David's retirement plan and other financial goals.\n3. Incorporate external economic factors (e.g., inflation, market downturns) into simulations.\n4. Provide actionable insights to balance competing financial priorities.",
+        "underlying_data": "Scenario Inputs: Options like delaying retirement, increasing savings, or reducing spending.\nFinancial Models: Simulations of various scenarios to assess their impact.",
+        "impact": "Scenario Modelling"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Financial Risk Evaluation",
+      "label": "Financial Risk Evaluation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Impact assessment on existing retirement goal",
+        "category": "",
+        "reasoning": "Focuses on aligning investment decisions with David’s financial goals",
+        "description": "Evaluates David’s risk tolerance and suggests adjustments to investment strategies using AI tools.",
+        "role": "1. Assess David’s current risk tolerance level and investment preferences.\n2. Recommend adjustments to portfolio risk levels to ensure alignment with financial goals.\n3. Periodically reassess risk tolerance to account for life stage changes or shifts in market conditions.\n4. Suggest strategies to balance risk and return based on updated assessments.",
+        "underlying_data": "Risk Profile Data: Current risk tolerance level and preferences.\nPortfolio Adjustments: Recommendations for aligning risk levels with financial goals.",
+        "impact": "Risk Assessment"
+      }
+    },
+    {
+      "id": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Portfolio Tracking",
+      "label": "Portfolio Tracking",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Life Event Based",
+        "phase": "Parenthood",
+        "workflow": "Impact assessment on existing retirement goal",
+        "category": "",
+        "reasoning": "Interacts with financial data to optimize investments",
+        "description": "Reviews David’s portfolio to identify underperforming assets and opportunities for optimization.",
+        "role": "1. Analyze David’s current portfolio to identify underperforming assets.\n2. Recommend reallocations or optimizations to improve portfolio performance.\n3. Track asset performance trends over time to ensure sustained optimization.\n4. Suggest reallocations to free up funds for new financial goals, such as Lily’s education or healthcare.",
+        "underlying_data": "Portfolio Data: Current holdings, asset performance, and diversification.\nUnderperforming Assets: Identification of low-performing investments.\nReallocation Opportunities: Suggestions for optimizing the portfolio to fund new goals.",
+        "impact": "Portfolio Monitoring"
+      }
+    },
+    {
+      "id": "flow::Advisor Journey Based",
+      "label": "Advisor Journey Based",
+      "type": "group",
+      "level": 0,
+      "data": {
+        "flow": "Advisor Journey Based"
+      }
+    },
+    {
+      "id": "phase::Advisor Journey Based::Prospecting & Introduction",
+      "label": "Prospecting & Introduction",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach",
+      "label": "Initial Impression & Outreach",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Initial Impression & Outreach"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach::Prospect Qualification",
+      "label": "Prospect Qualification",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Initial Impression & Outreach",
+        "category": "",
+        "reasoning": "Interacts directly with digital environments to perform specific operations",
+        "description": "Automates the process of gathering information about prospects to create personalized outreach.",
+        "role": "1. Scrapes data from LinkedIn, professional networks, and public profiles to gather insights about a prospect’s career, interests, and financial goals.\n2. Identifies mutual connections or shared interests to personalize outreach.\n3. Provides a summary of the prospect’s background and key details in a structured format.",
+        "underlying_data": "Prospect Data: Name, job title, company, career history, interests, financial goals.\nConnections/Activities: Mutual connections, recent job changes, promotions, or posts.",
+        "impact": "Prospect Qualification"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Initial Impression & Outreach",
+        "category": "",
+        "reasoning": "Manages the workflow of drafting personalized outreach messages and tracking their status",
+        "description": "Drafts personalized emails, LinkedIn messages, or call scripts for initial outreach.",
+        "role": "1. Uses templates and AI (e.g., GPT-based models) to generate personalized outreach messages based on the prospect’s profile and financial needs.\n2. Suggests conversation starters based on mutual connections or recent activities (e.g., job changes, promotions).\n3. Tracks the status of outreach (e.g., sent, opened, replied) and provides follow-up reminders.",
+        "underlying_data": "Prospect Profile: Name, designation, financial needs, mutual connections.\nTemplates: Predefined outreach templates (emails, messages, scripts).\nEngagement Data: Outreach status (sent, opened, replied), follow-up triggers.",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Scheduling meetings",
+      "label": "Scheduling meetings",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Scheduling meetings"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Prospecting & Introduction::Scheduling meetings::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Scheduling meetings",
+        "category": "",
+        "reasoning": "Automates the scheduling process by interacting with tools like booking links and sending automated reminders",
+        "description": "Automates the process of scheduling meetings with prospects.",
+        "role": "1. Provides a self-service booking link (e.g., Calendly-like functionality) for prospects to select a meeting time based on the advisor’s availability.\n2. Sends automated confirmation emails with meeting details and agenda.\n3, Sends reminders (via email/SMS) before the meeting to reduce no-shows.\n4. Allows rescheduling or cancellation with minimal effort.",
+        "underlying_data": "Advisor Availability: Synced calendar for scheduling.\nProspect Preferences: Meeting type, preferred time, and agenda.\nReminders: Automated confirmations and reminders for meetings.",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Website forms",
+      "label": "Website forms",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Website forms"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Prospecting & Introduction::Website forms::Prospect Qualification",
+      "label": "Prospect Qualification",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Website forms",
+        "category": "",
+        "reasoning": "Focuses on interacting with systems to perform specific tasks related to lead management",
+        "description": "Captures and organizes prospect information submitted through website forms.",
+        "role": "1. Monitors website forms and automatically captures lead details (e.g., name, email, financial goals).\n2. Qualifies leads based on responses to specific questions (e.g., “What is your primary financial goal?”).\n3. Sends an acknowledgment email to the prospect and notifies the advisor of the new lead.\n4. Updates the CRM with the captured data for seamless follow-up.",
+        "underlying_data": "Form Data: Name, email, financial goals, qualifying responses.\nLead Qualification: Criteria for evaluating leads.\nCRM Data: Automatic updates to CRM with lead details.",
+        "impact": "Prospect Qualification"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Product & service info – Knowledge transfer",
+      "label": "Product & service info – Knowledge transfer",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Product & service info – Knowledge transfer"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Prospecting & Introduction::Product & service info – Knowledge transfer::Financial Literacy",
+      "label": "Financial Literacy",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Product & service info – Knowledge transfer",
+        "category": "",
+        "reasoning": "Focuses on decision-making by tailoring product and service information to the prospect's needs",
+        "description": "Provides tailored product and service information to prospects.",
+        "role": "1. Generates personalized brochures, presentations, or emails based on the prospect’s financial goals and interests.\n2. Recommends specific services (e.g., retirement planning, investment management) based on the prospect’s profile.\n3. Shares case studies, testimonials, and FAQs to address common concerns.\n4. Tracks whether the prospect has opened or viewed the shared materials.",
+        "underlying_data": "Prospect Profile: Financial goals, interests, demographics.\nContent Repository: Brochures, case studies, FAQs, and presentations.\nEngagement Tracking: Whether shared materials were opened or viewed.",
+        "impact": "Training"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Social media engagement",
+      "label": "Social media engagement",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Social media engagement"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Prospecting & Introduction::Social media engagement::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Social media engagement",
+        "category": "",
+        "reasoning": "Interacts with social media platforms and CRM systems to optimize engagement",
+        "description": "Enhances the advisor’s presence on social media and engages with prospects.",
+        "role": "1. Schedules and posts content (e.g., blogs, articles, videos) on LinkedIn, Facebook, and Twitter.\n2. Monitors comments, messages, and mentions, and suggests responses to engage with prospects.\n3. Identifies prospects who interact with posts and adds them to the CRM for follow-up.\n4. Tracks engagement metrics (e.g., likes, shares, clicks) and provides insights to optimize content strategy.",
+        "underlying_data": "Content Data: Blogs, articles, videos, and posting schedules.\nEngagement Metrics: Likes, shares, comments, and clicks.\nProspect Interaction: Adding engaged prospects to CRM for follow-up.",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Prospecting & Introduction::Social media engagement::Portfolio Analytics",
+      "label": "Portfolio Analytics",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Prospecting & Introduction",
+        "workflow": "Social media engagement",
+        "category": "",
+        "reasoning": "Focuses on decision-making by analyzing metrics and optimizing strategies",
+        "description": "Provides data-driven insights into the effectiveness of prospecting efforts.",
+        "role": "1. Tracks key metrics, such as outreach success rates, meeting conversion rates, and lead response times.\n2. Identifies bottlenecks in the prospecting process (e.g., low response rates to emails).\n3. Suggests improvements based on historical data (e.g., optimal times for outreach, best-performing content).",
+        "underlying_data": "Key Metrics: Outreach success rates, meeting conversions, response times.\nHistorical Data: Past performance and engagement trends.",
+        "impact": "Insights"
+      }
+    },
+    {
+      "id": "phase::Advisor Journey Based::Proposal & Strategy Development",
+      "label": "Proposal & Strategy Development",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Investment options & recommendations",
+      "label": "Investment options & recommendations",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Investment options & recommendations"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Proposal & Strategy Development::Investment options & recommendations::Portfolio Rebalancing",
+      "label": "Portfolio Rebalancing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Investment options & recommendations",
+        "category": "",
+        "reasoning": "Focuses on interacting with systems and data to provide actionable insights",
+        "description": "Automates the process of analyzing client goals and generating tailored investment recommendations.",
+        "role": "1. Gathers client data (e.g., risk tolerance, goals) and matches it with suitable investment options.\n2. Analyzes market trends and provides a list of recommended securities, funds, or ETFs.\n3. Generates a report summarizing the rationale for each recommendation.",
+        "underlying_data": "Client Profile: Risk tolerance, financial goals, investment preferences, constraints, and time horizon.\nPortfolio Data: Current asset allocation, holdings, and historical performance.\nMarket Data: Real-time market trends, securities/funds/ETFs data, and historical performance.\nRegulatory/Tax Data: Tax brackets, exemptions, and compliance requirements.",
+        "impact": "Rebalancing Agent"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Portfolio construction & goal alignment",
+      "label": "Portfolio construction & goal alignment",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Portfolio construction & goal alignment"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Proposal & Strategy Development::Portfolio construction & goal alignment::Portfolio Rebalancing",
+      "label": "Portfolio Rebalancing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Portfolio construction & goal alignment",
+        "category": "",
+        "reasoning": "Orchestrates the steps required for portfolio creation and rebalancing strategies",
+        "description": "Builds and optimizes client portfolios based on their financial goals and risk tolerance.",
+        "role": "1. Uses algorithms like Modern Portfolio Theory (MPT) to determine optimal asset allocation.\n2. Simulates portfolio performance under different market conditions.\n3. Recommends rebalancing strategies to maintain alignment with goals.",
+        "underlying_data": "Client Goals and Risk Profile: Target returns, timelines, and risk tolerance.\nPortfolio Data: Current asset allocation, holdings, and diversification metrics.\nMarket Data: Historical and real-time asset performance, sector trends.",
+        "impact": "Rebalancing Agent"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Financial planning",
+      "label": "Financial planning",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Financial planning"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Proposal & Strategy Development::Financial planning::Proposal Creation",
+      "label": "Proposal Creation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Financial planning",
+        "category": "",
+        "reasoning": "Focuses on decision-making by creating comprehensive financial plans, analyzing the client's position, and recommending strategies for savings, investments, and risk management",
+        "description": "Creates a comprehensive financial plan for the client, integrating savings, investments, and risk management.",
+        "role": "1. Analyzes the client’s financial position and identifies gaps.\n2. Recommends savings strategies, tax-efficient investments, and insurance plans.\n3. Provides retirement planning projections and withdrawal strategies.",
+        "underlying_data": "Client Financial Position: Income, expenses, liabilities, savings, net worth, and cash flow.\nGoals and Milestones: Retirement, education funding, philanthropy, and legacy planning.\nTax/Legal Data: Tax-efficient strategies, deductions, exemptions, and legal structures.\nInsurance Data: Existing policies and gaps in coverage.",
+        "impact": "Financial Planning"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Regulations and Guidelines",
+      "label": "Regulations and Guidelines",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Regulations and Guidelines"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Proposal & Strategy Development::Regulations and Guidelines::Compliance Oversight",
+      "label": "Compliance Oversight",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Regulations and Guidelines",
+        "category": "",
+        "reasoning": "Interacts with regulatory systems and performs compliance checks",
+        "description": "Ensures all recommendations and proposals comply with regulatory requirements.",
+        "role": "1. Checks recommendations against regulatory guidelines and fiduciary responsibilities.\n2. Flags potential compliance issues (e.g., unsuitable investments, undisclosed conflicts of interest).\n3. Generates legal disclosures and disclaimers for inclusion in the proposal.",
+        "underlying_data": "Regulatory Guidelines: Fiduciary responsibilities, suitability criteria, and compliance rules.\nClient Data: Risk tolerance, investment preferences, and constraints.\nRecommendations Data: Proposed securities and rationale for recommendations.",
+        "impact": "Compliance Oversight"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Creating & presenting proposals",
+      "label": "Creating & presenting proposals",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Creating & presenting proposals"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Proposal & Strategy Development::Creating & presenting proposals::Proposal Creation",
+      "label": "Proposal Creation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Creating & presenting proposals",
+        "category": "",
+        "reasoning": "Interacts with systems to produce customized, presentation-ready formats",
+        "description": "Automates the creation and presentation of client proposals.",
+        "role": "1, Compiles recommendations, portfolio details, and financial strategies into a professional proposal document.\n2. Includes visuals (e.g., charts, graphs) to enhance clarity.\n3. Customizes the proposal based on the client’s preferences and financial situation.\n4. Provides a presentation-ready format for client meetings.",
+        "underlying_data": "Recommendations Data: Tailored investment options, portfolio details, and rationale.\nClient Profile: Financial goals, risk tolerance, preferences, and constraints.",
+        "impact": "Reports Generator"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Proposal & Strategy Development::Financial planning::ESG Advisory",
+      "label": "ESG Advisory",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Proposal & Strategy Development",
+        "workflow": "Financial planning",
+        "category": "",
+        "reasoning": "Involves decision making",
+        "description": "This agent will evaluate whether a financial plan is ESG-compliant and assist in creating strategies that align with Environmental, Social, and Governance (ESG) principles.  It ensures that investment decisions and financial plans adhere to ESG standards while optimizing returns and mitigating risks.",
+        "role": "1. Assign ESG scores to individual investments and the overall portfolio based on industry standards (e.g., MSCI ESG Ratings, Sustainalytics).\n2. Recommend ESG-compliant investment options and strategies based on client preferences and goals.\n3. Conduct scenario analysis to evaluate the impact of ESG risks (e.g., climate change, regulatory shifts) on portfolio performance.\n4. Provide advisors and clients with educational content on ESG principles and their importance in financial planning.",
+        "underlying_data": "ESG Ratings Dataset: Ratings and scores for companies and industries based on ESG criteria.\nPortfolio Dataset: Details of current investments, including asset classes, sectors, and geographies.\nClient Preference Dataset: Information on client-specific ESG priorities and values.\nRegulatory Dataset: Regional ESG regulations and compliance requirements.\nRisk Analysis Dataset: Historical data on ESG-related risks (e.g., climate events, governance failures) and their financial impact.\nEducational Content Dataset: Articles, reports, and guidelines on ESG principles and trends.",
+        "impact": "ESG Advisor"
+      }
+    },
+    {
+      "id": "phase::Advisor Journey Based::Discovery & Needs Assessment",
+      "label": "Discovery & Needs Assessment",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Online/in-person meetings",
+      "label": "Online/in-person meetings",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment",
+        "workflow": "Online/in-person meetings"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Discovery & Needs Assessment::Online/in-person meetings::Meeting Summarization",
+      "label": "Meeting Summarization",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment",
+        "workflow": "Online/in-person meetings",
+        "category": "",
+        "reasoning": "This agent captures and interprets meeting notes to generate actionable insights and trigger relevant agents",
+        "description": "Captures and interprets meeting notes to generate actionable insights and trigger relevant agents.",
+        "role": "1. Capture and interpret meeting transcripts or notes.\n2. Summarize the meeting content into concise, actionable insights.\n3. Identify key events, such as new life events, goal changes, or new goals, and interpret their implications.\n4. Trigger other agents (e.g., Goal Management Agent, Life Event Agent) by providing the necessary details as inputs.",
+        "underlying_data": "Meeting Transcripts/Notes: Captured from Salesforce-integrated meeting tools (e.g., Zoom, Microsoft Teams).\nClient Profile Data: Access to the client’s existing profile in Salesforce FSC, including life events, goals, and financial plan details.",
+        "impact": "Action Notes"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Gathering client data (preferences, goals)",
+      "label": "Gathering client data (preferences, goals)",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment",
+        "workflow": "Gathering client data (preferences, goals)"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Discovery & Needs Assessment::Gathering client data (preferences, goals)::Onboarding Processing",
+      "label": "Onboarding Processing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment",
+        "workflow": "Gathering client data (preferences, goals)",
+        "category": "",
+        "reasoning": "This agent is designed to gather and organize client data, including preferences, financial goals, and personal details, ensuring efficient and secure collection. This clearly outlines a specific, repeatable process of data acquisition and organization",
+        "description": "This agent assists in gathering and organizing client data, including preferences, financial goals, and personal details. It ensures that all required information is collected efficiently and securely",
+        "role": "1.\tAutomate the process of collecting client data through online forms or during in-person/virtual meetings.\n2.\tValidate the completeness of the data and flag missing or inconsistent information.\n3.\tOrganize the data into predefined categories (e.g., financial goals, risk tolerance, preferences)",
+        "underlying_data": "Client-provided data (preferences, financial goals, personal details)",
+        "impact": "Onboarding Processing"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Risk assessment",
+      "label": "Risk assessment",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment",
+        "workflow": "Risk assessment"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Discovery & Needs Assessment::Risk assessment::Financial Risk Evaluation",
+      "label": "Financial Risk Evaluation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment",
+        "workflow": "Risk assessment",
+        "category": "",
+        "reasoning": "This agent evaluates a client's risk tolerance by analyzing financial situations, preferences, and responses to a questionnaire. It functions as a specialized system component that performs analysis and provides an output",
+        "description": "This agent evaluates the client’s risk tolerance by analyzing their financial situation, preferences, and responses to a risk assessment questionnaire.",
+        "role": "1.\tAdminister a dynamic risk assessment questionnaire to clients.\n2.\tAnalyze responses to categorize the client’s risk tolerance (e.g., conservative, moderate, aggressive).\n3.\tCross-reference client financial data to ensure the risk profile aligns with their financial realities.",
+        "underlying_data": "Risk assessment questionnaire.\nClient financial data (income, expenses, assets, liabilities).",
+        "impact": "Risk Assessment"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Preliminary proposal quotes or scenarios",
+      "label": "Preliminary proposal quotes or scenarios",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment",
+        "workflow": "Preliminary proposal quotes or scenarios"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Discovery & Needs Assessment::Preliminary proposal quotes or scenarios::Proposal Creation",
+      "label": "Proposal Creation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Discovery & Needs Assessment",
+        "workflow": "Preliminary proposal quotes or scenarios",
+        "category": "",
+        "reasoning": "This describes a distinct, automated process for generating proposals, which is a key part of a advisory workflow.",
+        "description": "This agent creates preliminary investment scenarios or quotes based on the client’s goals, risk tolerance, and financial situation",
+        "role": "1.\tGenerate investment scenarios using predefined templates and algorithms.\n2.\tProvide a range of options (e.g., conservative, moderate, and aggressive strategies).\n3.\tHighlight the pros and cons of each scenario for the client’s review.",
+        "underlying_data": "1.\tClient financial data.\n2.\tRisk tolerance profile.\n3.\tInvestment templates and historical performance data.",
+        "impact": "Reports Generator"
+      }
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "label": "Onboarding & Account Setup",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Explaining Terms and Conditions",
+      "label": "Explaining Terms and Conditions",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Explaining Terms and Conditions"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Explaining Terms and Conditions::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Explaining Terms and Conditions",
+        "category": "",
+        "reasoning": "Schedule meetings, keep record and take or triggered next applicable actions",
+        "description": "AI-powered assistant can schedule meetings, send reminders, and conduct calls seamlessly. Moreover, it transcribes conversations and takes notes during discussions with clients, ensuring that all relevant client details are accurately recorded and stored.",
+        "role": "Assist advisor with dynamic client profiling questions, Capture goals, preferences, and risk appetite",
+        "underlying_data": "Client name, contact info, demographics, Investment goals, time horizon, Risk tolerance indicators",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Signing Contract Agreements",
+      "label": "Signing Contract Agreements",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Signing Contract Agreements"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Signing Contract Agreements::Onboarding Processing",
+      "label": "Onboarding Processing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Signing Contract Agreements",
+        "category": "",
+        "reasoning": "Transfer data between relevant systems, create documents, and manage workflows.",
+        "description": "Generate, update, and manage contract agreements and related documents.",
+        "role": "1. Generate agreements, disclosures, fee schedules, and other applicable documents from firm templates.\n2. Assist in updating documents based on suggested modifications.\n3. Manage e-signature workflows and approvals.\n4. Integrate with document storage systems for versioning and retrieval.\n5. Support multilingual document generation for international clients.",
+        "underlying_data": "1. Document Templates: Templates for agreements, disclosures, fee schedules, and other documents.\n2. Client Information: Client details (e.g., name, address, account type, preferences).\n3. Regulatory Rules Dataset: Jurisdiction-specific compliance requirements for document content.\n4. Document History Dataset: Version history of generated and updated documents.",
+        "impact": "Reports Generator"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Enrollment and Account Setup",
+      "label": "Enrollment and Account Setup",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Enrollment and Account Setup"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Enrollment and Account Setup::Client Onboarding",
+      "label": "Client Onboarding",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Enrollment and Account Setup",
+        "category": "",
+        "reasoning": "Facilitate flow of client onboarding data between two systems.",
+        "description": "Integrate with external client onboarding tools to streamline account creation",
+        "role": "1. Validate client selections (e.g., account type, custodian).\n2. Provide necessary data for onboarding a client.\n3. Trigger account creation APIs.\n4. Monitor the status of external system processes and provide updates to advisors.\n5. Handle API errors or exceptions and recommend resolutions.",
+        "underlying_data": "1. Client Information: Client selections (e.g., account type, custodian).\n2. Custodian Dataset: Details of custodians, their requirements, and supported account types.\n3. Onboarding Status Dataset: Status updates from external systems (e.g., pending, completed, failed).",
+        "impact": "Onboarding"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Welcome Emails/Surveys",
+      "label": "Welcome Emails/Surveys",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Welcome Emails/Surveys"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Welcome Emails/Surveys::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Welcome Emails/Surveys",
+        "category": "",
+        "reasoning": "Process personalize email activities.",
+        "description": "Send personalized communications to clients during onboarding",
+        "role": "1. Generate email content using the client’s profile.\n2. Personalize tone and language based on client preferences.\n3. Schedule delivery of emails.\n4. Expand to multi-channel communication (e.g., SMS, WhatsApp).\n5. Track client engagement metrics (e.g., open rates, click-through rates).",
+        "underlying_data": "1. Client Profile: Client details, preferences, and communication preferences.\n2. Email Templates: Predefined templates for onboarding emails.\n3. Engagement Metrics Dataset: Open rates, click-through rates, and other engagement data.",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Regulatory & Compliance Documentation",
+      "label": "Regulatory & Compliance Documentation",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Regulatory & Compliance Documentation"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Regulatory & Compliance Documentation::IKYC/AML Oversight",
+      "label": "IKYC/AML Oversight",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Regulatory & Compliance Documentation",
+        "category": "",
+        "reasoning": "Collect documents and process data.",
+        "description": "Collect, store, and route compliance documentation (KYC, AML, etc.)",
+        "role": "1. Identify required documents based on jurisdiction and client type.\n2. Auto-populate forms with client data.\n3. Route documents for required approvals or to relevant departments.\n4. Send automated reminders for document submission deadlines.\n5. Validate the completeness and accuracy of submitted documents.\n6. Provide real-time status updates to advisors and clients.",
+        "underlying_data": "1. Compliance Requirements Dataset: Jurisdiction-specific KYC, AML, and other compliance rules.\n2. Client Information: Client details for auto-populating forms.\n3. Approval Workflow Dataset: Routing rules for document approvals.\n4. Validation Rules Dataset: Rules for verifying the completeness and accuracy of submitted documents.",
+        "impact": "KYC/AML"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Client Profile",
+      "label": "Client Profile",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Client Profile"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Client Profile::Client Onboarding",
+      "label": "Client Onboarding",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Client Profile",
+        "category": "",
+        "reasoning": "Facilitates the process of collecting, consolidating, and organizing client data",
+        "description": "Assist advisors in creating and maintaining detailed client profiles.",
+        "role": "1. Collect and consolidate client information from various sources.\n2. Suggest portfolio options based on client goals, preferences, and risk tolerance.\n3. Provide insights into client behavior and preferences.\n4. Ensure data consistency across systems.",
+        "underlying_data": "1. Client Information: Comprehensive client details, including financial goals, preferences, and risk tolerance.\n2. Portfolio Options Dataset: Predefined portfolio options based on risk levels and goals.\n3. Behavioral Insights Dataset: Historical data on client preferences and behavior.",
+        "impact": "Onboarding"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Onboarding Progress",
+      "label": "Onboarding Progress",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Onboarding Progress"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Onboarding Progress::Client Onboarding",
+      "label": "Client Onboarding",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Onboarding Progress",
+        "category": "",
+        "reasoning": "Facilitates the onboarding process by managing and tracking workflow steps",
+        "description": "Provide real-time visibility into the onboarding process.",
+        "role": "1. Display a visual progress tracker for onboarding steps.\n2. Notify stakeholders (advisors and clients) of pending tasks or delays.\n3. Allow clients to self-serve by uploading missing information or completing tasks.\n4. Send reminders for incomplete steps.",
+        "underlying_data": "1. Onboarding Steps Dataset: Detailed steps in the onboarding process.\n2. Client Information: Client-specific onboarding details.\n3. Progress Status Dataset: Real-time status of each onboarding step.",
+        "impact": "Onboarding"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Client Feedback",
+      "label": "Client Feedback",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Client Feedback"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Client Feedback::Client Onboarding",
+      "label": "Client Onboarding",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Client Feedback",
+        "category": "",
+        "reasoning": "Manages the process of collecting and analyzing client feedback",
+        "description": "Collect feedback from clients to improve the onboarding process.",
+        "role": "1. Send surveys or feedback forms after onboarding steps are completed.\n2. Analyze client feedback to identify areas for improvement.\n3. Provide actionable insights to advisors and management.",
+        "underlying_data": "1. Survey Templates: Predefined templates for feedback forms and surveys.\n2. Client Information: Client details for personalizing feedback requests.\n3. Feedback Responses Dataset: Collected feedback from clients.",
+        "impact": "Onboarding"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Advisor Dashboard",
+      "label": "Advisor Dashboard",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Advisor Dashboard"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Onboarding & Account Setup::Advisor Dashboard::Client Onboarding",
+      "label": "Client Onboarding",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Onboarding & Account Setup",
+        "workflow": "Advisor Dashboard",
+        "category": "",
+        "reasoning": "Connects systems and integrates data to provide a unified view for advisors",
+        "description": "Provide advisors with a centralized view of all onboarding activities.",
+        "role": "1. Display real-time updates on client onboarding progress.\n2. Highlight pending tasks or issues requiring advisor attention.\n3. Provide analytics on onboarding efficiency and success rates.\n4. Integrate with other agents to give a unified experience.",
+        "underlying_data": "1. Onboarding Overview Dataset: Aggregated data on client onboarding progress.\n2. Pending Tasks Dataset: List of incomplete tasks or issues requiring advisor attention.\n3. Analytics Dataset: Metrics on onboarding efficiency, success rates, and bottlenecks.\n4. Integration Dataset: Data from other agents for a unified view (e.g., compliance, document status)",
+        "impact": "Onboarding"
+      }
+    },
+    {
+      "id": "phase::Advisor Journey Based::Execution & Portfolio Management",
+      "label": "Execution & Portfolio Management",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation",
+      "label": "Investment Execution and Portfolio Allocation",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Investment Execution and Portfolio Allocation"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation::Portfolio Implementation",
+      "label": "Portfolio Implementation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Investment Execution and Portfolio Allocation",
+        "category": "",
+        "reasoning": "This agent focuses on automating and optimizing the execution of specific investment orders, which is a defined series of steps within the broader investment process, ensuring timely and accurate transactions.",
+        "description": "This agent automates and optimizes the execution of investment orders, ensuring timely and accurate transactions aligned with the client’s portfolio strategy.",
+        "role": "1.\tAnalyze the client’s portfolio allocation strategy and generate a list of required trades (buy/sell orders).\n2.\tTrigger execution of trades across multiple platforms while minimizing transaction costs.\n3.\tMonitor market conditions to identify optimal execution timings.\n4.\tProvide real-time updates on trade execution status to the advisor.",
+        "underlying_data": "1.\tPortfolio allocation strategy.\n2.\tReal-time market data (prices, liquidity).\n3.\tTrading platform APIs.",
+        "impact": "Implementation Coordination"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation::Portfolio Rebalancing",
+      "label": "Portfolio Rebalancing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Investment Execution and Portfolio Allocation",
+        "category": "",
+        "reasoning": "This is a specific, repeatable process of resource distribution and adjustment within portfolio management.",
+        "description": "This agent dynamically adjusts portfolio allocations based on client goals, risk tolerance, and market conditions.",
+        "role": "1.\tAnalyze the client’s risk profile, financial goals, and current portfolio allocation.\n2.\tSuggest adjustments to asset allocation based on market trends and performance metrics.\n3.\tSimulate potential outcomes of allocation changes and provide recommendations to the advisor.",
+        "underlying_data": "1.\tClient risk profile and financial goals.\n2.\tCurrent portfolio composition.\n3.\tHistorical and real-time market data.",
+        "impact": "Rebalancing Agent"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training",
+      "label": "Ongoing Investment Management and Training",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Ongoing Investment Management and Training"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training::Portfolio Rebalancing",
+      "label": "Portfolio Rebalancing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Ongoing Investment Management and Training",
+        "category": "",
+        "reasoning": "This describes an ongoing, iterative process of analysis and recommendation.",
+        "description": "This agent continuously monitors the client’s portfolio performance, market conditions, and client preferences to recommend adjustments that optimize returns while managing risk.",
+        "role": "1.\tMonitor portfolio performance in real-time, comparing it against benchmarks and client goals.\n2.\tAnalyze market trends, economic indicators, and asset performance to identify opportunities or risks.\n3.\tSuggest portfolio rebalancing when allocations deviate from the client’s target due to market movements or changes in client goals.\n4.\tIdentify and mitigate risks such as overconcentration in specific assets, sectors, or regions.\n5.\tRun simulations to evaluate the impact of potential adjustments on portfolio performance.\n6.\tNotify the advisor of significant market events, portfolio underperformance, or when rebalancing is required.",
+        "underlying_data": "1.\tPortfolio composition and historical performance data.\n2.\tClient risk tolerance, financial goals, and preferences.\n3.\tReal-time market data (asset prices, economic indicators, news sentiment).\n4.\tBenchmarks and historical trends for comparison.",
+        "impact": "Rebalancing Agent"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training::Financial Literacy",
+      "label": "Financial Literacy",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Ongoing Investment Management and Training",
+        "category": "",
+        "reasoning": "This agent provides ongoing training and education to advisors. This describes a role focused on human development and knowledge transfer, distinct from directly managing investments or processes",
+        "description": "This agent provides ongoing training and education to advisors on investment strategies, tools, and market trends.",
+        "role": "1.\tDeliver personalized training modules based on the advisor’s knowledge gaps and client needs.\n2.\tProvide updates on emerging investment strategies and tools.\n3.\tOffer simulations and case studies for hands-on learning.",
+        "underlying_data": "1.\tAdvisor’s knowledge profile and training history.\n2.\tMarket trends and emerging strategies.\n3.\tHistorical case studies and simulations.",
+        "impact": "Training"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Monitoring Regulatory, Risk, and Compliance Requirements",
+      "label": "Monitoring Regulatory, Risk, and Compliance Requirements",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Monitoring Regulatory, Risk, and Compliance Requirements"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Execution & Portfolio Management::Monitoring Regulatory, Risk, and Compliance Requirements::Compliance Oversight",
+      "label": "Compliance Oversight",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Monitoring Regulatory, Risk, and Compliance Requirements",
+        "category": "",
+        "reasoning": "This agent tracks and ensures adherence to regulatory, risk, and compliance requirements. This implies monitoring and enforcement within a system of rules and regulations, ensuring the integrity of the overall framework.",
+        "description": "This agent tracks and ensures adherence to regulatory, risk, and compliance requirements for all portfolio activities.",
+        "role": "1.\tContinuously monitor regulatory updates and compliance requirements.\n2.\tCross-check portfolio activities (e.g., trades, allocations) against compliance rules.\n3.\tFlag potential violations and provide corrective recommendations.\n4.\tGenerate compliance reports for audit purposes.",
+        "underlying_data": "1.\tRegulatory frameworks and compliance rules.\n2.\tPortfolio transaction history.\n3.\tClient financial and personal data (for suitability checks).",
+        "impact": "Compliance Oversight"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Regular Documentation and Record-Keeping",
+      "label": "Regular Documentation and Record-Keeping",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Regular Documentation and Record-Keeping"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Execution & Portfolio Management::Regular Documentation and Record-Keeping::Onboarding Processing",
+      "label": "Onboarding Processing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Execution & Portfolio Management",
+        "workflow": "Regular Documentation and Record-Keeping",
+        "category": "",
+        "reasoning": "This agent automates the creation, storage, and retrieval of portfolio-related documentation. This pertains to managing a system of information and records within the organization.",
+        "description": "This agent automates the creation, storage, and retrieval of portfolio-related documentation, ensuring accurate and organized record-keeping.",
+        "role": "1.\tGenerate documentation for portfolio activities (e.g., trade confirmations, allocation changes).\n2.\tOrganize and store documents in a secure and searchable database.\n3.\tRetrieve documents for audits, client reviews, or regulatory checks.",
+        "underlying_data": "1.\tPortfolio transaction records.\n2.\tClient agreements and contracts.\n3.\tRegulatory documentation requirements.",
+        "impact": "Onboarding Processing"
+      }
+    },
+    {
+      "id": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments",
+      "label": "Monitoring, Optimization & Adjustments",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Reassess goals, plans, life events",
+      "label": "Reassess goals, plans, life events",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Reassess goals, plans, life events"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Reassess goals, plans, life events::Financial Planning",
+      "label": "Financial Planning",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Reassess goals, plans, life events",
+        "category": "",
+        "reasoning": "Automates the process of tracking client goals and identifying changes, indicating a focus on workflow execution and sequence management",
+        "description": "Automates the process of tracking client goals and identifying changes due to life events.",
+        "role": "1. Sends periodic reminders to clients to update their financial goals and report life events.\n2. Analyzes client responses to identify areas requiring adjustments.\n3. Updates the advisor’s CRM with new goals and priorities.",
+        "underlying_data": "Client profile information: Name, age, marital status, dependents, and occupation.\nFinancial goals: Short-term, medium-term, and long-term goals (e.g., retirement, education funding, philanthropy).\nRisk tolerance: Risk appetite (conservative, moderate, aggressive) and any changes over time.\nLife events: Recent or upcoming milestones (e.g., marriage, retirement, inheritance).\nCommunication history: Notes from previous meetings or calls with David.\nIncome and expenses: Changes in cash flow, income sources, or recurring expenses",
+        "impact": "Goal Planning"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments",
+      "label": "Portfolio Modeling and Strategy Adjustments",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Portfolio Modeling and Strategy Adjustments"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments::Scenario Modeling",
+      "label": "Scenario Modeling",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Portfolio Modeling and Strategy Adjustments",
+        "category": "",
+        "reasoning": "Performs a specialized analytical function (providing projections, evaluating outcomes), akin to a dedicated expert role within the system",
+        "description": "Provides projections for future portfolio performance and evaluates potential outcomes under different market conditions.",
+        "role": "1. Uses historical data and market trends to generate forecasts for portfolio performance.\n2. Runs scenario analyses to evaluate how the portfolio would perform under various conditions (e.g., economic downturns, interest rate changes).\n3. Provides recommendations for adjustments based on forecast insights.",
+        "underlying_data": "Historical performance data: Asset-level and portfolio-level historical returns and volatility.\nMarket trends: Economic forecasts, sector performance, and interest rate projections.\nClient goals: Target returns and timelines for achieving financial goals.\nRisk parameters: Stress-testing scenarios (e.g., economic downturns, market crashes).\nPortfolio allocation: Current and proposed allocation for scenario modeling.",
+        "impact": "Scenario Modelling"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments::Portfolio Rebalancing",
+      "label": "Portfolio Rebalancing",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Portfolio Modeling and Strategy Adjustments",
+        "category": "",
+        "reasoning": "Automates performance analysis and recommends adjustments, embodying a strategic, decision-making role focused on optimizing a specific domain",
+        "description": "Automates portfolio performance analysis and recommends adjustments.",
+        "role": "1. Evaluates portfolio performance against benchmarks and client goals.\n2. Conducts risk assessments and stress tests to identify vulnerabilities.\n3. Suggests rebalancing strategies and asset replacements to optimize performance.",
+        "underlying_data": "Portfolio data: Current asset allocation (e.g., equities, bonds, cash, alternatives), holdings (e.g., stock symbols, fund names, real estate properties).\nPerformance metrics: Historical returns, risk-adjusted returns, and benchmark comparisons.\nMarket data: Real-time data on asset prices, interest rates, and economic indicators.\nRisk profile: David’s risk tolerance and any changes in his preferences.\nInvestment constraints: Exclusions (e.g., ethical investing, avoiding certain sectors).\nDiversification metrics: Asset class, sector, and geographic diversification.",
+        "impact": "Rebalancing Agent"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Alerts, notifications on changes to the portfolio",
+      "label": "Alerts, notifications on changes to the portfolio",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Alerts, notifications on changes to the portfolio"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Alerts, notifications on changes to the portfolio::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Alerts, notifications on changes to the portfolio",
+        "category": "",
+        "reasoning": "Monitors events and sends timely alerts, indicating a clear role in managing and executing a communication-based workflow or process",
+        "description": "Monitors portfolio changes and market events, sending timely alerts to the advisor and client.",
+        "role": "1. Tracks portfolio performance and market conditions in real time.\n2. Sends automated alerts for significant changes (e.g., asset value drops, allocation shifts).\n3. Provides actionable recommendations in the notifications.",
+        "underlying_data": "Portfolio thresholds: Defined triggers for alerts (e.g., asset value drops by 10%, allocation shifts beyond 5%).\nMarket events: Economic indicators, interest rate changes, geopolitical events.\nReal-time portfolio data: Current portfolio value, asset performance, and allocation.\nNotification preferences: David’s preferred communication channels (e.g., email, SMS, app notifications).",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Visualization & Reporting",
+      "label": "Visualization & Reporting",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Visualization & Reporting"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Visualization & Reporting::Portfolio Analytics",
+      "label": "Portfolio Analytics",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Monitoring, Optimization & Adjustments",
+        "workflow": "Visualization & Reporting",
+        "category": "",
+        "reasoning": "Automates the creation of reports and visualizations, indicating a direct interaction with the system's data processing and output functionalities to present information",
+        "description": "Automates the creation of portfolio performance reports and visualizations.",
+        "role": "1. Generates performance reports with metrics like ROI, risk-adjusted returns, and benchmark comparisons.\n2. Creates visual dashboards with charts and graphs to simplify data interpretation.\n3. Shares reports with clients via email or a secure portal.",
+        "underlying_data": "Portfolio performance: ROI, risk-adjusted returns, and benchmark comparisons.\nAsset allocation: Current and historical allocation across asset classes, sectors, and geographies.\nGoal progress: Comparison of portfolio performance with David’s financial goals.\nHistorical data: Performance trends over time (e.g., monthly, quarterly, annually).",
+        "impact": "Insights"
+      }
+    },
+    {
+      "id": "phase::Advisor Journey Based::Relationship Management",
+      "label": "Relationship Management",
+      "type": "group",
+      "level": 1,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Account Servicing",
+      "label": "Account Servicing",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Account Servicing"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Relationship Management::Account Servicing::Portfolio Implementation",
+      "label": "Portfolio Implementation",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Account Servicing",
+        "category": "",
+        "reasoning": "Record details and integrate data into the appropriate workflow.",
+        "description": "Assist in ongoing support for account maintenance, updates, and service requests",
+        "role": "1. Route service requests to appropriate teams\n2. Track SLAs and resolution status\n3. Auto-fill forms with require details",
+        "underlying_data": "1. Account ID, client preferences\n2. Service history\n3. Request type and seviarity",
+        "impact": "Implementation Coordination"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Personalized FAQ",
+      "label": "Personalized FAQ",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Personalized FAQ"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Relationship Management::Personalized FAQ::Financial Literacy",
+      "label": "Financial Literacy",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Personalized FAQ",
+        "category": "",
+        "reasoning": "GenAI Chatbot trained on company policies and processes",
+        "description": "Chatbot powered by AI and trained on company policy, products, client query and engagement history can provide personalised answers of queries asked.",
+        "role": "1. Curate responses based on client type and behavior\n2. Embed in client portal or service portal/bot",
+        "underlying_data": "1. Client segment, product usage\n2. Recent queries or service tickets\n3. Advisor notes",
+        "impact": "Training"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Extended Networks & Resources",
+      "label": "Extended Networks & Resources",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Extended Networks & Resources"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Relationship Management::Extended Networks & Resources::Financial Literacy",
+      "label": "Financial Literacy",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Extended Networks & Resources",
+        "category": "",
+        "reasoning": "Facilitate connections to applicable mode.",
+        "description": "Connect clients with relevant professionals, tools, or educational content",
+        "role": "1. Personalized services and offerings to meet client goals.\n2. Support for introductions and tool accessibility.",
+        "underlying_data": "1. Client goals and interests\n2. Advisor network\n3. Resource library metadata",
+        "impact": "Training"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Networking Support",
+      "label": "Networking Support",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Networking Support"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Relationship Management::Networking Support::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Networking Support",
+        "category": "",
+        "reasoning": "Manage client communications",
+        "description": "Enable clients to participate in curated networking events or forums",
+        "role": "1. Match clients to relevant events\n2. Send invites and track engagement",
+        "underlying_data": "1. Industry, location, interests\n2. Event calendar\n3. RSVP and attendance history",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Community Building",
+      "label": "Community Building",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Community Building"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Relationship Management::Community Building::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Community Building",
+        "category": "",
+        "reasoning": "Manage client communications",
+        "description": "Foster client communities around shared interests or financial goals",
+        "role": "1. Create and manage community groups\n2. Moderate discussions and content",
+        "underlying_data": "1. Client interests and demographics\n2. Group membership data\n3. Engagement metrics",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Newsletters",
+      "label": "Newsletters",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Newsletters"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Relationship Management::Newsletters::Workflow Coordination",
+      "label": "Workflow Coordination",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Newsletters",
+        "category": "",
+        "reasoning": "Triggered news",
+        "description": "Send personalized newsletters with market insights, updates, and tips pertaining to clients interest, investment portfolio.",
+        "role": "1. Curate content based on client profile\n2. Schedule and track delivery\n3. Capture and maintain news source.",
+        "underlying_data": "1. Investment preferences\n2. Communication settings\n3. Content tags and engagement history",
+        "impact": "Collaboration"
+      }
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Up-skilling",
+      "label": "Up-skilling",
+      "type": "group",
+      "level": 2,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Up-skilling"
+      }
+    },
+    {
+      "id": "agent::Advisor Journey Based::Relationship Management::Up-skilling::Financial Literacy",
+      "label": "Financial Literacy",
+      "type": "agent",
+      "level": 3,
+      "data": {
+        "flow": "Advisor Journey Based",
+        "phase": "Relationship Management",
+        "workflow": "Up-skilling",
+        "category": "",
+        "reasoning": "Bring or triggered applicable information to clients as per companies initiatives.",
+        "description": "Offer learning modules or webinars to enhance financial literacy, company informations and offerings or tech fluency",
+        "role": "1. Recommend courses or webinars, leadership videos etc...\n2. Track progress and feedback",
+        "underlying_data": "1. Client education level\n2. Learning preferences\n3. Course catalog and completion data",
+        "impact": "Training"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "flow::Advisor Journey Based->phase::Advisor Journey Based::Discovery & Needs Assessment",
+      "source": "flow::Advisor Journey Based",
+      "target": "phase::Advisor Journey Based::Discovery & Needs Assessment"
+    },
+    {
+      "id": "flow::Advisor Journey Based->phase::Advisor Journey Based::Execution & Portfolio Management",
+      "source": "flow::Advisor Journey Based",
+      "target": "phase::Advisor Journey Based::Execution & Portfolio Management"
+    },
+    {
+      "id": "flow::Advisor Journey Based->phase::Advisor Journey Based::Monitoring, Optimization & Adjustments",
+      "source": "flow::Advisor Journey Based",
+      "target": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments"
+    },
+    {
+      "id": "flow::Advisor Journey Based->phase::Advisor Journey Based::Onboarding & Account Setup",
+      "source": "flow::Advisor Journey Based",
+      "target": "phase::Advisor Journey Based::Onboarding & Account Setup"
+    },
+    {
+      "id": "flow::Advisor Journey Based->phase::Advisor Journey Based::Proposal & Strategy Development",
+      "source": "flow::Advisor Journey Based",
+      "target": "phase::Advisor Journey Based::Proposal & Strategy Development"
+    },
+    {
+      "id": "flow::Advisor Journey Based->phase::Advisor Journey Based::Prospecting & Introduction",
+      "source": "flow::Advisor Journey Based",
+      "target": "phase::Advisor Journey Based::Prospecting & Introduction"
+    },
+    {
+      "id": "flow::Advisor Journey Based->phase::Advisor Journey Based::Relationship Management",
+      "source": "flow::Advisor Journey Based",
+      "target": "phase::Advisor Journey Based::Relationship Management"
+    },
+    {
+      "id": "flow::Life Event Based->phase::Life Event Based::Parenthood",
+      "source": "flow::Life Event Based",
+      "target": "phase::Life Event Based::Parenthood"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Discovery & Needs Assessment->workflow::Advisor Journey Based::Discovery & Needs Assessment::Gathering client data (preferences, goals)",
+      "source": "phase::Advisor Journey Based::Discovery & Needs Assessment",
+      "target": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Gathering client data (preferences, goals)"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Discovery & Needs Assessment->workflow::Advisor Journey Based::Discovery & Needs Assessment::Online/in-person meetings",
+      "source": "phase::Advisor Journey Based::Discovery & Needs Assessment",
+      "target": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Online/in-person meetings"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Discovery & Needs Assessment->workflow::Advisor Journey Based::Discovery & Needs Assessment::Preliminary proposal quotes or scenarios",
+      "source": "phase::Advisor Journey Based::Discovery & Needs Assessment",
+      "target": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Preliminary proposal quotes or scenarios"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Discovery & Needs Assessment->workflow::Advisor Journey Based::Discovery & Needs Assessment::Risk assessment",
+      "source": "phase::Advisor Journey Based::Discovery & Needs Assessment",
+      "target": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Risk assessment"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Execution & Portfolio Management->workflow::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation",
+      "source": "phase::Advisor Journey Based::Execution & Portfolio Management",
+      "target": "workflow::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Execution & Portfolio Management->workflow::Advisor Journey Based::Execution & Portfolio Management::Monitoring Regulatory, Risk, and Compliance Requirements",
+      "source": "phase::Advisor Journey Based::Execution & Portfolio Management",
+      "target": "workflow::Advisor Journey Based::Execution & Portfolio Management::Monitoring Regulatory, Risk, and Compliance Requirements"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Execution & Portfolio Management->workflow::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training",
+      "source": "phase::Advisor Journey Based::Execution & Portfolio Management",
+      "target": "workflow::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Execution & Portfolio Management->workflow::Advisor Journey Based::Execution & Portfolio Management::Regular Documentation and Record-Keeping",
+      "source": "phase::Advisor Journey Based::Execution & Portfolio Management",
+      "target": "workflow::Advisor Journey Based::Execution & Portfolio Management::Regular Documentation and Record-Keeping"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments->workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Alerts, notifications on changes to the portfolio",
+      "source": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments",
+      "target": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Alerts, notifications on changes to the portfolio"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments->workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments",
+      "source": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments",
+      "target": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments->workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Reassess goals, plans, life events",
+      "source": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments",
+      "target": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Reassess goals, plans, life events"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments->workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Visualization & Reporting",
+      "source": "phase::Advisor Journey Based::Monitoring, Optimization & Adjustments",
+      "target": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Visualization & Reporting"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Advisor Dashboard",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Advisor Dashboard"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Client Feedback",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Client Feedback"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Client Profile",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Client Profile"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Enrollment and Account Setup",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Enrollment and Account Setup"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Explaining Terms and Conditions",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Explaining Terms and Conditions"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Onboarding Progress",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Onboarding Progress"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Regulatory & Compliance Documentation",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Regulatory & Compliance Documentation"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Signing Contract Agreements",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Signing Contract Agreements"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Onboarding & Account Setup->workflow::Advisor Journey Based::Onboarding & Account Setup::Welcome Emails/Surveys",
+      "source": "phase::Advisor Journey Based::Onboarding & Account Setup",
+      "target": "workflow::Advisor Journey Based::Onboarding & Account Setup::Welcome Emails/Surveys"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Proposal & Strategy Development->workflow::Advisor Journey Based::Proposal & Strategy Development::Creating & presenting proposals",
+      "source": "phase::Advisor Journey Based::Proposal & Strategy Development",
+      "target": "workflow::Advisor Journey Based::Proposal & Strategy Development::Creating & presenting proposals"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Proposal & Strategy Development->workflow::Advisor Journey Based::Proposal & Strategy Development::Financial planning",
+      "source": "phase::Advisor Journey Based::Proposal & Strategy Development",
+      "target": "workflow::Advisor Journey Based::Proposal & Strategy Development::Financial planning"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Proposal & Strategy Development->workflow::Advisor Journey Based::Proposal & Strategy Development::Investment options & recommendations",
+      "source": "phase::Advisor Journey Based::Proposal & Strategy Development",
+      "target": "workflow::Advisor Journey Based::Proposal & Strategy Development::Investment options & recommendations"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Proposal & Strategy Development->workflow::Advisor Journey Based::Proposal & Strategy Development::Portfolio construction & goal alignment",
+      "source": "phase::Advisor Journey Based::Proposal & Strategy Development",
+      "target": "workflow::Advisor Journey Based::Proposal & Strategy Development::Portfolio construction & goal alignment"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Proposal & Strategy Development->workflow::Advisor Journey Based::Proposal & Strategy Development::Regulations and Guidelines",
+      "source": "phase::Advisor Journey Based::Proposal & Strategy Development",
+      "target": "workflow::Advisor Journey Based::Proposal & Strategy Development::Regulations and Guidelines"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Prospecting & Introduction->workflow::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach",
+      "source": "phase::Advisor Journey Based::Prospecting & Introduction",
+      "target": "workflow::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Prospecting & Introduction->workflow::Advisor Journey Based::Prospecting & Introduction::Product & service info – Knowledge transfer",
+      "source": "phase::Advisor Journey Based::Prospecting & Introduction",
+      "target": "workflow::Advisor Journey Based::Prospecting & Introduction::Product & service info – Knowledge transfer"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Prospecting & Introduction->workflow::Advisor Journey Based::Prospecting & Introduction::Scheduling meetings",
+      "source": "phase::Advisor Journey Based::Prospecting & Introduction",
+      "target": "workflow::Advisor Journey Based::Prospecting & Introduction::Scheduling meetings"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Prospecting & Introduction->workflow::Advisor Journey Based::Prospecting & Introduction::Social media engagement",
+      "source": "phase::Advisor Journey Based::Prospecting & Introduction",
+      "target": "workflow::Advisor Journey Based::Prospecting & Introduction::Social media engagement"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Prospecting & Introduction->workflow::Advisor Journey Based::Prospecting & Introduction::Website forms",
+      "source": "phase::Advisor Journey Based::Prospecting & Introduction",
+      "target": "workflow::Advisor Journey Based::Prospecting & Introduction::Website forms"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Relationship Management->workflow::Advisor Journey Based::Relationship Management::Account Servicing",
+      "source": "phase::Advisor Journey Based::Relationship Management",
+      "target": "workflow::Advisor Journey Based::Relationship Management::Account Servicing"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Relationship Management->workflow::Advisor Journey Based::Relationship Management::Community Building",
+      "source": "phase::Advisor Journey Based::Relationship Management",
+      "target": "workflow::Advisor Journey Based::Relationship Management::Community Building"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Relationship Management->workflow::Advisor Journey Based::Relationship Management::Extended Networks & Resources",
+      "source": "phase::Advisor Journey Based::Relationship Management",
+      "target": "workflow::Advisor Journey Based::Relationship Management::Extended Networks & Resources"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Relationship Management->workflow::Advisor Journey Based::Relationship Management::Networking Support",
+      "source": "phase::Advisor Journey Based::Relationship Management",
+      "target": "workflow::Advisor Journey Based::Relationship Management::Networking Support"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Relationship Management->workflow::Advisor Journey Based::Relationship Management::Newsletters",
+      "source": "phase::Advisor Journey Based::Relationship Management",
+      "target": "workflow::Advisor Journey Based::Relationship Management::Newsletters"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Relationship Management->workflow::Advisor Journey Based::Relationship Management::Personalized FAQ",
+      "source": "phase::Advisor Journey Based::Relationship Management",
+      "target": "workflow::Advisor Journey Based::Relationship Management::Personalized FAQ"
+    },
+    {
+      "id": "phase::Advisor Journey Based::Relationship Management->workflow::Advisor Journey Based::Relationship Management::Up-skilling",
+      "source": "phase::Advisor Journey Based::Relationship Management",
+      "target": "workflow::Advisor Journey Based::Relationship Management::Up-skilling"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Charitable Giving",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Charitable Giving"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Childcare planning",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Childcare planning"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Education Funding",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Education Funding"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Emergency Funds",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Emergency Funds"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Estate Planning",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Estate Planning"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Life and Health Insurance",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Life and Health Insurance"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Setting up a custodial account",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Setting up a custodial account"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Tax Planning",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Tax Planning"
+    },
+    {
+      "id": "phase::Life Event Based::Parenthood->workflow::Life Event Based::Parenthood::Update household budget",
+      "source": "phase::Life Event Based::Parenthood",
+      "target": "workflow::Life Event Based::Parenthood::Update household budget"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Gathering client data (preferences, goals)->agent::Advisor Journey Based::Discovery & Needs Assessment::Gathering client data (preferences, goals)::Onboarding Processing",
+      "source": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Gathering client data (preferences, goals)",
+      "target": "agent::Advisor Journey Based::Discovery & Needs Assessment::Gathering client data (preferences, goals)::Onboarding Processing"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Online/in-person meetings->agent::Advisor Journey Based::Discovery & Needs Assessment::Online/in-person meetings::Meeting Summarization",
+      "source": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Online/in-person meetings",
+      "target": "agent::Advisor Journey Based::Discovery & Needs Assessment::Online/in-person meetings::Meeting Summarization"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Preliminary proposal quotes or scenarios->agent::Advisor Journey Based::Discovery & Needs Assessment::Preliminary proposal quotes or scenarios::Proposal Creation",
+      "source": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Preliminary proposal quotes or scenarios",
+      "target": "agent::Advisor Journey Based::Discovery & Needs Assessment::Preliminary proposal quotes or scenarios::Proposal Creation"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Risk assessment->agent::Advisor Journey Based::Discovery & Needs Assessment::Risk assessment::Financial Risk Evaluation",
+      "source": "workflow::Advisor Journey Based::Discovery & Needs Assessment::Risk assessment",
+      "target": "agent::Advisor Journey Based::Discovery & Needs Assessment::Risk assessment::Financial Risk Evaluation"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation->agent::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation::Portfolio Implementation",
+      "source": "workflow::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation",
+      "target": "agent::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation::Portfolio Implementation"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation->agent::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation::Portfolio Rebalancing",
+      "source": "workflow::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation",
+      "target": "agent::Advisor Journey Based::Execution & Portfolio Management::Investment Execution and Portfolio Allocation::Portfolio Rebalancing"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Monitoring Regulatory, Risk, and Compliance Requirements->agent::Advisor Journey Based::Execution & Portfolio Management::Monitoring Regulatory, Risk, and Compliance Requirements::Compliance Oversight",
+      "source": "workflow::Advisor Journey Based::Execution & Portfolio Management::Monitoring Regulatory, Risk, and Compliance Requirements",
+      "target": "agent::Advisor Journey Based::Execution & Portfolio Management::Monitoring Regulatory, Risk, and Compliance Requirements::Compliance Oversight"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training->agent::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training::Financial Literacy",
+      "source": "workflow::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training",
+      "target": "agent::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training::Financial Literacy"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training->agent::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training::Portfolio Rebalancing",
+      "source": "workflow::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training",
+      "target": "agent::Advisor Journey Based::Execution & Portfolio Management::Ongoing Investment Management and Training::Portfolio Rebalancing"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Execution & Portfolio Management::Regular Documentation and Record-Keeping->agent::Advisor Journey Based::Execution & Portfolio Management::Regular Documentation and Record-Keeping::Onboarding Processing",
+      "source": "workflow::Advisor Journey Based::Execution & Portfolio Management::Regular Documentation and Record-Keeping",
+      "target": "agent::Advisor Journey Based::Execution & Portfolio Management::Regular Documentation and Record-Keeping::Onboarding Processing"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Alerts, notifications on changes to the portfolio->agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Alerts, notifications on changes to the portfolio::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Alerts, notifications on changes to the portfolio",
+      "target": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Alerts, notifications on changes to the portfolio::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments->agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments::Portfolio Rebalancing",
+      "source": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments",
+      "target": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments::Portfolio Rebalancing"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments->agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments::Scenario Modeling",
+      "source": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments",
+      "target": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Portfolio Modeling and Strategy Adjustments::Scenario Modeling"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Reassess goals, plans, life events->agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Reassess goals, plans, life events::Financial Planning",
+      "source": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Reassess goals, plans, life events",
+      "target": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Reassess goals, plans, life events::Financial Planning"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Visualization & Reporting->agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Visualization & Reporting::Portfolio Analytics",
+      "source": "workflow::Advisor Journey Based::Monitoring, Optimization & Adjustments::Visualization & Reporting",
+      "target": "agent::Advisor Journey Based::Monitoring, Optimization & Adjustments::Visualization & Reporting::Portfolio Analytics"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Advisor Dashboard->agent::Advisor Journey Based::Onboarding & Account Setup::Advisor Dashboard::Client Onboarding",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Advisor Dashboard",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Advisor Dashboard::Client Onboarding"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Client Feedback->agent::Advisor Journey Based::Onboarding & Account Setup::Client Feedback::Client Onboarding",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Client Feedback",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Client Feedback::Client Onboarding"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Client Profile->agent::Advisor Journey Based::Onboarding & Account Setup::Client Profile::Client Onboarding",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Client Profile",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Client Profile::Client Onboarding"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Enrollment and Account Setup->agent::Advisor Journey Based::Onboarding & Account Setup::Enrollment and Account Setup::Client Onboarding",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Enrollment and Account Setup",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Enrollment and Account Setup::Client Onboarding"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Explaining Terms and Conditions->agent::Advisor Journey Based::Onboarding & Account Setup::Explaining Terms and Conditions::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Explaining Terms and Conditions",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Explaining Terms and Conditions::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Onboarding Progress->agent::Advisor Journey Based::Onboarding & Account Setup::Onboarding Progress::Client Onboarding",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Onboarding Progress",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Onboarding Progress::Client Onboarding"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Regulatory & Compliance Documentation->agent::Advisor Journey Based::Onboarding & Account Setup::Regulatory & Compliance Documentation::IKYC/AML Oversight",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Regulatory & Compliance Documentation",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Regulatory & Compliance Documentation::IKYC/AML Oversight"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Signing Contract Agreements->agent::Advisor Journey Based::Onboarding & Account Setup::Signing Contract Agreements::Onboarding Processing",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Signing Contract Agreements",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Signing Contract Agreements::Onboarding Processing"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Onboarding & Account Setup::Welcome Emails/Surveys->agent::Advisor Journey Based::Onboarding & Account Setup::Welcome Emails/Surveys::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Onboarding & Account Setup::Welcome Emails/Surveys",
+      "target": "agent::Advisor Journey Based::Onboarding & Account Setup::Welcome Emails/Surveys::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Creating & presenting proposals->agent::Advisor Journey Based::Proposal & Strategy Development::Creating & presenting proposals::Proposal Creation",
+      "source": "workflow::Advisor Journey Based::Proposal & Strategy Development::Creating & presenting proposals",
+      "target": "agent::Advisor Journey Based::Proposal & Strategy Development::Creating & presenting proposals::Proposal Creation"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Financial planning->agent::Advisor Journey Based::Proposal & Strategy Development::Financial planning::ESG Advisory",
+      "source": "workflow::Advisor Journey Based::Proposal & Strategy Development::Financial planning",
+      "target": "agent::Advisor Journey Based::Proposal & Strategy Development::Financial planning::ESG Advisory"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Financial planning->agent::Advisor Journey Based::Proposal & Strategy Development::Financial planning::Proposal Creation",
+      "source": "workflow::Advisor Journey Based::Proposal & Strategy Development::Financial planning",
+      "target": "agent::Advisor Journey Based::Proposal & Strategy Development::Financial planning::Proposal Creation"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Investment options & recommendations->agent::Advisor Journey Based::Proposal & Strategy Development::Investment options & recommendations::Portfolio Rebalancing",
+      "source": "workflow::Advisor Journey Based::Proposal & Strategy Development::Investment options & recommendations",
+      "target": "agent::Advisor Journey Based::Proposal & Strategy Development::Investment options & recommendations::Portfolio Rebalancing"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Portfolio construction & goal alignment->agent::Advisor Journey Based::Proposal & Strategy Development::Portfolio construction & goal alignment::Portfolio Rebalancing",
+      "source": "workflow::Advisor Journey Based::Proposal & Strategy Development::Portfolio construction & goal alignment",
+      "target": "agent::Advisor Journey Based::Proposal & Strategy Development::Portfolio construction & goal alignment::Portfolio Rebalancing"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Proposal & Strategy Development::Regulations and Guidelines->agent::Advisor Journey Based::Proposal & Strategy Development::Regulations and Guidelines::Compliance Oversight",
+      "source": "workflow::Advisor Journey Based::Proposal & Strategy Development::Regulations and Guidelines",
+      "target": "agent::Advisor Journey Based::Proposal & Strategy Development::Regulations and Guidelines::Compliance Oversight"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach->agent::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach::Prospect Qualification",
+      "source": "workflow::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach",
+      "target": "agent::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach::Prospect Qualification"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach->agent::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach",
+      "target": "agent::Advisor Journey Based::Prospecting & Introduction::Initial Impression & Outreach::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Product & service info – Knowledge transfer->agent::Advisor Journey Based::Prospecting & Introduction::Product & service info – Knowledge transfer::Financial Literacy",
+      "source": "workflow::Advisor Journey Based::Prospecting & Introduction::Product & service info – Knowledge transfer",
+      "target": "agent::Advisor Journey Based::Prospecting & Introduction::Product & service info – Knowledge transfer::Financial Literacy"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Scheduling meetings->agent::Advisor Journey Based::Prospecting & Introduction::Scheduling meetings::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Prospecting & Introduction::Scheduling meetings",
+      "target": "agent::Advisor Journey Based::Prospecting & Introduction::Scheduling meetings::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Social media engagement->agent::Advisor Journey Based::Prospecting & Introduction::Social media engagement::Portfolio Analytics",
+      "source": "workflow::Advisor Journey Based::Prospecting & Introduction::Social media engagement",
+      "target": "agent::Advisor Journey Based::Prospecting & Introduction::Social media engagement::Portfolio Analytics"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Social media engagement->agent::Advisor Journey Based::Prospecting & Introduction::Social media engagement::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Prospecting & Introduction::Social media engagement",
+      "target": "agent::Advisor Journey Based::Prospecting & Introduction::Social media engagement::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Prospecting & Introduction::Website forms->agent::Advisor Journey Based::Prospecting & Introduction::Website forms::Prospect Qualification",
+      "source": "workflow::Advisor Journey Based::Prospecting & Introduction::Website forms",
+      "target": "agent::Advisor Journey Based::Prospecting & Introduction::Website forms::Prospect Qualification"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Account Servicing->agent::Advisor Journey Based::Relationship Management::Account Servicing::Portfolio Implementation",
+      "source": "workflow::Advisor Journey Based::Relationship Management::Account Servicing",
+      "target": "agent::Advisor Journey Based::Relationship Management::Account Servicing::Portfolio Implementation"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Community Building->agent::Advisor Journey Based::Relationship Management::Community Building::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Relationship Management::Community Building",
+      "target": "agent::Advisor Journey Based::Relationship Management::Community Building::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Extended Networks & Resources->agent::Advisor Journey Based::Relationship Management::Extended Networks & Resources::Financial Literacy",
+      "source": "workflow::Advisor Journey Based::Relationship Management::Extended Networks & Resources",
+      "target": "agent::Advisor Journey Based::Relationship Management::Extended Networks & Resources::Financial Literacy"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Networking Support->agent::Advisor Journey Based::Relationship Management::Networking Support::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Relationship Management::Networking Support",
+      "target": "agent::Advisor Journey Based::Relationship Management::Networking Support::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Newsletters->agent::Advisor Journey Based::Relationship Management::Newsletters::Workflow Coordination",
+      "source": "workflow::Advisor Journey Based::Relationship Management::Newsletters",
+      "target": "agent::Advisor Journey Based::Relationship Management::Newsletters::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Personalized FAQ->agent::Advisor Journey Based::Relationship Management::Personalized FAQ::Financial Literacy",
+      "source": "workflow::Advisor Journey Based::Relationship Management::Personalized FAQ",
+      "target": "agent::Advisor Journey Based::Relationship Management::Personalized FAQ::Financial Literacy"
+    },
+    {
+      "id": "workflow::Advisor Journey Based::Relationship Management::Up-skilling->agent::Advisor Journey Based::Relationship Management::Up-skilling::Financial Literacy",
+      "source": "workflow::Advisor Journey Based::Relationship Management::Up-skilling",
+      "target": "agent::Advisor Journey Based::Relationship Management::Up-skilling::Financial Literacy"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Charitable Giving->agent::Life Event Based::Parenthood::Charitable Giving::Financial Planning",
+      "source": "workflow::Life Event Based::Parenthood::Charitable Giving",
+      "target": "agent::Life Event Based::Parenthood::Charitable Giving::Financial Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Charitable Giving->agent::Life Event Based::Parenthood::Charitable Giving::Portfolio Implementation",
+      "source": "workflow::Life Event Based::Parenthood::Charitable Giving",
+      "target": "agent::Life Event Based::Parenthood::Charitable Giving::Portfolio Implementation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Charitable Giving->agent::Life Event Based::Parenthood::Charitable Giving::Scenario Modeling",
+      "source": "workflow::Life Event Based::Parenthood::Charitable Giving",
+      "target": "agent::Life Event Based::Parenthood::Charitable Giving::Scenario Modeling"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Charitable Giving->agent::Life Event Based::Parenthood::Charitable Giving::Tax Strategy",
+      "source": "workflow::Life Event Based::Parenthood::Charitable Giving",
+      "target": "agent::Life Event Based::Parenthood::Charitable Giving::Tax Strategy"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Childcare planning->agent::Life Event Based::Parenthood::Childcare planning::Meeting Summarization",
+      "source": "workflow::Life Event Based::Parenthood::Childcare planning",
+      "target": "agent::Life Event Based::Parenthood::Childcare planning::Meeting Summarization"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Childcare planning->agent::Life Event Based::Parenthood::Childcare planning::Portfolio Implementation",
+      "source": "workflow::Life Event Based::Parenthood::Childcare planning",
+      "target": "agent::Life Event Based::Parenthood::Childcare planning::Portfolio Implementation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Education Planning",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Education Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Financial Planning",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Financial Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Meeting Summarization",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Meeting Summarization"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Performance Summarization",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Performance Summarization"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Portfolio Analytics",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Portfolio Analytics"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Portfolio Implementation",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Portfolio Implementation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Portfolio Tracking",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Portfolio Tracking"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Proposal Creation",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Proposal Creation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Scenario Modeling",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Scenario Modeling"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Trend Analysis",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Trend Analysis"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Education Funding->agent::Life Event Based::Parenthood::Education Funding::Workflow Coordination",
+      "source": "workflow::Life Event Based::Parenthood::Education Funding",
+      "target": "agent::Life Event Based::Parenthood::Education Funding::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Emergency Funds->agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Impact Analysis",
+      "source": "workflow::Life Event Based::Parenthood::Emergency Funds",
+      "target": "agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Impact Analysis"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Emergency Funds->agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Implementation",
+      "source": "workflow::Life Event Based::Parenthood::Emergency Funds",
+      "target": "agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Implementation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Emergency Funds->agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Rebalancing",
+      "source": "workflow::Life Event Based::Parenthood::Emergency Funds",
+      "target": "agent::Life Event Based::Parenthood::Emergency Funds::Portfolio Rebalancing"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Emergency Funds->agent::Life Event Based::Parenthood::Emergency Funds::Proposal Creation",
+      "source": "workflow::Life Event Based::Parenthood::Emergency Funds",
+      "target": "agent::Life Event Based::Parenthood::Emergency Funds::Proposal Creation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Emergency Funds->agent::Life Event Based::Parenthood::Emergency Funds::Scenario Modeling",
+      "source": "workflow::Life Event Based::Parenthood::Emergency Funds",
+      "target": "agent::Life Event Based::Parenthood::Emergency Funds::Scenario Modeling"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Estate Planning->agent::Life Event Based::Parenthood::Estate Planning::Inheritance Planning",
+      "source": "workflow::Life Event Based::Parenthood::Estate Planning",
+      "target": "agent::Life Event Based::Parenthood::Estate Planning::Inheritance Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Estate Planning->agent::Life Event Based::Parenthood::Estate Planning::Meeting Summarization",
+      "source": "workflow::Life Event Based::Parenthood::Estate Planning",
+      "target": "agent::Life Event Based::Parenthood::Estate Planning::Meeting Summarization"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Estate Planning->agent::Life Event Based::Parenthood::Estate Planning::Portfolio Implementation",
+      "source": "workflow::Life Event Based::Parenthood::Estate Planning",
+      "target": "agent::Life Event Based::Parenthood::Estate Planning::Portfolio Implementation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Estate Planning->agent::Life Event Based::Parenthood::Estate Planning::Workflow Coordination",
+      "source": "workflow::Life Event Based::Parenthood::Estate Planning",
+      "target": "agent::Life Event Based::Parenthood::Estate Planning::Workflow Coordination"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal->agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Financial Planning",
+      "source": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal",
+      "target": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Financial Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal->agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Financial Risk Evaluation",
+      "source": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal",
+      "target": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Financial Risk Evaluation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal->agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Portfolio Impact Analysis",
+      "source": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal",
+      "target": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Portfolio Impact Analysis"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal->agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Portfolio Tracking",
+      "source": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal",
+      "target": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Portfolio Tracking"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal->agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Retirement Planning",
+      "source": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal",
+      "target": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Retirement Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal->agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Scenario Modeling",
+      "source": "workflow::Life Event Based::Parenthood::Impact assessment on existing retirement goal",
+      "target": "agent::Life Event Based::Parenthood::Impact assessment on existing retirement goal::Scenario Modeling"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Life and Health Insurance->agent::Life Event Based::Parenthood::Life and Health Insurance::Insurance Planning",
+      "source": "workflow::Life Event Based::Parenthood::Life and Health Insurance",
+      "target": "agent::Life Event Based::Parenthood::Life and Health Insurance::Insurance Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Life and Health Insurance->agent::Life Event Based::Parenthood::Life and Health Insurance::Portfolio Rebalancing",
+      "source": "workflow::Life Event Based::Parenthood::Life and Health Insurance",
+      "target": "agent::Life Event Based::Parenthood::Life and Health Insurance::Portfolio Rebalancing"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Life and Health Insurance->agent::Life Event Based::Parenthood::Life and Health Insurance::Portfolio Tracking",
+      "source": "workflow::Life Event Based::Parenthood::Life and Health Insurance",
+      "target": "agent::Life Event Based::Parenthood::Life and Health Insurance::Portfolio Tracking"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Life and Health Insurance->agent::Life Event Based::Parenthood::Life and Health Insurance::Scenario Modeling",
+      "source": "workflow::Life Event Based::Parenthood::Life and Health Insurance",
+      "target": "agent::Life Event Based::Parenthood::Life and Health Insurance::Scenario Modeling"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Setting up a custodial account->agent::Life Event Based::Parenthood::Setting up a custodial account::Client Onboarding",
+      "source": "workflow::Life Event Based::Parenthood::Setting up a custodial account",
+      "target": "agent::Life Event Based::Parenthood::Setting up a custodial account::Client Onboarding"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Setting up a custodial account->agent::Life Event Based::Parenthood::Setting up a custodial account::Financial Planning",
+      "source": "workflow::Life Event Based::Parenthood::Setting up a custodial account",
+      "target": "agent::Life Event Based::Parenthood::Setting up a custodial account::Financial Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Setting up a custodial account->agent::Life Event Based::Parenthood::Setting up a custodial account::Onboarding Processing",
+      "source": "workflow::Life Event Based::Parenthood::Setting up a custodial account",
+      "target": "agent::Life Event Based::Parenthood::Setting up a custodial account::Onboarding Processing"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Tax Planning->agent::Life Event Based::Parenthood::Tax Planning::Portfolio Implementation",
+      "source": "workflow::Life Event Based::Parenthood::Tax Planning",
+      "target": "agent::Life Event Based::Parenthood::Tax Planning::Portfolio Implementation"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Tax Planning->agent::Life Event Based::Parenthood::Tax Planning::Scenario Modeling",
+      "source": "workflow::Life Event Based::Parenthood::Tax Planning",
+      "target": "agent::Life Event Based::Parenthood::Tax Planning::Scenario Modeling"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Tax Planning->agent::Life Event Based::Parenthood::Tax Planning::Tax Strategy",
+      "source": "workflow::Life Event Based::Parenthood::Tax Planning",
+      "target": "agent::Life Event Based::Parenthood::Tax Planning::Tax Strategy"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Update household budget->agent::Life Event Based::Parenthood::Update household budget::Financial Planning",
+      "source": "workflow::Life Event Based::Parenthood::Update household budget",
+      "target": "agent::Life Event Based::Parenthood::Update household budget::Financial Planning"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Update household budget->agent::Life Event Based::Parenthood::Update household budget::Portfolio Impact Analysis",
+      "source": "workflow::Life Event Based::Parenthood::Update household budget",
+      "target": "agent::Life Event Based::Parenthood::Update household budget::Portfolio Impact Analysis"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Update household budget->agent::Life Event Based::Parenthood::Update household budget::Portfolio Tracking",
+      "source": "workflow::Life Event Based::Parenthood::Update household budget",
+      "target": "agent::Life Event Based::Parenthood::Update household budget::Portfolio Tracking"
+    },
+    {
+      "id": "workflow::Life Event Based::Parenthood::Update household budget->agent::Life Event Based::Parenthood::Update household budget::Tax Strategy",
+      "source": "workflow::Life Event Based::Parenthood::Update household budget",
+      "target": "agent::Life Event Based::Parenthood::Update household budget::Tax Strategy"
+    }
+  ]
+}

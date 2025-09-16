@@ -1,84 +1,83 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { AgentNode, AgentGraph } from '@shared/schema';
-import { FlowFilters, filterNodes, getUniqueValues, getFilteredOptions, transformToReactFlow } from '@/lib/agent-flow-utils';
+import { useAppStore } from '@/store/useAppStore';
+import { Node } from '@/graph/types';
 import { getLayoutedElements } from '@/lib/layout-utils';
-import { useToast } from '@/hooks/use-toast';
+
+// Transform nodes from graph data format to React Flow format
+function transformToReactFlow(nodes: Node[]) {
+  const flowNodes = nodes.map(node => ({
+    id: node.id,
+    type: node.type === 'agent' ? 'agent' : 'group',
+    position: { x: 0, y: 0 },
+    data: {
+      ...node.data,
+      label: node.label,
+      level: node.level,
+    },
+  }));
+
+  // Create edges based on hierarchy
+  const edges: { id: string; source: string; target: string }[] = [];
+  nodes.forEach(node => {
+    if (node.level > 0) {
+      // Find parent based on hierarchy
+      let parentId = '';
+      if (node.level === 1) {
+        // Phase -> Flow
+        parentId = `flow::${node.data.flow}`;
+      } else if (node.level === 2) {
+        // Workflow -> Phase
+        parentId = `phase::${node.data.flow}::${node.data.phase}`;
+      } else if (node.level === 3) {
+        // Agent -> Workflow
+        parentId = `workflow::${node.data.flow}::${node.data.phase}::${node.data.workflow}`;
+      }
+      
+      if (parentId && nodes.some(n => n.id === parentId)) {
+        edges.push({
+          id: `${parentId}-${node.id}`,
+          source: parentId,
+          target: node.id,
+        });
+      }
+    }
+  });
+
+  return { nodes: flowNodes, edges };
+}
 
 export function useAgentFlow() {
-  const { toast } = useToast();
-  const [filters, setFilters] = useState<FlowFilters>({
-    flows: [],
-    phases: [],
-    workflows: [],
-    searchTerm: '',
-  });
-  const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
-
-  // Fetch agent data
-  const { data: agentData, isLoading, error } = useQuery<AgentGraph>({
-    queryKey: ['/api/agents'],
-    retry: false,
-  });
-
-  // Use sample data as fallback
-  const [fallbackData, setFallbackData] = useState<AgentNode[]>([]);
   
-  useEffect(() => {
-    if (error) {
-      // Load agents graph data as fallback
-      fetch('/attached_assets/agents_graph_1755522437659.json')
-        .then(response => response.json())
-        .then((data) => {
-          if (data?.nodes) {
-            setFallbackData(data.nodes);
-            toast({
-              title: "Using Fallback Data",
-              description: "Unable to load from API, showing agents graph data.",
-            });
-          }
-        })
-        .catch(() => {
-          toast({
-            title: "Error",
-            description: "Failed to load agent data.",
-            variant: "destructive",
-          });
-        });
-    }
-  }, [error, toast]);
+  const {
+    graphData,
+    filteredGraphData,
+    filters,
+    options,
+    selectedNodeId,
+    setFilters,
+    clearAllFilters,
+    setSelectedNodeId
+  } = useAppStore();
 
-  const nodes = useMemo(() => {
-    return agentData?.nodes || fallbackData;
-  }, [agentData, fallbackData]);
-
-  // Filter nodes based on current filters
-  const filteredNodes = useMemo(() => {
-    return filterNodes(nodes, filters);
-  }, [nodes, filters]);
+  // Transform to React Flow format and apply layout
+  const { nodes: reactFlowNodes, edges: reactFlowEdges } = useMemo(() => {
+    if (!filteredGraphData?.nodes) return { nodes: [], edges: [] };
+    
+    const transformed = transformToReactFlow(filteredGraphData.nodes);
+    return getLayoutedElements(transformed.nodes, transformed.edges);
+  }, [filteredGraphData]);
 
   // Generate unique key for forcing complete graph recreation
   const graphKey = useMemo(() => {
-    return `${filters.flows.join(',')}-${filters.phases.join(',')}-${filters.workflows.join(',')}-${filters.searchTerm}`;
+    return `${filters.flows.join(',')}-${filters.phases.join(',')}-${filters.workflows.join(',')}-${Date.now()}`;
   }, [filters]);
-
-  // Transform to React Flow format and apply layout - recalculate on every filter change
-  const { nodes: reactFlowNodes, edges: reactFlowEdges } = useMemo(() => {
-    const transformed = transformToReactFlow(filteredNodes);
-    // Force fresh layout calculation by including filter state in dependency
-    return getLayoutedElements(transformed.nodes, transformed.edges);
-  }, [filteredNodes, filters]);
-
-  // Get cross-filtered options based on current filter state
-  const filterOptions = useMemo(() => {
-    return getFilteredOptions(nodes, filters);
-  }, [nodes, filters]);
 
   // Selected node data
   const selectedNode = useMemo(() => {
-    return selectedNodeId ? nodes.find(node => node.id === selectedNodeId) : null;
-  }, [nodes, selectedNodeId]);
+    if (!selectedNodeId || !graphData?.nodes) return null;
+    return graphData.nodes.find(node => node.id === selectedNodeId) || null;
+  }, [graphData, selectedNodeId]);
 
   // Handle URL hash changes for deep linking
   useEffect(() => {
@@ -88,95 +87,57 @@ export function useAgentFlow() {
         const nodeId = hash.substring(6);
         setSelectedNodeId(nodeId);
       } else {
-        setSelectedNodeId(null);
+        setSelectedNodeId(undefined);
       }
     };
 
     handleHashChange(); // Handle initial hash
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  const updateFilters = (newFilters: Partial<FlowFilters>) => {
-    setFilters(prev => {
-      const updated = { ...prev, ...newFilters };
-      
-      // Cross-filter validation: clear dependent filters when parent changes
-      if (newFilters.flows !== undefined) {
-        // If flows changed, validate phases and workflows
-        const availableOptions = getFilteredOptions(nodes, { ...updated, phases: [], workflows: [] });
-        
-        updated.phases = updated.phases.filter(phase => 
-          availableOptions.phases.includes(phase)
-        );
-        updated.workflows = updated.workflows.filter(workflow => 
-          availableOptions.workflows.includes(workflow)
-        );
-      }
-      
-      if (newFilters.phases !== undefined) {
-        // If phases changed, validate workflows
-        const availableOptions = getFilteredOptions(nodes, { ...updated, workflows: [] });
-        
-        updated.workflows = updated.workflows.filter(workflow => 
-          availableOptions.workflows.includes(workflow)
-        );
-      }
-      
-      return updated;
-    });
-  };
-
-  const clearFilters = () => {
-    setFilters({
-      flows: [],
-      phases: [],
-      workflows: [],
-      searchTerm: '',
-    });
-  };
+  }, [setSelectedNodeId]);
 
   const selectNode = useCallback((nodeId: string | null) => {
-    setSelectedNodeId(nodeId);
+    setSelectedNodeId(nodeId || undefined);
     // Update URL hash without triggering navigation events
     if (nodeId) {
       history.replaceState(null, '', `#node=${nodeId}`);
     } else {
       history.replaceState(null, '', window.location.pathname);
     }
-  }, []);
+  }, [setSelectedNodeId]);
 
   const stats = useMemo(() => {
-    const agentCount = filteredNodes.filter(node => node.type === 'agent').length;
-    const groupCount = filteredNodes.filter(node => node.type === 'group').length;
+    const nodes = filteredGraphData?.nodes || [];
+    const agentCount = nodes.filter(node => node.type === 'agent').length;
+    const groupCount = nodes.filter(node => node.type === 'group').length;
     
     return {
-      totalNodes: filteredNodes.length,
+      totalNodes: nodes.length,
       agentCount,
       groupCount,
     };
-  }, [filteredNodes]);
+  }, [filteredGraphData]);
 
   return {
     // Data
-    nodes: filteredNodes,
+    nodes: filteredGraphData?.nodes || [],
     reactFlowNodes,
     reactFlowEdges,
     selectedNode,
     stats,
-    filterOptions,
+    filterOptions: options,
     graphKey,
     
     // State
     filters,
     selectedNodeId,
     sidebarOpen,
-    isLoading,
-    error,
+    isLoading: !graphData,
+    error: null,
     
     // Actions
-    updateFilters,
-    clearFilters,
+    updateFilters: setFilters,
+    clearFilters: clearAllFilters,
     selectNode,
     setSidebarOpen,
   };

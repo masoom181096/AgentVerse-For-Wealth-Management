@@ -93,7 +93,7 @@ export default function AgentFlowPage() {
           key={graphKey}
           nodes={reactFlowNodes}
           edges={reactFlowEdges}
-          selectedNodeId={selectedNodeId}
+          selectedNodeId={selectedNodeId || null}
           onNodeSelect={selectNode}
           isLoading={false}
         />
